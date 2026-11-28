@@ -100,13 +100,26 @@
       "id": "normativa",
       "titolo": "La normativa: cosa devo fare, entro quando",
       "etichetta": "Modulo 3",
-      "descrizione": "AI Act, Omnibus, legge 132/2025 e decreto attuativo: obblighi, scadenze e chi è obbligato a cosa.",
+      "descrizione": "AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.",
       "tipo": "deep-dive",
       "tema": "alfabetizzazione",
       "indirizzo": "normativa-ai-scadenze-obblighi.html",
       "accesso": "aperto",
-      "aggiornato": "2026-07-27",
+      "aggiornato": "2026-11-28",
       "ordine": 3,
+      "manipolabile": true
+    },
+    {
+      "id": "normativa-esploratore",
+      "titolo": "Esploratore della normativa sull'IA",
+      "etichetta": "Modulo 3 · strumento",
+      "descrizione": "Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.",
+      "tipo": "tool",
+      "tema": "alfabetizzazione",
+      "indirizzo": "normativa-ai-esploratore.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-11-28",
+      "ordine": 4,
       "manipolabile": true
     },
     {

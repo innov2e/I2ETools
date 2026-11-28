@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esploratore della normativa sull'IA — atti, obblighi, scadenze</title>
+<style>
+:root{
+  --bg:#0d0f14; --bg-2:#141821; --bg-3:#1b2030;
+  --line:#262d3d; --line-2:#333c52;
+  --tx:#e6e9f0; --tx-2:#a2acc2; --tx-3:#7c87a0;
+  --ac:#7dd3fc; --ac-2:#38bdf8;
+  --ok:#4ade80; --no:#f87171; --amb:#fbbf24; --vio:#c084fc; --org:#fb923c;
+  --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;
+  line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ac);color:#000}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+main{max-width:1120px;margin:0 auto;padding:44px 24px 120px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--tx-3);letter-spacing:.4px;text-transform:uppercase}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-1px;margin:12px 0 14px;text-wrap:balance}
+h1 span{color:var(--ac)}
+.lead{color:var(--tx-2);max-width:74ch;font-size:16.5px}
+.lead b{color:var(--tx)}
+
+.conta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 8px}
+.conta div{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.conta b{display:block;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.conta span{font-size:12.5px;color:var(--tx-3)}
+
+.avv{margin:18px 0 0;padding:13px 16px;border-left:3px solid var(--no);background:rgba(248,113,113,.06);
+  border-radius:0 8px 8px 0;font-size:14px;color:var(--tx-2)}
+.avv b{color:var(--tx)}
+
+.barra{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.93);backdrop-filter:blur(12px);
+  margin:30px -24px 0;padding:10px 24px;border-bottom:1px solid var(--line)}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav button{background:none;border:0;color:var(--tx-3);font-size:14px;font-weight:600;padding:8px 13px;
+  border-radius:8px;white-space:nowrap}
+.topnav button:hover{color:var(--tx);background:var(--bg-3)}
+.topnav button[aria-selected="true"]{color:var(--ac);background:rgba(125,211,252,.1)}
+.topnav button i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--tx-3);margin-left:6px}
+.cerca{display:flex;gap:10px;align-items:center;margin-top:9px}
+.cerca input{flex:1;min-width:0;background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;
+  color:var(--tx);font:inherit;font-size:15px;padding:9px 12px}
+.cerca input::placeholder{color:var(--tx-3)}
+.cerca output{font-family:var(--mono);font-size:12px;color:var(--tx-3);white-space:nowrap}
+
+.filtri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:20px 0 6px}
+.filtri .et{font-size:12px;color:var(--tx-3);text-transform:uppercase;letter-spacing:.5px;margin-right:4px;min-width:62px}
+.chip{background:var(--bg-2);border:1px solid var(--line);color:var(--tx-2);border-radius:999px;
+  font-size:13px;padding:5px 12px}
+.chip:hover{border-color:var(--line-2);color:var(--tx)}
+.chip[aria-pressed="true"]{background:rgba(125,211,252,.12);border-color:var(--ac);color:var(--ac)}
+
+.vista{display:none;margin-top:8px}
+.vista.on{display:block}
+.intro{color:var(--tx-2);font-size:14.5px;max-width:78ch;margin:22px 0 4px}
+.vuoto{color:var(--tx-3);padding:34px 0;text-align:center;font-size:15px}
+
+/* atti */
+.gruppo{margin-top:26px}
+.gruppo h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--tx-3);font-weight:600;
+  padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.atto{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);margin-bottom:8px;overflow:hidden}
+.atto>button{display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;text-align:left;background:none;border:0;padding:13px 16px}
+.atto>button:hover{background:var(--bg-3)}
+.atto .tit{font-weight:650;font-size:15.5px}
+.atto .est{grid-column:1;font-family:var(--mono);font-size:12px;color:var(--tx-3)}
+.atto .bx{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.atto .corpo{display:none;padding:4px 16px 18px;border-top:1px solid var(--line)}
+.atto.open .corpo{display:block}
+.atto.open>button{background:var(--bg-3)}
+.corpo p{font-size:14.5px;color:var(--tx-2);margin-top:11px;max-width:80ch}
+.corpo p b,.riga b{color:var(--tx)}
+.corpo h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--tx-3);margin:20px 0 6px;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:14px}
+.meta div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13.5px}
+.meta span{display:block;font-size:11px;color:var(--tx-3);text-transform:uppercase;letter-spacing:.5px}
+
+.b{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;letter-spacing:.2px}
+.b-vig{background:rgba(74,222,128,.13);color:var(--ok)}
+.b-fut{background:rgba(251,191,36,.13);color:var(--amb)}
+.b-iter{background:rgba(192,132,252,.14);color:var(--vio)}
+.b-nov{background:rgba(125,211,252,.14);color:var(--ac)}
+.b-giur{background:rgba(251,146,60,.14);color:var(--org)}
+.b-ver{background:var(--bg-3);color:var(--tx-3);font-weight:600}
+
+/* righe obbligo */
+.riga{display:grid;grid-template-columns:118px 1fr;gap:4px 16px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.riga .q{font-family:var(--mono);font-size:12px;color:var(--tx-3);padding-top:3px}
+.riga .q .b{display:inline-block;margin-bottom:5px;font-family:inherit}
+.riga h4{font-size:15px;font-weight:650}
+.riga p{font-size:14px;color:var(--tx-2);max-width:82ch;margin-top:3px}
+.riga .rif{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lnk{background:none;border:1px solid var(--line-2);border-radius:5px;color:var(--ac);font-family:var(--mono);font-size:11.5px;padding:2px 8px}
+.lnk:hover{border-color:var(--ac)}
+.chi{font-size:11px;color:var(--tx-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+
+/* calendario */
+.anno{font-family:var(--mono);font-size:13px;color:var(--tx-3);margin:26px 0 4px}
+.oggi{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--ac);font-family:var(--mono);font-size:12px}
+.oggi::before,.oggi::after{content:"";height:1px;background:var(--ac);flex:1;opacity:.5}
+.riga.passato h4,.riga.passato p{opacity:.72}
+
+@media(max-width:640px){
+  main{padding:30px 16px 90px}.barra{margin:26px -16px 0;padding:10px 16px}
+  .riga{grid-template-columns:1fr}.riga .q{display:flex;gap:8px;align-items:center}
+  .riga .q .b{margin:0}
+  .atto>button{grid-template-columns:1fr}.atto .bx{grid-row:auto;grid-column:1;justify-content:flex-start}
+  .filtri .et{min-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){.atto>button,.chip,.topnav button{transition:background .15s,color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<!-- sito:menu --><style>
+.sito-bar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:2px;flex-wrap:wrap;
+  padding:0 14px;background:#0b0d12;border-bottom:1px solid #262d3d;font:600 13px/1 -apple-system,
+  BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.sito-bar a{text-decoration:none}
+.sito-marchio{color:#e6e9f0;padding:11px 12px 11px 0;letter-spacing:.4px;white-space:nowrap}
+.sito-marchio b{color:var(--ac,#7dd3fc)}
+.sito-tema{position:relative}
+.sito-tema>button{background:none;border:0;color:#a2acc2;font:inherit;padding:11px 12px;cursor:pointer;
+  border-bottom:2px solid transparent}
+.sito-tema>button:hover,.sito-tema.aperto>button{color:#e6e9f0}
+.sito-tema.qui>button{color:var(--ac,#7dd3fc);border-bottom-color:var(--ac,#7dd3fc)}
+.sito-menu{display:none;position:absolute;left:0;top:100%;min-width:290px;background:#12151d;
+  border:1px solid #333c52;border-radius:0 0 10px 10px;border-top:0;padding:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sito-tema.aperto .sito-menu{display:block}
+.sito-menu a,.sito-menu span.chiuso{display:block;padding:8px 10px;border-radius:7px;color:#c9d1de;font-weight:600}
+.sito-menu a:hover{background:#1b2030;color:#fff}
+.sito-menu a.qui{color:var(--ac,#7dd3fc)}
+.sito-menu small{display:block;color:#6d7891;font-weight:500;margin-top:2px;font-size:11.5px;line-height:1.4}
+.sito-menu span.chiuso{color:#6d7891;cursor:default}
+.sito-menu span.chiuso:before{content:'\1F512';margin-right:7px;opacity:.7}
+.sito-bar .sito-sp{flex:1}
+.sito-bar .sito-casa{color:#6d7891;padding:11px 0 11px 12px;white-space:nowrap}
+.sito-bar .sito-casa:hover{color:var(--ac,#7dd3fc)}
+@media(max-width:760px){.sito-marchio{padding-right:6px}.sito-tema>button{padding:11px 8px}
+  .sito-menu{position:static;min-width:0;border:0;box-shadow:none;background:#0f121a}}
+.sito-pie{border-top:1px solid #262d3d;margin-top:56px;padding:26px 20px 34px;color:#6d7891;
+  font:400 12.5px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}
+.sito-pie b{color:#a2acc2;font-weight:700}
+.sito-pie a{color:#6d7891;text-decoration:underline}
+.sito-pie .sito-lic{margin-top:6px;font-size:12px}
+@media print{.sito-bar{display:none}.sito-pie{border-color:#bbb;color:#333}}
+</style>
+<nav class="sito-bar" aria-label="Navigazione del sito">
+<a class="sito-marchio" href="index.html">INNOV2E <b>Strumenti formativi</b></a>
+<div class="sito-tema"><button type="button">Fondamenti</button><div class="sito-menu">
+<a class="" href="tipi-di-ai.html">I tipi di AI — guida per decision maker<small>La versione distesa della mappa: le stesse cinque distinzioni, spiegate per chi deve decidere.</small></a>
+<a class="" href="timeline_tecnologica.html">Le tappe che hanno cambiato il mondo<small>Linea del tempo interattiva, dagli automi dell&#x27;antichità a ChatGPT, con vista lineare o logaritmica per mettere in evidenza l&#x27;accelerazione.</small></a>
+<a class="" href="tipi-di-ai-index.html">Tipi di Intelligenza Artificiale<small>Cinque assi indipendenti per orientarsi tra ANI/AGI/ASI, machine learning, AI debole/forte e il Regolamento UE sull&#x27;IA.</small></a>
+</div></div>
+<div class="sito-tema qui"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
+<a class="" href="prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
+<a class="" href="memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ne ha sette. E nessuna delle sette funziona come la memoria umana.</small></a>
+<a class="" href="normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="qui" href="normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Guide operative</button><div class="sito-menu">
+<a class="" href="Il%20Libro%20dei%20Prompting.html">Il Libro dei Prompting<small>360 prompt operativi su 8 livelli per un incarico di AI strategy enterprise: dalla prontezza dei dati al change management.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Strumenti</button><div class="sito-menu">
+<a class="" href="strumenti/banco-pilastri.html">Banco dei 4 pilastri<small>Smonta un prompt nei suoi quattro elementi portanti e vedi che cosa cambia togliendone uno.</small></a>
+<a class="" href="strumenti/come-vede-il-testo.html">Come il modello vede il testo<small>Il testo diventa token sotto i tuoi occhi: dove si spezzano le parole e quanto costa scrivere in italiano.</small></a>
+<a class="" href="strumenti/filtro-anonimizzazione.html">Il filtro dell&#x27;anonimizzazione<small>Che cosa togliere da un testo prima di darlo in pasto a un modello, e che cosa resta comunque riconoscibile.</small></a>
+<a class="" href="strumenti/banco-ruoli.html">Banco dei ruoli<small>Lo stesso compito assegnato a personaggi diversi: quanto cambia davvero la risposta.</small></a>
+<a class="" href="strumenti/compositore-formato.html">Compositore di formato<small>Costruisci la forma dell&#x27;output — tabella, elenco, schema — e guarda l&#x27;effetto sulla resa.</small></a>
+<a class="" href="strumenti/officina-catena.html">Officina della catena<small>Spezza un compito complesso in passaggi concatenati e osserva dove la catena si rompe.</small></a>
+<a class="" href="strumenti/officina-precisione.html">Officina della precisione<small>Prendi una richiesta ambigua e togli l&#x27;ambiguità un pezzo alla volta.</small></a>
+<a class="" href="strumenti/banco-esempi.html">Banco degli esempi<small>Zero, uno, pochi esempi: quanti ne servono davvero e quando cominciano a nuocere.</small></a>
+<a class="" href="strumenti/ancoraggio-documento.html">Ancoraggio al documento<small>Come si obbliga un modello a rispondere solo con quello che c&#x27;è nel documento.</small></a>
+<a class="" href="strumenti/verificatore-ragionamento.html">Verificatore di ragionamento<small>Metti alla prova un ragionamento in più passaggi e scopri dove si inceppa.</small></a>
+<a class="" href="strumenti/registro-iterazione.html">Registro dell&#x27;iterazione<small>Tieni traccia dei tentativi: che cosa hai cambiato, che cosa è migliorato, che cosa no.</small></a>
+<a class="" href="strumenti/banco-difese.html">Banco delle difese<small>Prova a far deragliare un prompt e vedi quali difese reggono.</small></a>
+<a class="" href="strumenti/officina-meta-prompt.html">Officina del meta-prompt<small>Usa il modello per scrivere il prompt: quando funziona e quando gira a vuoto.</small></a>
+<a class="" href="strumenti/compilatore-schede.html">Compilatore di schede<small>Documenta un prompt perché sia riusabile da un collega fra sei mesi.</small></a>
+<a class="" href="strumenti/mia-libreria.html">La mia libreria<small>Raccogli i prompt collaudati in una libreria da esportare. Non salva nulla: il file va scaricato.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">BMAD</button><div class="sito-menu">
+<a class="" href="bmad-anatomia.html">BMAD: cos&#x27;è e anatomia dell&#x27;installazione<small>Cos&#x27;è BMAD, come si colloca nell&#x27;harness engineering, il vocabolario prima dei comandi e dove finiscono davvero i file.</small></a>
+<a class="" href="bmad-install-lab.html">BMAD: laboratorio di installazione<small>Nove esercitazioni su macOS e Windows: prerequisiti, primo giro di prova, moduli, orchestratore, personalizzazione, aggiornamento.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Corsi in aula</button><div class="sito-menu">
+<span class="chiuso">Prompting avanzato per funzioni — Modulo 1<small>Tronco comune più quattro percorsi verticali, ciascuno con la propria data room e i propri esercizi.</small></span>
+<span class="chiuso">Tecniche di base di prompt engineering<small>Cinque lezioni: dal prompt vago alla libreria di prompt collaudati. Ogni lezione ha slide, laboratorio, strumenti e verifica.</small></span>
+</div></div>
+<span class="sito-sp"></span>
+<a class="sito-casa" href="index.html">Tutti i contenuti &#8594;</a>
+</nav>
+<script>
+(function(){
+  var bar=document.querySelector('.sito-bar'); if(!bar) return;
+  bar.querySelectorAll('.sito-tema>button').forEach(function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var t=b.parentNode, era=t.classList.contains('aperto');
+      bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+      t.classList.toggle('aperto', !era);
+    };
+  });
+  document.addEventListener('click',function(){
+    bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+})();
+</script><!-- /sito:menu -->
+
+<main>
+  <div class="tag">Corso di Alfabetizzazione sull'AI · Modulo 3 · strumento · dati al 28 novembre 2026</div>
+  <h1>Tutta la normativa sull'IA,<br><span>da sfogliare per atto, per obbligo, per data.</span></h1>
+  <p class="lead">Regolamenti europei, leggi e decreti italiani, linee guida, sentenze. Ogni voce dice <b>che cosa dispone, a chi, da quando</b> — e quanto è solida la fonte da cui l'abbiamo presa. Completa la guida <a href="normativa-ai-scadenze-obblighi.html">«Cosa devo fare, entro quando»</a>, ferma al 27 luglio 2026: qui trovi anche ciò che è arrivato dopo.</p>
+
+  <div class="conta" id="conta"></div>
+
+  <div class="avv"><b>Materiale didattico, non parere legale.</b> Un solo atto è stato riletto sul testo ufficiale in questa revisione (d.lgs. 179/2026, dalla Gazzetta); gli altri vengono da commenti professionali concordi o dalla guida del Modulo 3. Ogni scheda lo dichiara. Prima di decidere su un caso concreto, apri il testo ufficiale dal collegamento in scheda.</div>
+
+  <div class="barra">
+    <nav class="topnav" role="tablist" aria-label="Viste">
+      <button role="tab" data-v="novita">Novità<i id="n-novita"></i></button>
+      <button role="tab" data-v="atti">Atti<i id="n-atti"></i></button>
+      <button role="tab" data-v="obblighi">Obblighi per profilo<i id="n-obblighi"></i></button>
+      <button role="tab" data-v="calendario">Calendario<i id="n-calendario"></i></button>
+    </nav>
+    <div class="cerca">
+      <input type="search" id="q" placeholder="Cerca: sanzioni, lavoro, art. 50, deepfake, ACN…" aria-label="Cerca in tutta la normativa">
+      <output id="esito" for="q"></output>
+    </div>
+  </div>
+
+  <div class="vista" id="v-novita">
+    <p class="intro">Che cosa è cambiato dal 27 luglio 2026, data della guida del Modulo 3. In ordine dal più recente.</p>
+    <div id="l-novita"></div>
+  </div>
+
+  <div class="vista" id="v-atti">
+    <div class="filtri" id="f-atti"></div>
+    <div id="l-atti"></div>
+  </div>
+
+  <div class="vista" id="v-obblighi">
+    <p class="intro">Scegli chi sei. Restano solo le disposizioni che ti toccano, ordinate per data di applicazione.</p>
+    <div class="filtri" id="f-chi"></div>
+    <div class="filtri" id="f-quando"></div>
+    <div id="l-obblighi"></div>
+  </div>
+
+  <div class="vista" id="v-calendario">
+    <div class="filtri" id="f-cal"></div>
+    <div id="l-calendario"></div>
+  </div>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= DATI ================= */
+const AGG='2026-11-28';
+const VER={
+  p:['Testo ufficiale letto','Riletto sul testo pubblicato in Gazzetta in questa revisione.'],
+  s:['Fonti secondarie concordi','Ricavato da più commenti professionali che concordano; testo ufficiale non riletto.'],
+  u:['Fonte unica','Riportato da una sola fonte: da verificare prima di usarlo.'],
+  m:['Dalla guida del Modulo 3','Ripreso dalla guida, costruita sui testi normativi; non riverificato in questa revisione.']
+};
+const LIV={ue:'Unione europea — atti vincolanti',it:'Italia — leggi e decreti',soft:'Linee guida, codici, norme tecniche',giur:'Giurisprudenza e provvedimenti',iter:'In arrivo — non ancora vigente'};
+const CHI={tutti:'Tutti',forn:'Fornitore',depl:'Utilizzatore (deployer)',lav:'Datore di lavoro',prof:'Professionista',pa:'Pubblica amministrazione',fin:'Banca, finanza, assicurazione',gpai:'Fornitore di modelli GPAI',cat:'Importatore / distributore',san:'Sanità',scu:'Scuola e formazione',pol:'Forze di polizia e loro fornitori'};
+
+const ATTI=[
+ {id:'aiact',liv:'ue',t:'AI Act',est:'Reg. (UE) 2024/1689 · in vigore dal 1° agosto 2024',dal:'2024-08-01',ver:'m',
+  url:'http://data.europa.eu/eli/reg/2024/1689/oj',
+  cosa:`Il regolamento base. <b>Direttamente applicabile</b>: definisce i ruoli (fornitore, deployer, importatore, distributore), classifica i sistemi per rischio, impone gli obblighi e fissa i massimi delle sanzioni. Si applica a scaglioni; le date sui sistemi ad alto rischio sono state spostate dall'Omnibus.`},
+ {id:'omnibus',liv:'ue',t:'Omnibus digitale sull\'IA',est:'Reg. (UE) 2026/1744 dell\'8 luglio 2026 · GUUE 24 luglio 2026 · in vigore dal 27 luglio 2026',dal:'2026-07-27',ver:'s',
+  url:'http://data.europa.eu/eli/reg/2026/1744/oj',
+  cosa:`Modifica l'AI Act. Rinvia gli obblighi sull'alto rischio, aggiunge due divieti all'art. 5, attenua l'obbligo di alfabetizzazione, restringe la nozione di componente di sicurezza, sposta le macchine all'approccio settoriale e dà all'Ufficio per l'IA poteri di vigilanza diretta su alcuni sistemi.`},
+ {id:'pld',liv:'ue',t:'Direttiva sulla responsabilità per danno da prodotti difettosi',est:'Dir. (UE) 2024/2853 · abroga la dir. 85/374/CEE · si applica ai prodotti immessi dal 9 dicembre 2026',ver:'s',
+  url:'http://data.europa.eu/eli/dir/2024/2853/oj',
+  cosa:`Estende la responsabilità oggettiva del fabbricante al <b>software</b>, comunque fornito, e ai servizi digitali integrati. In Italia è recepita dal d.lgs. 211/2026. Vale per i prodotti immessi sul mercato dal 9 dicembre 2026.`},
+ {id:'l132',liv:'it',t:'Legge italiana sull\'IA',est:'L. 23 settembre 2025, n. 132 · in vigore dal 10 ottobre 2025',dal:'2025-10-10',ver:'m',
+  url:'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132',
+  cosa:`Dichiara di <b>non creare obblighi nuovi</b> rispetto all'AI Act (art. 3, c. 5). Fissa principi di settore, designa AgID e ACN, introduce norme penali e sul diritto d'autore, delega il Governo. Le deleghe dell'art. 24 sono state esercitate con i d.lgs. 160/2026 e 179/2026.`},
+ {id:'d160',liv:'it',nov:1,t:'Decreto su polizia, responsabilità penale e civile',est:'D.lgs. 9 settembre 2026, n. 160 · GU n. 214 del 15 settembre 2026 · in vigore dal 30 settembre 2026',dal:'2026-09-30',ver:'s',
+  url:'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-09-09;160',
+  cosa:`È lo schema AG 418 diventato legge: 22 articoli. Introduce il reato dell'<b>art. 437-bis c.p.</b>, il nuovo illecito 231 (<b>art. 25-vicies</b>), le regole civili su esibizione delle prove, nesso causale presunto e azione diretta contro l'assicuratore, e disciplina l'IA nell'attività di polizia.`,
+  nota:`<b>Cambiato rispetto allo schema</b> (fonte: Sistema Penale): nel 437-bis «pericolo concreto» è diventato «pericolo»; la pena più alta resta solo per il pericolo alla sicurezza dello Stato; l'utilizzatore professionale è uscito dal comma 1 ed è punito da un nuovo comma 4, solo se omette <i>intenzionalmente</i> la sorveglianza umana. Le norme civili (artt. 17-20) sono rimaste invariate. Non verificati sul testo: importo della sanzione al terzo che non esibisce, dettaglio delle interdittive, applicazione ai fatti anteriori.`},
+ {id:'d179',liv:'it',nov:1,t:'Decreto su autorità, sanzioni, lavoro e formazione',est:'D.lgs. 7 ottobre 2026, n. 179 · GU n. 234 dell\'8 ottobre 2026 · in vigore dal 23 ottobre 2026',dal:'2026-10-23',ver:'p',
+  url:'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-10-07;179',
+  cosa:`54 articoli in cinque capi. Rende operativa la vigilanza: <b>chi controlla, con quali poteri, con quali sanzioni</b>. Aggiunge una tutela del lavoratore nelle decisioni assistite da IA, la formazione obbligatoria per ordini professionali e sanità, lo spazio di sperimentazione e la tutela come segreto commerciale di dati e algoritmi di addestramento.`,
+  nota:`Molti pezzi operativi rinviano ad atti non ancora adottati: regolamento sui poteri ispettivi (DPCM), regolamenti sanzionatori di ACN e AgID, procedura reclami, registrazione nazionale, funzionamento della sandbox. Vedi «In arrivo».`},
+ {id:'d211',liv:'it',nov:1,t:'Decreto sulla responsabilità da prodotto difettoso',est:'D.lgs. 6 novembre 2026, n. 211 · GU 21 novembre 2026 · in vigore dal 6 dicembre 2026',dal:'2026-12-06',ver:'s',
+  url:'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-11-06;211',
+  cosa:`Recepisce la dir. 2024/2853 riscrivendo gli artt. 114-127 del Codice del consumo. Il software è prodotto; chi lo modifica in modo sostanziale risponde come fabbricante. Si somma, senza sostituirle, alle regole civili del d.lgs. 160/2026.`},
+ {id:'dm180',liv:'soft',t:'Linee guida ministeriali sull\'IA nel mondo del lavoro',est:'DM Lavoro 17 dicembre 2025, n. 180 · GU 21 gennaio 2026',dal:'2026-01-21',ver:'s',
+  url:'https://www.lavoro.gov.it/osservatorio-adozione-sistemi-intelligenza-artificiale/pagine/normative',
+  cosa:`Non creano obblighi vincolanti. Propongono un percorso in sei fasi per introdurre l'IA in azienda: formazione, supervisione umana, riduzione del divario digitale. Utili come traccia documentale di diligenza.`},
+ {id:'lg50',liv:'soft',t:'Linee guida e Codice di buone pratiche sulla trasparenza',est:'Codice del 10 giugno 2026 · Linee guida C(2026) 5054 final del 20 luglio 2026',dal:'2026-07-20',ver:'m',
+  url:'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',
+  cosa:`Spiegano come adempiere all'art. 50. L'adesione al Codice concentra i controlli sulla sua attuazione ma <b>non dà presunzione di conformità</b>. Nessuna etichettatura retroattiva dei contenuti prodotti prima del 2 agosto 2026.`},
+ {id:'en18286',liv:'soft',nov:1,t:'Prima norma armonizzata dell\'AI Act',est:'EN 18286:2026 · citata con dec. es. (UE) 2026/2274 del 12 ottobre 2026 · GUUE 14 ottobre 2026',dal:'2026-10-14',ver:'s',
+  url:'https://eur-lex.europa.eu/',
+  cosa:`Sistema di gestione della qualità ai fini dell'AI Act (art. 17). È l'unica norma citata in Gazzetta: per gestione dei rischi, dati, log, sorveglianza umana e robustezza <b>non esiste ancora una norma pubblicata</b>. La ISO/IEC 42001 non è armonizzata e non dà presunzione di conformità.`,
+  nota:`I commentatori segnalano un dubbio: l'art. 40, § 1 lega la presunzione di conformità ai requisiti della sezione 2, mentre l'art. 17 sta nella sezione 3. La portata esatta della presunzione va letta sulla decisione.`},
+ {id:'agid169',liv:'soft',nov:1,t:'Linee guida AgID per l\'adozione dell\'IA nella PA',est:'Determinazione AgID n. 169 del 9 novembre 2026',dal:'2026-11-09',ver:'s',
+  url:'https://www.agid.gov.it/',
+  cosa:`Circa 140 pagine, modello Plan-Do-Check-Act ispirato alla ISO/IEC 42001. Distinguono ciò che la PA <b>deve</b>, <b>dovrebbe</b> e <b>può</b> fare. Governance affidata al Responsabile per la transizione digitale, con DPO e referente cyber.`,
+  nota:`Le fonti lette non indicano un termine di adeguamento per gli enti. Le due linee guida gemelle su <i>sviluppo</i> e <i>acquisto</i> di sistemi di IA, in consultazione da marzo 2026, non risultano ancora adottate.`},
+ {id:'cass',liv:'giur',nov:1,t:'Avvocati e citazioni inventate dall\'IA',est:'Trib. Firenze, marzo 2025 · Trib. Siracusa n. 338 del 20 febbraio 2026 · Trib. Verona n. 315/2026 · Cass. n. 23006/2026',dal:'2026-06-01',ver:'s',
+  url:'https://www.italgiure.giustizia.it/sncass/',
+  cosa:`Linea ormai costante: chi deposita un atto risponde di ciò che contiene. Le allucinazioni sono «fatto notorio», quindi il mancato controllo è colpa. A Siracusa condanna complessiva di circa 30.000 euro; a Verona sanzione anche senza precedenti inventati, per una frase da chatbot rimasta nell'atto.`,
+  nota:`La sentenza di Cassazione n. 23006/2026 (l'uso dell'IA aggrava, non attenua, la colpa) è riportata da una sola testata: leggere il testo prima di citarla.`},
+ {id:'garante',liv:'giur',nov:1,t:'Garante privacy: chatbot e minori, IA a scuola',est:'Provv. n. 487 del 3 luglio 2026 (Character.AI) · Provv. n. 787 del 20 ottobre 2026 (parere al MIM)',dal:'2026-10-20',ver:'s',
+  url:'https://www.garanteprivacy.it/',
+  cosa:`Sanzione di 158.000 euro a Character Technologies per informativa, tutela dei minori, valutazione d'impatto e mancato rappresentante UE. Parere favorevole allo schema di decreto del Ministero dell'istruzione sull'uso dell'IA per studenti e docenti. Il GDPR continua ad applicarsi accanto all'AI Act.`},
+ {id:'cgue',liv:'giur',nov:1,t:'Corte di giustizia: chatbot e diritto d\'autore',est:'Causa C-250/25, Like Company c. Google Ireland · conclusioni dell\'avv. gen. Szpunar del 3 novembre 2026',dal:'2026-11-03',ver:'s',st:'iter',
+  url:'https://curia.europa.eu/',
+  cosa:`Prima causa sull'IA generativa davanti alla Grande Sezione: la risposta di un chatbot che riusa articoli di stampa è «riproduzione» e «comunicazione al pubblico»? <b>La sentenza non c'è ancora</b>. Le conclusioni dell'avvocato generale non vincolano la Corte.`,
+  nota:`Il contenuto delle conclusioni non è stato letto sul testo: non riportato qui per non attribuire alla Corte ciò che dicono i riassunti.`},
+ {id:'lg6',liv:'iter',t:'Linee guida sulla classificazione ad alto rischio',est:'Bozza della Commissione del 19 maggio 2026 · testo definitivo atteso',ver:'s',st:'iter',
+  url:'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',
+  cosa:`Circa 150 pagine di esempi su art. 6 e allegato III. Dovevano arrivare entro il 2 febbraio 2026. La bozza dice, fra l'altro, che un sistema che orienta in modo rilevante una decisione sul lavoro resta ad alto rischio anche se l'ultima parola è umana. <b>Non definitive, non vincolanti.</b>`},
+ {id:'omnidati',liv:'iter',t:'Omnibus digitale su dati, GDPR e cookie',est:'Proposta del 19 novembre 2025 · mandato del Consiglio del 21 ottobre 2026',ver:'s',st:'iter',
+  url:'https://oeil.secure.europarl.europa.eu/',
+  cosa:`È il binario separato da quello sull'IA. Il Parlamento non ha ancora una posizione e i triloghi non sono iniziati. <b>GDPR e direttiva ePrivacy restano invariati</b>: nessuna base giuridica nuova per addestrare modelli su dati personali.`},
+ {id:'attuativi',liv:'iter',nov:1,t:'Atti attuativi italiani attesi',est:'Previsti dai d.lgs. 160/2026 e 179/2026',ver:'p',st:'iter',
+  url:'https://www.acn.gov.it/',
+  cosa:`Senza questi atti la vigilanza esiste sulla carta ma non ha ancora procedura: DPCM sui poteri ispettivi di ACN; regolamenti sanzionatori di ACN e AgID; decreto ACN sui reclami; decreto ACN-AgID sulla registrazione nazionale; regole di accesso alla sandbox; decreti ministeriali su biometria per le forze di polizia.`,
+  nota:`La delega dell'art. 16 della legge 132/2025 (disciplina organica di dati e algoritmi di addestramento) scadeva il 10 ottobre 2026: il d.lgs. 179/2026 ne tocca un pezzo con la tutela come segreto commerciale. Se sia stato adottato altro non risulta dalle fonti consultate.`}
+];
+
+/* a: atto · r: riferimento · chi: profili · da: data di applicazione (null = non determinata) · it: in itinere */
+const DISP=[
+ {a:'aiact',r:'art. 5',chi:['tutti'],da:'2025-02-02',t:'Pratiche vietate',d:`Otto famiglie di usi che non si possono né vendere né adoperare: manipolazione, sfruttamento di vulnerabilità, punteggio sociale, polizia predittiva su sola profilazione, scraping facciale, emozioni al lavoro e a scuola, categorizzazione biometrica sensibile, identificazione biometrica in tempo reale.`},
+ {a:'aiact',r:'art. 4',chi:['forn','depl','lav','pa','prof'],da:'2025-02-02',t:'Alfabetizzazione sull\'IA',d:`Misure per sviluppare le competenze di chi usa i sistemi. Dopo l'Omnibus <b>non impone un livello specifico per ciascuna persona</b>: serve poter dimostrare formazione proporzionata. Il d.lgs. 179/2026 non prevede una sanzione pecuniaria dedicata.`},
+ {a:'aiact',r:'artt. 53-55',chi:['gpai'],da:'2025-08-02',t:'Obblighi sui modelli per finalità generali',d:`Documentazione tecnica, informazioni ai fornitori a valle, politica sul diritto d'autore, sintesi dei dati di addestramento. I modelli già sul mercato si adeguano entro il 2 agosto 2027.`},
+ {a:'aiact',r:'art. 50, §§ 1 e 2',chi:['forn'],da:'2026-08-02',t:'Trasparenza: dire che è un\'IA, marcare gli output',d:`Chi progetta un sistema che parla con le persone le informa che è un'IA. Chi genera audio, immagini, video o testo sintetici marca gli output in formato leggibile dalla macchina.`},
+ {a:'aiact',r:'art. 50, §§ 3 e 4',chi:['depl','lav','pa','prof'],da:'2026-08-02',t:'Trasparenza: deepfake, emozioni, testi d\'interesse pubblico',d:`Chi usa riconoscimento delle emozioni o categorizzazione biometrica informa le persone esposte. Chi pubblica deepfake, o testi generati per informare il pubblico senza revisione editoriale umana, lo dichiara.`},
+ {a:'omnibus',r:'art. 111 mod.',chi:['forn'],da:'2026-12-02',t:'Marcatura per i sistemi generativi già in commercio',d:`Chi aveva immesso sul mercato un sistema generativo prima del 2 agosto 2026 deve aver adeguato la marcatura leggibile dalla macchina. Per i sistemi nuovi l'obbligo vale già.`},
+ {a:'omnibus',r:'art. 5 mod.',chi:['tutti'],da:'2026-12-02',t:'Nuovi divieti: nudificazione e materiale pedopornografico sintetico',d:`Vietati i sistemi che generano immagini intime o sessualmente esplicite di persone riconoscibili senza consenso. Per il fornitore contano finalità e assenza di salvaguardie ragionevoli; per chi usa, solo l'impiego mirato a quel fine.`},
+ {a:'omnibus',r:'art. 6, §§ 1 bis-1 quater',chi:['forn'],da:'2026-07-27',t:'Componente di sicurezza: definizione ristretta',d:`I sistemi usati solo per assistenza, ottimizzazione, automazione o controllo qualità non sono componenti di sicurezza, salvo che il loro guasto metta a rischio salute e sicurezza.`},
+ {a:'omnibus',r:'all. I, sez. B',chi:['forn'],da:'2026-07-27',t:'Macchine: approccio settoriale',d:`Il regolamento Macchine passa alla sezione B: per questi prodotti la conformità viaggia sul regolamento di prodotto, non sull'AI Act per intero.`},
+ {a:'omnibus',r:'artt. 75 bis-75 quater',chi:['forn','gpai'],da:'2026-07-27',t:'Vigilanza diretta dell\'Ufficio per l\'IA',d:`Competenza esclusiva europea sui sistemi costruiti su un modello GPAI dello stesso fornitore o gruppo, e sui sistemi integrati in piattaforme e motori di ricerca molto grandi.`},
+ {a:'aiact',r:'capo III, sez. 1-3',chi:['forn','depl','lav','pa','fin','san','scu'],da:'2027-12-02',t:'Alto rischio dell\'allegato III',d:`Gestione dei rischi, governo dei dati, documentazione, log, sorveglianza umana, accuratezza; obblighi del deployer e valutazione d'impatto sui diritti fondamentali. Riguarda fra gli altri lavoro, istruzione, credito, assicurazioni vita e salute, servizi essenziali.`},
+ {a:'aiact',r:'art. 26, § 7',chi:['lav'],da:'2027-12-02',t:'Informare lavoratori e rappresentanti',d:`Prima di mettere in servizio un sistema ad alto rischio sul luogo di lavoro. Si somma all'informativa italiana già dovuta oggi.`},
+ {a:'aiact',r:'art. 27',chi:['pa','fin'],da:'2027-12-02',t:'Valutazione d\'impatto sui diritti fondamentali',d:`Prima del primo utilizzo, per enti pubblici, privati che erogano servizi pubblici, merito creditizio e assicurazioni vita e salute. In Italia la violazione ha un massimo ridotto: 1 milione o 0,5%.`},
+ {a:'aiact',r:'capo III · all. I',chi:['forn'],da:'2028-08-02',t:'Alto rischio dell\'allegato I',d:`IA come componente di sicurezza di prodotti già soggetti a valutazione di terzi: dispositivi medici, giocattoli, ascensori e simili.`},
+ {a:'aiact',r:'art. 111, § 2',chi:['pa','forn'],da:'2030-08-02',t:'Sistemi ad alto rischio della PA già in uso',d:`Adeguamento in ogni caso entro questa data. Il periodo di grazia vale per tipo e modello di sistema e cade con una modifica significativa della progettazione.`},
+
+ {a:'l132',r:'art. 13',chi:['prof'],da:'2025-10-10',t:'Informare il cliente sull\'uso dell\'IA',d:`L'IA serve solo ad attività strumentali e di supporto; le informazioni sui sistemi usati si comunicano al cliente con linguaggio chiaro, semplice ed esaustivo.`},
+ {a:'l132',r:'art. 11',chi:['lav'],da:'2025-10-10',t:'Informare il lavoratore',d:`Nei casi e modi dell'art. 1-bis del d.lgs. 152/1997. Dal 23 ottobre 2026 l'art. 41 del d.lgs. 179/2026 chiede che avvenga prima dell'avvio del trattamento.`},
+ {a:'l132',r:'artt. 14-15',chi:['pa'],da:'2025-10-10',t:'PA e giustizia: conoscibilità, tracciabilità, decisione umana',d:`L'IA è di supporto: il funzionario resta l'unico responsabile del provvedimento, il magistrato di ogni decisione.`},
+ {a:'l132',r:'art. 4',chi:['forn','depl','scu'],da:'2025-10-10',t:'Minori: consenso dei genitori sotto i 14 anni',d:`Per l'accesso alle tecnologie di IA e il conseguente trattamento dei dati. Va gestito nel flusso di registrazione.`},
+ {a:'l132',r:'art. 26 · art. 612-quater c.p.',chi:['tutti'],da:'2025-10-10',t:'Reato di diffusione di deepfake dannosi',d:`Reclusione da uno a cinque anni per chi diffonde senza consenso contenuti falsificati con IA idonei a ingannare, causando un danno ingiusto. In più: aggravante comune per i reati commessi con IA.`},
+ {a:'l132',r:'art. 25 · l. 633/1941',chi:['forn','gpai','prof'],da:'2025-10-10',t:'Diritto d\'autore ed estrazione di testo e dati',d:`Protette solo le opere frutto di lavoro intellettuale umano, anche con ausilio di IA. Il text and data mining è lecito entro gli artt. 70-ter e 70-quater; fuori è reato.`},
+
+ {a:'d160',r:'art. 12 · art. 437-bis c.p.',nov:1,chi:['forn','cat','depl'],da:'2026-09-30',t:'Reato di omesse misure di sicurezza sui sistemi ad alto rischio',d:`Chi, progettando, addestrando, producendo o immettendo sul mercato un sistema ad alto rischio, omette misure tecniche o di sorveglianza umana: reclusione da 1 a 5 anni se ne deriva pericolo per la vita o l'incolumità, da 2 a 8 se per la sicurezza dello Stato. Per colpa grave, pena ridotta. <b>L'utilizzatore professionale</b> risponde solo se omette intenzionalmente la sorveglianza umana.`},
+ {a:'d160',r:'art. 12 · 437-bis, c. 2',nov:1,chi:['tutti'],da:'2026-09-30',t:'Reato di alterazione di un sistema ad alto rischio',d:`Chi altera il funzionamento di un sistema ad alto rischio: da 2 a 6 anni, da 3 a 10 se il pericolo riguarda la sicurezza dello Stato.`},
+ {a:'d160',r:'art. 15 · art. 25-vicies d.lgs. 231/2001',nov:1,chi:['forn','depl','cat','fin'],da:'2026-09-30',t:'Responsabilità 231 dell\'ente',d:`Da 600 a 1.000 quote per il 437-bis, da 200 a 700 per il deepfake dannoso, più sanzioni interdittive. <b>Da fare ora:</b> aggiornare il modello organizzativo con un presidio sui sistemi di IA.`},
+ {a:'d160',r:'art. 17',nov:1,chi:['forn','depl','cat','fin'],da:'2026-09-30',t:'Il giudice può ordinare di esibire log e documentazione',d:`Basta che il danneggiato renda verosimile la domanda. Se non esibisci registri, gestione dei rischi, documentazione tecnica o regole di sorveglianza umana, i fatti allegati dall'altra parte possono essere ritenuti ammessi.`},
+ {a:'d160',r:'artt. 18-19',nov:1,chi:['forn','depl','cat','fin'],da:'2026-09-30',t:'Nesso causale presunto, conformità che non salva',d:`Se il danno deriva dalla violazione di un obbligo dell'AI Act, il nesso si presume salvo prova contraria. La conformità, anche certificata, non esclude di per sé la responsabilità.`},
+ {a:'d160',r:'artt. 16 e 20',nov:1,chi:['forn','depl','fin'],da:'2026-09-30',t:'Foro del danneggiato e azione diretta contro l\'assicuratore',d:`Il consumatore può agire vicino a casa. Può citare direttamente la tua assicurazione; chi riceve la richiesta comunica entro trenta giorni se esiste una polizza e con chi.`},
+ {a:'d160',r:'artt. 8-10 e 13 · art. 359-ter c.p.p.',nov:1,chi:['pol'],da:'2026-09-30',t:'Biometria nelle indagini e nella prevenzione',d:`Identificazione in tempo reale solo con autorizzazione giudiziaria motivata, per non più di quindici giorni prorogabili; risultati inutilizzabili se fuori dai casi. Riconoscimento facciale a posteriori solo dopo il reato.`},
+ {a:'d160',r:'art. 21',nov:1,chi:['pol'],da:'2027-09-30',t:'Sistemi di polizia già in uso: un anno per adeguarsi',d:`Vale per i sistemi sotto contratto, in sviluppo, in sperimentazione o in uso al 30 settembre 2026.`},
+
+ {a:'d179',r:'art. 5',nov:1,chi:['tutti'],da:'2026-10-23',t:'Chi vigila su di te',d:`<b>ACN</b> su tutti i sistemi di IA. <b>Banca d'Italia, CONSOB, IVASS</b> sull'alto rischio usato in credito, servizi finanziari e assicurazioni. <b>Garante privacy</b> solo nei casi dell'art. 74, § 8 dell'AI Act (contrasto, frontiere, giustizia, processi democratici). <b>AgID</b> è autorità di notifica: valuta gli organismi di certificazione.`},
+ {a:'d179',r:'artt. 15 e 17',nov:1,chi:['forn','depl','cat','fin'],da:'2026-10-23',t:'Poteri ispettivi',d:`Quelli dell'AI Act e degli artt. 14 e 16 del reg. (UE) 2019/1020. Sulle prove in condizioni reali, ispezioni a distanza o in loco <b>anche senza preavviso</b>. Le modalità arriveranno con un DPCM, per il quale il decreto non fissa un termine.`},
+ {a:'d179',r:'art. 23, c. 1',nov:1,chi:['tutti'],da:'2026-10-23',t:'Sanzione per pratiche vietate',d:`Fino a 35 milioni di euro o, se superiore, 7% del fatturato mondiale annuo. Salvo che il fatto sia reato.`},
+ {a:'d179',r:'art. 23, c. 2',nov:1,chi:['forn','depl','cat','lav','pa','prof'],da:'2026-10-23',t:'Sanzione per obblighi di filiera e trasparenza',d:`Fino a 15 milioni o 3% per gli obblighi di fornitori, rappresentanti, importatori, distributori e <b>deployer (art. 26)</b>, per la <b>trasparenza dell'art. 50</b> e per la segnalazione degli incidenti gravi.`},
+ {a:'d179',r:'art. 23, c. 3-4',nov:1,chi:['forn','depl','pa','fin'],da:'2026-10-23',t:'Sanzioni minori: informazioni false, FRIA, diritto alla spiegazione',d:`Fino a 7,5 milioni o 1% per informazioni inesatte o fuorvianti alle autorità. Fino a <b>1 milione o 0,5%</b> per la valutazione d'impatto dell'art. 27 e per il diritto alla spiegazione dell'art. 86.`},
+ {a:'d179',r:'artt. 22 e 23, c. 6-7',nov:1,chi:['tutti'],da:'2026-10-23',t:'Come si calcola, e quando si evita la multa',d:`Per violazioni di scarsa offensività l'autorità può ordinare di rimediare entro un termine, o disporre una dichiarazione pubblica se l'infrazione è cessata: chi non ottempera paga con aumento fino a un terzo. Conta se l'obbligo violato è formale o sostanziale. Per PMI, microimprese e start-up innovative vale il minore fra importo e percentuale.`},
+ {a:'d179',r:'art. 24',nov:1,chi:['tutti'],da:'2026-10-23',t:'Procedimento e pubblicità della sanzione',d:`Contestazione, provvedimento motivato, <b>pubblicazione per estratto sul sito dell'autorità</b>. Si applica la legge 689/1981 ma <b>non</b> il pagamento in misura ridotta. I regolamenti di ACN e AgID sui termini sono ancora da adottare.`},
+ {a:'d179',r:'art. 18',nov:1,chi:['tutti'],da:'2026-10-23',t:'Chiunque può presentare reclamo',d:`Le autorità ricevono i reclami dell'art. 85 dell'AI Act; se arrivano a quella sbagliata vengono trasmessi d'ufficio. Un reclamo non manifestamente infondato può aprire un procedimento.`},
+ {a:'d179',r:'art. 41, c. 1 e 4',nov:1,chi:['lav'],da:'2026-10-23',t:'Lavoro: la decisione finale è di una persona',d:`Assunzione, modifica e cessazione del rapporto, provvedimenti disciplinari e valutazioni delle prestazioni non possono fondarsi solo su un trattamento automatizzato: decide una persona con potere effettivo e autonomo. Il consenso del lavoratore non basta. <b>Il licenziamento in violazione è nullo</b>, come le altre decisioni. Vale per ogni sistema di IA, non solo ad alto rischio. Restano fuori ricerca e selezione delle candidature.`},
+ {a:'d179',r:'art. 41, c. 3',nov:1,chi:['lav'],da:'2026-10-23',t:'Lavoro: motivazione comprensibile su richiesta',d:`Informativa prima dell'avvio del trattamento. Il lavoratore può ottenere, da una persona, una motivazione intelligibile della decisione, con il peso avuto dall'IA e i principali parametri considerati.`},
+ {a:'d179',r:'art. 42',nov:1,chi:['lav'],da:'2026-10-23',t:'Lavoro: l\'IA entra nel documento di valutazione dei rischi',d:`I sistemi che incidono su organizzazione, ritmi, modalità della prestazione o decisioni rilevanti per la sicurezza si valutano ex art. 28 del d.lgs. 81/2008. Informazione e formazione dei lavoratori sui rischi specifici.`},
+ {a:'d179',r:'art. 47',nov:1,chi:['prof'],da:'2027-04-23',t:'Professioni: formazione sull\'IA con monte ore minimo',d:`La formazione iniziale e continua degli ordini include profili tecnici, giuridici e deontologici. Entro sei mesi gli organismi nazionali ne fissano contenuti e ore.`},
+ {a:'d179',r:'art. 49',nov:1,chi:['prof'],da:'2027-10-23',t:'Professioni: l\'equo compenso può variare con l\'uso dell\'IA',d:`Secondo la classe di rischio del sistema usato. I parametri vanno integrati entro dodici mesi.`},
+ {a:'d179',r:'art. 51',nov:1,chi:['san'],da:'2027-04-23',t:'Sanità: quota ECM dedicata all\'IA',d:`Entro sei mesi la Commissione nazionale fissa la percentuale dell'obbligo formativo triennale; AGENAS individua i programmi per la formazione manageriale.`},
+ {a:'d179',r:'artt. 36-38',nov:1,chi:['scu'],da:'2027-01-21',t:'Scuola: formazione di docenti e studenti',d:`Entro novanta giorni il Ministero dell'istruzione adotta il decreto sui criteri di formazione dei docenti e avvia un piano sull'uso di social e IA.`},
+ {a:'d179',r:'art. 40',nov:1,chi:['pa'],da:'2026-10-23',t:'PA: quadro minimo di competenze',d:`Il Ministro per la PA lo definisce con linee guida, sentite AgID e ACN, e coordina reclutamento e formazione tramite SNA e Formez. Tutto a risorse invariate.`},
+ {a:'d179',r:'art. 26',nov:1,chi:['forn','pa'],da:'2026-10-23',t:'Spazio di sperimentazione italiano per l\'IA',d:`Istituito sotto la vigilanza di AgID e ACN, con priorità a PMI e start-up. Non ancora accessibile: mancano le regole di funzionamento.`},
+ {a:'d179',r:'art. 52 · art. 98 c.p.i.',nov:1,chi:['forn','gpai'],da:'2026-10-23',t:'Dati e algoritmi di addestramento come segreto commerciale',d:`Architetture, funzioni di ottimizzazione, procedure e configurazioni di addestramento sono tutelabili se segrete, di valore e protette da misure adeguate.`},
+
+ {a:'d211',r:'artt. 114-127 cod. cons.',nov:1,chi:['forn','cat'],da:'2026-12-09',t:'Il software è un prodotto: responsabilità senza colpa',d:`Vale per i prodotti immessi sul mercato dal 9 dicembre 2026. Risponde il fabbricante, chi modifica in modo sostanziale, l'importatore e, in subordine, distributori e piattaforme che non identificano l'operatore entro un mese. Escluso il software libero fornito fuori da un'attività commerciale.`},
+ {a:'d211',r:'presunzioni',nov:1,chi:['forn','cat'],da:'2026-12-09',t:'Difetto presunto se non esibisci le prove',d:`Difetto e nesso si presumono anche in caso di mancato rispetto di requisiti di sicurezza obbligatori, o di eccessiva difficoltà tecnica per chi agisce. Dieci anni di esposizione, venticinque per i danni alla persona latenti.`},
+
+ {a:'agid169',r:'det. 169/2026',nov:1,chi:['pa'],da:'2026-11-09',t:'PA: strategia, governance e inventario dei sistemi',d:`La PA <b>deve</b> avere una strategia coerente con il PIAO, affidare la governance al Responsabile per la transizione digitale, definire indicatori per ogni caso d'uso, formare il personale e conservarne evidenza, vietare ai fornitori di riusare i dati per addestrare modelli per terzi. <b>Può</b> nominare un Responsabile IA.`},
+ {a:'dm180',r:'DM 180/2025',chi:['lav'],da:'2026-01-21',t:'Lavoro: percorso consigliato in sei fasi',d:`Non vincolante. Roadmap strutturata al posto delle sperimentazioni isolate, supervisione umana, trasparenza su selezione e valutazione.`},
+ {a:'cass',r:'giurisprudenza',nov:1,chi:['prof'],da:'2026-02-20',t:'Verificare ogni citazione prodotta con l\'IA',d:`Depositare precedenti inesistenti espone a condanna per lite temeraria e a responsabilità professionale. Non serve una norma nuova: bastano i doveri di diligenza.`},
+ {a:'en18286',r:'EN 18286:2026',nov:1,chi:['forn'],da:'2026-10-14',t:'Sistema qualità: c\'è una norma a cui allinearsi',d:`Per l'art. 17. Volontaria. Per gli altri requisiti dell'alto rischio le norme non ci sono ancora, e la Commissione ha proposto di allungarne i tempi di consegna.`},
+
+ {a:'attuativi',r:'d.lgs. 179/2026, artt. 15, 18, 24',nov:1,it:1,chi:['forn','depl','cat'],da:null,t:'Regole su ispezioni, reclami e procedimento sanzionatorio',d:`DPCM su proposta di ACN, decreto del direttore generale ACN, regolamenti di ACN e AgID. Nessun termine fissato dal decreto.`},
+ {a:'attuativi',r:'d.lgs. 179/2026, artt. 14 e 26',nov:1,it:1,chi:['forn','pa'],da:null,t:'Registrazione nazionale e accesso alla sandbox',d:`Decreti di ACN d'intesa con AgID. Finché mancano, la sandbox non è utilizzabile.`},
+ {a:'lg6',r:'art. 6, § 5 AI Act',it:1,chi:['forn','depl','lav','fin'],da:null,t:'Linee guida definitive sull\'alto rischio',d:`Da leggere appena escono: decidono molti casi di confine, soprattutto su lavoro e credito.`},
+ {a:'cgue',r:'C-250/25',nov:1,it:1,chi:['forn','gpai'],da:null,t:'Sentenza su chatbot e contenuti editoriali',d:`Dirà se riassumere o riprodurre articoli in una risposta richiede una licenza.`},
+ {a:'omnidati',r:'proposta',it:1,chi:['forn','depl','gpai'],da:null,t:'Possibili modifiche al GDPR',d:`Nulla cambia finché il regolamento non è adottato.`}
+];
+
+const CAL=[
+ ['2024-08-01','aiact','L\'AI Act entra in vigore'],
+ ['2025-02-02','aiact','Divieti e alfabetizzazione applicabili'],
+ ['2025-08-02','aiact','Modelli GPAI, governance, sanzioni dell\'art. 99'],
+ ['2025-10-10','l132','In vigore la legge 132/2025'],
+ ['2026-01-21','dm180','In Gazzetta le linee guida sull\'IA nel lavoro'],
+ ['2026-06-10','lg50','Codice di buone pratiche sulla trasparenza'],
+ ['2026-07-20','lg50','Linee guida della Commissione sull\'art. 50'],
+ ['2026-07-27','omnibus','In vigore l\'Omnibus sull\'IA'],
+ ['2026-08-02','aiact','Applicazione generale: obblighi di trasparenza dell\'art. 50'],
+ ['2026-09-30','d160','In vigore il d.lgs. 160/2026: reato 437-bis, 231, regole civili',1],
+ ['2026-10-10','l132','Scade la delega al Governo della legge 132/2025'],
+ ['2026-10-14','en18286','Prima norma armonizzata citata in Gazzetta UE',1],
+ ['2026-10-21','omnidati','Mandato del Consiglio sull\'Omnibus dati',1],
+ ['2026-10-23','d179','In vigore il d.lgs. 179/2026: vigilanza, sanzioni, tutela del lavoratore',1],
+ ['2026-11-03','cgue','Conclusioni dell\'avvocato generale nella causa C-250/25',1],
+ ['2026-11-09','agid169','AgID adotta le linee guida sull\'IA nella PA',1],
+ ['2026-11-21','d211','In Gazzetta il d.lgs. 211/2026 sui prodotti difettosi',1],
+ ['2026-12-02','omnibus','Nuovi divieti e marcatura per i sistemi generativi già in commercio'],
+ ['2026-12-06','d211','In vigore il d.lgs. 211/2026',1],
+ ['2026-12-09','d211','Il nuovo regime si applica ai prodotti immessi da oggi',1],
+ ['2027-01-21','d179','Termine per i decreti del Ministero dell\'istruzione (90 giorni)',1],
+ ['2027-04-23','d179','Termine per ordini professionali, ECM e AGENAS (6 mesi)',1],
+ ['2027-08-02','aiact','GPAI già sul mercato adeguati · sandbox nazionali operative'],
+ ['2027-09-30','d160','Sistemi di polizia già in uso adeguati',1],
+ ['2027-10-23','d179','Parametri dell\'equo compenso integrati (12 mesi)',1],
+ ['2027-12-02','aiact','Obblighi sull\'alto rischio dell\'allegato III'],
+ ['2028-08-02','aiact','Obblighi sull\'alto rischio dell\'allegato I'],
+ ['2030-08-02','aiact','Sistemi ad alto rischio della PA già in uso']
+];
+
+const NOV=[
+ ['2026-11-21','d211','Il software entra nella responsabilità da prodotto','Dal 9 dicembre 2026 chi immette software sul mercato risponde dei danni senza bisogno di colpa. Nella guida del Modulo 3 non c\'era.'],
+ ['2026-11-09','agid169','Linee guida AgID per la PA','Prima cornice operativa per gli enti: strategia, governance, inventario, formazione documentata.'],
+ ['2026-11-03','cgue','Chatbot e diritto d\'autore davanti alla Corte di giustizia','Depositate le conclusioni dell\'avvocato generale; sentenza attesa.'],
+ ['2026-10-23','d179','Parte la vigilanza: autorità, sanzioni, ispezioni','La guida diceva che i poteri sanzionatori «arriveranno con decreti ulteriori». Sono arrivati. Il massimo per FRIA e diritto alla spiegazione è 1 milione o 0,5%, non 15 milioni o 3%.'],
+ ['2026-10-23','d179','Lavoro: decisione umana obbligatoria, licenziamento nullo','Norma nuova, non prevista dalla guida, e vale per qualunque sistema di IA usato nel rapporto di lavoro.'],
+ ['2026-10-14','en18286','Prima norma armonizzata','Solo sul sistema qualità. La guida diceva che gli standard mancavano: ne è arrivato uno.'],
+ ['2026-09-30','d160','Lo schema AG 418 è legge','Reato, illecito 231 e regole civili sono vigenti, non più «in arrivo». Il reato è stato ritoccato: l\'utilizzatore professionale risponde solo per omissione intenzionale della sorveglianza umana; la guida riportava pene e struttura dello schema.'],
+ ['2026-08-26','cass','Giurisprudenza sulle allucinazioni','Tre tribunali e, secondo una fonte, la Cassazione: l\'avvocato risponde di ciò che deposita.'],
+ ['2026-08-02','aiact','Art. 50 applicabile','La guida lo dava come imminente: oggi è un obbligo scaduto da mesi.']
+];
+
+/* ================= MOTORE ================= */
+const $=id=>document.getElementById(id);
+const oggi=new Date(); oggi.setHours(0,0,0,0);
+const ISO=d=>new Date(d+'T00:00:00');
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const dt=d=>{const x=ISO(d);return x.getDate()+' '+MESI[x.getMonth()]+' '+x.getFullYear();};
+const giorni=d=>Math.round((ISO(d)-oggi)/864e5);
+const byId=Object.fromEntries(ATTI.map(a=>[a.id,a]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/<[^>]+>/g,' ');
+const st={v:'novita',q:'',liv:'tutti',chi:'tutti',quando:'tutti',cal:'tutti',aperti:new Set()};
+
+function stato(x){
+  if(x.it||x.st==='iter') return ['iter','In arrivo'];
+  if(x.da&&giorni(x.da)>0) return ['fut','Dal '+dt(x.da)];
+  return ['vig','Applicabile'];
+}
+function statoAtto(a){
+  if(a.st==='iter') return ['iter','In arrivo'];
+  if(a.dal&&giorni(a.dal)>0) return ['fut','In vigore dal '+dt(a.dal)];
+  return ['vig',a.liv==='giur'?'Pronunciato':'Vigente'];
+}
+const trova=(x,q)=>!q||q.split(/\s+/).every(w=>x._s.includes(w));
+ATTI.forEach(a=>a._s=norm([a.t,a.est,a.cosa,a.nota||'',LIV[a.liv]].join(' ')));
+DISP.forEach(d=>d._s=norm([d.t,d.d,d.r,byId[d.a].t,byId[d.a].est,d.chi.map(c=>CHI[c]).join(' ')].join(' ')));
+
+function chips(host,et,voci,chiave,dopo){
+  const h=$(host); h.innerHTML='<span class="et">'+et+'</span>';
+  voci.forEach(([k,l])=>{
+    const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=l;
+    b.setAttribute('aria-pressed',String(st[chiave]===k));
+    b.onclick=()=>{st[chiave]=k;h.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');dopo();};
+    h.appendChild(b);
+  });
+}
+const badge=(c,l)=>'<span class="b b-'+c+'">'+l+'</span>';
+const rifAtto=d=>'<button class="lnk" type="button" data-atto="'+d.a+'">'+d.r+' · '+byId[d.a].t+'</button>';
+function riga(d,extra){
+  const s=stato(d);
+  return '<div class="riga'+(extra||'')+'"><div class="q">'+badge(s[0],s[1])+(d.da&&s[0]==='vig'?'<br>dal '+dt(d.da):'')+
+    (s[0]==='fut'?'<br>fra '+giorni(d.da)+' giorni':'')+'</div><div><h4>'+d.t+(d.nov?' '+badge('nov','nuovo'):'')+'</h4><p>'+d.d+'</p>'+
+    '<div class="rif">'+rifAtto(d)+d.chi.map(c=>'<span class="chi">'+CHI[c]+'</span>').join('')+'</div></div></div>';
+}
+
+/* --- viste --- */
+function vAtti(){
+  const L=ATTI.filter(a=>(st.liv==='tutti'||a.liv===st.liv)&&(trova(a,st.q)||DISP.some(d=>d.a===a.id&&trova(d,st.q))));
+  let h='';
+  Object.keys(LIV).forEach(l=>{
+    const g=L.filter(a=>a.liv===l); if(!g.length)return;
+    h+='<div class="gruppo"><h2>'+LIV[l]+'</h2>';
+    g.forEach(a=>{
+      const s=statoAtto(a), ds=DISP.filter(d=>d.a===a.id), ap=st.aperti.has(a.id);
+      h+='<div class="atto'+(ap?' open':'')+'" id="atto-'+a.id+'"><button type="button" aria-expanded="'+ap+'" data-apri="'+a.id+'">'+
+        '<span class="tit">'+a.t+'</span><span class="bx">'+(a.nov?badge('nov','dopo il 27 lug'):'')+badge(s[0],s[1])+'</span>'+
+        '<span class="est">'+a.est+'</span></button><div class="corpo"><p>'+a.cosa+'</p>'+(a.nota?'<p>'+a.nota+'</p>':'')+
+        '<div class="meta"><div><span>Solidità della fonte</span><b>'+VER[a.ver][0]+'</b><br>'+VER[a.ver][1]+'</div>'+
+        '<div><span>Testo ufficiale</span><a href="'+a.url+'" target="_blank" rel="noopener noreferrer">Apri la fonte ↗</a><br>si apre in rete, fuori da questa pagina</div></div>'+
+        (ds.length?'<h3>Che cosa dispone — '+ds.length+' voci</h3>'+ds.map(d=>riga(d)).join(''):'')+'</div></div>';
+    });
+    h+='</div>';
+  });
+  $('l-atti').innerHTML=h||'<p class="vuoto">Nessun atto corrisponde. Prova un termine più corto o togli il filtro.</p>';
+  return L.length;
+}
+function vObblighi(){
+  const L=DISP.filter(d=>{
+    if(!trova(d,st.q))return false;
+    if(st.chi!=='tutti'&&!d.chi.includes(st.chi)&&!d.chi.includes('tutti'))return false;
+    const s=stato(d)[0];
+    if(st.quando==='oggi')return s==='vig';
+    if(st.quando==='prossimi')return s==='fut';
+    if(st.quando==='iter')return s==='iter';
+    if(st.quando==='nuovi')return !!d.nov;
+    return true;
+  }).sort((a,b)=>(a.da||'9999').localeCompare(b.da||'9999'));
+  $('l-obblighi').innerHTML=L.map(d=>riga(d)).join('')||'<p class="vuoto">Nessuna disposizione per questa combinazione.</p>';
+  return L.length;
+}
+function vCal(){
+  const L=CAL.filter(c=>(st.cal==='tutti'||(st.cal==='futuro'&&giorni(c[0])>=0)||(st.cal==='nuovi'&&c[3]))&&
+    (!st.q||norm(c[2]+' '+byId[c[1]].t+' '+dt(c[0])).includes(st.q)));
+  let h='',anno='',messo=false;
+  L.forEach(c=>{
+    const g=giorni(c[0]), y=c[0].slice(0,4);
+    if(!messo&&g>=0){h+='<div class="oggi">oggi · '+dt(oggi.toISOString().slice(0,10))+'</div>';messo=true;}
+    if(y!==anno){h+='<div class="anno">'+y+'</div>';anno=y;}
+    h+='<div class="riga'+(g<0?' passato':'')+'"><div class="q">'+dt(c[0])+'<br>'+(g<0?'passata':g===0?'oggi':'fra '+g+' giorni')+
+      '</div><div><h4>'+c[2]+(c[3]?' '+badge('nov','nuovo'):'')+'</h4><div class="rif"><button class="lnk" type="button" data-atto="'+c[1]+'">'+byId[c[1]].t+'</button></div></div></div>';
+  });
+  if(!messo&&L.length)h+='<div class="oggi">oggi</div>';
+  $('l-calendario').innerHTML=h||'<p class="vuoto">Nessuna data corrisponde.</p>';
+  return L.length;
+}
+function vNov(){
+  const L=NOV.filter(n=>!st.q||norm(n[2]+' '+n[3]+' '+byId[n[1]].t).includes(st.q));
+  $('l-novita').innerHTML=L.map(n=>'<div class="riga"><div class="q">'+dt(n[0])+'</div><div><h4>'+n[2]+'</h4><p>'+n[3]+
+    '</p><div class="rif"><button class="lnk" type="button" data-atto="'+n[1]+'">'+byId[n[1]].t+'</button></div></div></div>').join('')||
+    '<p class="vuoto">Nessuna novità corrisponde.</p>';
+  return L.length;
+}
+const VISTE={novita:vNov,atti:vAtti,obblighi:vObblighi,calendario:vCal};
+
+function disegna(){
+  let n=0;
+  Object.keys(VISTE).forEach(k=>{
+    const c=VISTE[k](); $('n-'+k).textContent=c; if(k===st.v)n=c;
+    $('v-'+k).classList.toggle('on',k===st.v);
+  });
+  document.querySelectorAll('.topnav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===st.v)));
+  $('esito').textContent=st.q?n+' risultati in questa vista':'';
+  try{history.replaceState(null,'','#'+st.v+(st.v==='atti'&&st.aperti.size?'/'+[...st.aperti].pop():''));}catch(e){}
+}
+function apriAtto(id){
+  st.v='atti';st.liv='tutti';st.q='';$('q').value='';st.aperti.add(id);
+  chipsAtti();disegna();
+  const el=$('atto-'+id); if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function chipsAtti(){chips('f-atti','Livello',[['tutti','Tutti']].concat(Object.entries(LIV).map(([k,l])=>[k,l.split(' — ')[0]])),'liv',disegna);}
+
+/* --- avvio --- */
+chipsAtti();
+chips('f-chi','Chi sei',[['tutti','Qualunque profilo']].concat(Object.entries(CHI).filter(([k])=>k!=='tutti')),'chi',disegna);
+chips('f-quando','Quando',[['tutti','Tutto'],['oggi','Già applicabile'],['prossimi','In arrivo con data'],['iter','Atteso, senza data'],['nuovi','Solo le novità']],'quando',disegna);
+chips('f-cal','Mostra',[['tutti','Tutte le date'],['futuro','Da oggi in poi'],['nuovi','Solo le novità']],'cal',disegna);
+
+const vig=DISP.filter(d=>stato(d)[0]==='vig').length, pross=CAL.filter(c=>giorni(c[0])>=0)[0];
+$('conta').innerHTML='<div><b>'+ATTI.length+'</b><span>atti e fonti schedati</span></div><div><b>'+DISP.length+
+  '</b><span>disposizioni, di cui '+vig+' già applicabili</span></div><div><b>'+ATTI.filter(a=>a.nov).length+
+  '</b><span>fonti nuove dal 27 luglio 2026</span></div>'+(pross?'<div><b>'+(giorni(pross[0])||'oggi')+
+  '</b><span>'+(giorni(pross[0])?'giorni alla prossima data: ':'')+dt(pross[0])+'</span></div>':'');
+
+document.querySelector('.topnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.v=b.dataset.v;disegna();}});
+$('q').addEventListener('input',e=>{st.q=norm(e.target.value.trim());disegna();});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-atto]'); if(a){apriAtto(a.dataset.atto);return;}
+  const o=e.target.closest('[data-apri]'); if(o){const id=o.dataset.apri;st.aperti.has(id)?st.aperti.delete(id):st.aperti.add(id);disegna();}
+});
+const h=location.hash.slice(1).split('/');
+if(VISTE[h[0]])st.v=h[0];
+if(h[1]&&byId[h[1]])st.aperti.add(h[1]);
+disegna();
+})();
+</script>
+<!-- sito:pie -->
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 28 novembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/normativa-ai-esploratore.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<!-- /sito:pie -->
+</body>
+</html>

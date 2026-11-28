@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Act, Omnibus, L. 132/2025 e decreto attuativo — obblighi, scadenze, obbligati</title>
+<title>AI Act, Omnibus, L. 132/2025 e decreti attuativi — obblighi, scadenze, obbligati</title>
 <style>
 :root{
   --bg:#0d0f14; --bg-2:#141821; --bg-3:#1b2030;
@@ -63,7 +63,7 @@ code{font-family:var(--mono);font-size:.87em;background:var(--bg-3);padding:2px 
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(188px,1fr))}
 .card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:19px}
 .card h4{margin-top:0}
 .card p{font-size:13.7px;margin-bottom:0}
@@ -267,6 +267,11 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 .xbtn:hover{border-color:var(--ac);color:var(--ac)}
 .xbtn.on{border-color:var(--ac);color:var(--ac);background:rgba(125,211,252,.12)}
 .cfg-act .sp{flex:1}
+.cfg-sanz{list-style:none;margin:0;padding:14px 20px 16px;border-top:1px solid var(--line);display:grid;gap:9px}
+.cfg-sanz li{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:13.5px;color:var(--tx-2);line-height:1.5}
+.cfg-sanz li b{color:var(--tx);font-weight:650}
+.cfg-sanz li>span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx-3);font-weight:700;padding-top:3px}
+@media(max-width:620px){.cfg-sanz li{grid-template-columns:1fr}}
 .cfg-note{font-size:11.5px;color:var(--tx-3);margin-top:14px;line-height:1.55}
 </style>
 </head>
@@ -315,7 +320,8 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <div class="sito-tema qui"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
 <a class="" href="prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
 <a class="" href="memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ne ha sette. E nessuna delle sette funziona come la memoria umana.</small></a>
-<a class="qui" href="normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreto attuativo: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="qui" href="normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="" href="normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
 </div></div>
 <div class="sito-tema"><button type="button">Guide operative</button><div class="sito-menu">
 <a class="" href="Il%20Libro%20dei%20Prompting.html">Il Libro dei Prompting<small>360 prompt operativi su 8 livelli per un incarico di AI strategy enterprise: dalla prontezza dei dati al change management.</small></a>
@@ -379,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
     <a href="#scadenze">4. Scadenze</a>
     <a href="#omnibus">5. Omnibus</a>
     <a href="#legge132">6. L. 132/2025</a>
-    <a href="#ag418">7. Decreto AG 418</a>
+    <a href="#ag418">7. Decreti attuativi</a>
     <a href="#sanzioni">8. Sanzioni</a>
     <a href="#checklist">9. Checklist</a>
     <a href="#quiz">10. Quiz</a>
@@ -390,10 +396,10 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <main>
 
 <section class="hero" style="border:none">
-  <div class="hero-tag">Corso di Alfabetizzazione sull'AI &nbsp;·&nbsp; Modulo 3 &nbsp;·&nbsp; aggiornato al 27 luglio 2026</div>
-  <h1>Quattro testi.<br>Una sola domanda:<br><span style="color:var(--ac)">cosa devo fare, entro quando.</span></h1>
-  <p class="lead">L'AI Act non è un adempimento unico con una data unica. È un sistema che assegna <strong>obblighi diversi a soggetti diversi in momenti diversi</strong>, e che negli ultimi mesi è stato riscritto nelle date da un regolamento di semplificazione, integrato in Italia da una legge nazionale e sta per essere completato da un decreto legislativo che cambia il calcolo del rischio per le imprese.</p>
-  <p class="lead" style="margin-top:14px">Questa pagina ricostruisce il quadro in ordine operativo: prima <em>chi sei</em>, poi <em>cosa usi</em>, poi <em>entro quando</em>. Il resto è conseguenza.</p>
+  <div class="hero-tag">Corso di Alfabetizzazione sull'AI &nbsp;·&nbsp; Modulo 3 &nbsp;·&nbsp; aggiornato al 28 novembre 2026</div>
+  <h1>Cinque testi.<br>Una sola domanda:<br><span style="color:var(--ac)">cosa devo fare, entro quando.</span></h1>
+  <p class="lead">L'AI Act non è un adempimento unico con una data unica. È un sistema che assegna <strong>obblighi diversi a soggetti diversi in momenti diversi</strong>, e che negli ultimi mesi è stato riscritto nelle date da un regolamento di semplificazione, integrato in Italia da una legge nazionale e completato, nell'autunno 2026, da due decreti legislativi: uno cambia il calcolo del rischio per le imprese, l'altro accende la vigilanza e le sanzioni.</p>
+  <p class="lead" style="margin-top:14px">Questa pagina ricostruisce il quadro in ordine operativo: prima <em>chi sei</em>, poi <em>cosa usi</em>, poi <em>entro quando</em>. Il resto è conseguenza. Per cercare una singola norma, o vedere solo ciò che tocca il tuo profilo, c'è l'<a href="normativa-ai-esploratore.html">esploratore della normativa</a>.</p>
 
   <div class="callout red" style="margin-top:32px">
     <p><strong>Avvertenza necessaria.</strong> Questo è materiale didattico, non un parere legale, e chi lo ha scritto non è un avvocato. I riferimenti sono tratti direttamente dai testi normativi citati in fondo, ma la qualificazione di un sistema concreto — <em>è ad alto rischio? sono fornitore o deployer?</em> — è un giudizio tecnico-giuridico che va fatto sul caso specifico. Per decisioni che espongono a sanzioni o responsabilità, serve un professionista.</p>
@@ -403,8 +409,8 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <!-- ===== 1. MAPPA ===== -->
 <section id="mappa">
   <div class="eyebrow">Parte 1 — Orientamento</div>
-  <h2>I quattro testi, e cosa fa ciascuno</h2>
-  <p class="sub">Non sono quattro discipline parallele: sono quattro strati sovrapposti, e solo uno dei quattro crea davvero obblighi nuovi per le imprese.</p>
+  <h2>I cinque testi, e cosa fa ciascuno</h2>
+  <p class="sub">Non sono cinque discipline parallele: sono strati sovrapposti. Gli obblighi tecnici stanno nel primo; il rischio penale e civile nel quarto; i controlli e le sanzioni italiane nel quinto.</p>
 
   <div class="grid g4">
     <div class="card" style="border-color:rgba(125,211,252,.3)">
@@ -426,16 +432,22 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
       <p>La legge italiana sull'IA. Dichiara espressamente di <strong>non creare obblighi nuovi</strong> rispetto all'AI Act (art. 3, c. 5). Aggiunge principi settoriali, designa le autorità, tocca il penale e il diritto d'autore, e delega il Governo a scrivere i decreti attuativi.</p>
     </div>
     <div class="card" style="border-color:rgba(192,132,252,.3)">
-      <div class="tagline" style="color:var(--vio)">In arrivo</div>
-      <h4>Schema AG 418</h4>
-      <div style="margin:6px 0 10px"><span class="law-chip">Atto del Governo n. 418</span></div>
-      <p>Schema di decreto legislativo, trasmesso alle Camere il 24 giugno 2026. Non è ancora legge. Introduce <strong>un nuovo reato, un nuovo illecito 231, e regole civili che rovesciano l'onere della prova</strong> a favore del danneggiato. È il pezzo che alza davvero la posta.</p>
+      <div class="tagline" style="color:var(--vio)">Penale e civile</div>
+      <h4>D.lgs. 160/2026</h4>
+      <div style="margin:6px 0 10px"><span class="law-chip">D.lgs. 9 set. 2026, n. 160</span></div>
+      <p>Era lo schema AG 418. In vigore dal <strong>30 settembre 2026</strong>. Introduce <strong>un nuovo reato, un nuovo illecito 231, e regole civili che rovesciano l'onere della prova</strong> a favore del danneggiato. È il pezzo che alza davvero la posta.</p>
+    </div>
+    <div class="card" style="border-color:rgba(248,113,113,.3)">
+      <div class="tagline" style="color:var(--no)">Vigilanza e sanzioni</div>
+      <h4>D.lgs. 179/2026</h4>
+      <div style="margin:6px 0 10px"><span class="law-chip">D.lgs. 7 ott. 2026, n. 179</span></div>
+      <p>In vigore dal <strong>23 ottobre 2026</strong>. Dice <strong>chi controlla, con quali poteri e con quali multe</strong>. Aggiunge una tutela del lavoratore nelle decisioni prese con l'IA e la formazione obbligatoria per professioni e sanità.</p>
     </div>
   </div>
 
   <h3>Chi comanda su cosa — la gerarchia in una riga</h3>
   <div class="callout">
-    <p>Il <strong>regolamento europeo</strong> è la fonte degli obblighi e delle sanzioni amministrative; si applica a te direttamente, oggi, senza intermediazione dello Stato italiano. La <strong>legge italiana</strong> non può aggiungere obblighi sui sistemi di IA (e infatti dichiara di non farlo), ma può fare tre cose che l'Unione le lascia: <em>designare le autorità</em>, <em>disciplinare settori di competenza nazionale</em> (sanità, lavoro, giustizia, professioni, PA), e <em>introdurre norme penali e civili</em>, che restano materia degli Stati membri. Il <strong>decreto attuativo</strong> esercita proprio quest'ultimo spazio: ed è per questo che, pur essendo l'ultimo arrivato, è quello che può cambiare di più la valutazione del rischio d'impresa.</p>
+    <p>Il <strong>regolamento europeo</strong> è la fonte degli obblighi e delle sanzioni amministrative; si applica a te direttamente, oggi, senza intermediazione dello Stato italiano. La <strong>legge italiana</strong> non può aggiungere obblighi sui sistemi di IA (e infatti dichiara di non farlo), ma può fare tre cose che l'Unione le lascia: <em>designare le autorità</em>, <em>disciplinare settori di competenza nazionale</em> (sanità, lavoro, giustizia, professioni, PA), e <em>introdurre norme penali e civili</em>, che restano materia degli Stati membri. I <strong>due decreti attuativi</strong> esercitano proprio questi spazi. Il d.lgs. 160/2026 occupa quello penale e civile: ed è per questo che può cambiare più di tutti la valutazione del rischio d'impresa. Il d.lgs. 179/2026 occupa quello delle autorità: da lì in poi le sanzioni europee hanno qualcuno che le irroga.</p>
   </div>
 
   <div class="callout" style="border-color:var(--vio);background:rgba(192,132,252,.06)">
@@ -549,9 +561,10 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 
       <div class="cfg-fondo">
         <div><div class="k">Da quando</div><div class="v" id="e-data">—</div></div>
-        <div><div class="k">Esposizione sanzionatoria</div><div class="v" id="e-sanzione">—</div></div>
+        <div><div class="k">Multa massima in Italia</div><div class="v" id="e-sanzione">—</div></div>
         <div><div class="k">Registrazione banca dati UE</div><div class="v" id="e-registro">—</div></div>
       </div>
+      <ul class="cfg-sanz" id="e-sanzioni" aria-label="Dettaglio delle sanzioni italiane"></ul>
     </div>
 
     <div class="cfg-sposta">
@@ -569,7 +582,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
       <button class="xbtn" id="cfg-link">Copia link a questa configurazione</button>
     </div>
 
-    <p class="cfg-note"><strong>A cosa serve e a cosa no.</strong> È uno strumento didattico costruito sulle regole citate in questa pagina — art. 5, art. 6 § 3, allegato III, art. 25, art. 50, art. 99 e le precisazioni del Reg. UE 2026/1744. Ricostruisce il ragionamento e mostra quali scelte progettuali spostano la classificazione: non è una valutazione di conformità, non sostituisce l'analisi del caso concreto e non tiene conto delle normative di settore che possono applicarsi in parallelo.</p>
+    <p class="cfg-note"><strong>A cosa serve e a cosa no.</strong> È uno strumento didattico costruito sulle regole citate in questa pagina — art. 5, art. 6 § 3, allegato III, art. 25, art. 50, art. 99 e le precisazioni del Reg. UE 2026/1744 — e, per le sanzioni, sull'art. 23 del d.lgs. 179/2026 e sul d.lgs. 160/2026. Ricostruisce il ragionamento e mostra quali scelte progettuali spostano la classificazione: non è una valutazione di conformità, non sostituisce l'analisi del caso concreto e non tiene conto delle normative di settore che possono applicarsi in parallelo.</p>
   </div>
 </section>
 
@@ -577,7 +590,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <section id="scadenze">
   <div class="eyebrow">Parte 4 — Il cuore</div>
   <h2>Tutte le scadenze, in ordine</h2>
-  <p class="sub">Date aggiornate al Reg. UE 2026/1744, in vigore dal 27 luglio 2026. Filtra per il profilo che ti interessa: quasi nessuno deve occuparsi di tutte le righe.</p>
+  <p class="sub">Date aggiornate al 28 novembre 2026, decreti italiani compresi. Filtra per il profilo che ti interessa: quasi nessuno deve occuparsi di tutte le righe.</p>
 
   <div class="tl-ctrl" id="tl-filters"></div>
   <div class="tl" id="tl"></div>
@@ -629,24 +642,32 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
   <div id="l132"></div>
 </section>
 
-<!-- ===== 7. AG 418 ===== -->
+<!-- ===== 7. DECRETI ATTUATIVI ===== -->
 <section id="ag418">
-  <div class="eyebrow">Parte 7 — Quello che sta arrivando</div>
-  <h2>Schema AG 418: il decreto che cambia il calcolo</h2>
-  <p class="sub">Schema di decreto legislativo trasmesso al Senato il 24 giugno 2026, in attesa dei pareri parlamentari. <strong>Non è ancora diritto vigente</strong> e il testo può cambiare — ma la direzione è chiara e vale la pena prepararsi.</p>
+  <div class="eyebrow">Parte 7 — Quello che è arrivato</div>
+  <h2>D.lgs. 160/2026: il decreto che cambia il calcolo</h2>
+  <p class="sub">Era lo schema AG 418. È il decreto legislativo 9 settembre 2026, n. 160, pubblicato in Gazzetta n. 214 del 15 settembre e <strong>in vigore dal 30 settembre 2026</strong>. Il testo finale ha ritoccato il reato; le regole civili sono rimaste quelle dello schema.</p>
 
   <div class="callout vio">
-    <p><strong>Perché per un'impresa è il testo più rilevante dei quattro.</strong> L'AI Act minaccia sanzioni amministrative, che sono spiacevoli ma prevedibili. Questo decreto fa tre cose di natura diversa: introduce <em>un reato</em> che può colpire chi progetta, addestra, produce, immette sul mercato o usa professionalmente un sistema ad alto rischio; aggiunge quel reato al <em>catalogo 231</em>, con sanzioni pecuniarie nella fascia alta e sanzioni interdittive; e rende la <em>documentazione di conformità</em> prodotta per l'AI Act direttamente esibibile in giudizio civile, con l'onere della prova spostato a sfavore di chi la detiene. Il rischio smette di essere una voce di bilancio e diventa un rischio personale, d'impresa e organizzativo.</p>
+    <p><strong>Perché per un'impresa è il testo più rilevante dei cinque.</strong> L'AI Act minaccia sanzioni amministrative, che sono spiacevoli ma prevedibili. Questo decreto fa tre cose di natura diversa: introduce <em>un reato</em> che può colpire chi progetta, addestra, produce, immette sul mercato o usa professionalmente un sistema ad alto rischio; aggiunge quel reato al <em>catalogo 231</em>, con sanzioni pecuniarie nella fascia alta e sanzioni interdittive; e rende la <em>documentazione di conformità</em> prodotta per l'AI Act direttamente esibibile in giudizio civile, con l'onere della prova spostato a sfavore di chi la detiene. Il rischio smette di essere una voce di bilancio e diventa un rischio personale, d'impresa e organizzativo.</p>
   </div>
 
   <div id="ag"></div>
+
+  <h3>D.lgs. 179/2026: chi controlla, e con quali sanzioni</h3>
+  <p>Decreto legislativo 7 ottobre 2026, n. 179, in Gazzetta n. 234 dell'8 ottobre, <strong>in vigore dal 23 ottobre 2026</strong>. Cinquantaquattro articoli. È l'unico dei cinque testi che questa revisione ha riletto sul testo pubblicato in Gazzetta.</p>
+  <div id="ag2"></div>
+
+  <div class="callout amb">
+    <p><strong>La vigilanza c'è, la procedura non ancora.</strong> Il decreto rinvia ad atti che al 28 novembre 2026 non risultano adottati: il regolamento sui poteri ispettivi di ACN (un DPCM, senza termine), i regolamenti sanzionatori di ACN e AgID, la procedura per i reclami, la registrazione nazionale, le regole di accesso allo spazio di sperimentazione. Finché mancano, un'ispezione è possibile ma il suo svolgimento non è ancora disciplinato nel dettaglio.</p>
+  </div>
 </section>
 
 <!-- ===== 8. SANZIONI ===== -->
 <section id="sanzioni">
   <div class="eyebrow">Parte 8 — Le conseguenze</div>
   <h2>Cosa si rischia, e da quando</h2>
-  <p class="sub">Le sanzioni amministrative dell'AI Act sono applicabili dal 2 agosto 2025. In Italia la designazione delle autorità è già fatta; l'attribuzione dei poteri sanzionatori passa dai decreti delegati.</p>
+  <p class="sub">Le sanzioni amministrative dell'AI Act sono applicabili dal 2 agosto 2025. In Italia, dal 23 ottobre 2026, il d.lgs. 179/2026 dice chi le irroga e fissa i massimi anche dove il regolamento li lasciava agli Stati.</p>
 
   <div class="tbl-wrap">
     <table>
@@ -667,12 +688,21 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
         <tr><td><b>Piccole imprese a media capitalizzazione</b></td>
           <td>Si applica <b>il minore</b> fra percentuale e importo fisso</td>
           <td>Novità del Reg. UE 2026/1744</td><td>Estende alle <i>small mid-cap</i> il trattamento già previsto per le PMI.</td></tr>
-        <tr><td><b>Nuovo reato ex art. 437-bis c.p.</b><br><span style="font-size:12px;color:var(--tx-3)">omessa adozione di misure di sicurezza / alterazione</span></td>
-          <td>Reclusione da <b>1 a 5 anni</b>, fino a <b>3-10 anni</b> nei casi più gravi</td>
-          <td class="part">Schema AG 418 — non ancora vigente</td><td>Responsabilità penale personale, non sanzione d'impresa.</td></tr>
+        <tr><td><b>Trasparenza (art. 50) e obblighi del deployer (art. 26)</b></td>
+          <td><b style="color:var(--org)">15 M€ o 3%</b>, se superiore</td>
+          <td class="yes">D.lgs. 179/2026, art. 23, c. 2</td><td>Stessa fascia degli obblighi di fornitori, importatori e distributori. Salvo che il fatto sia reato.</td></tr>
+        <tr><td><b>Valutazione d'impatto (art. 27) e diritto alla spiegazione (art. 86)</b></td>
+          <td><b style="color:var(--amb)">1 M€ o 0,5%</b>, se superiore</td>
+          <td class="yes">D.lgs. 179/2026, art. 23, c. 4</td><td>L'art. 99 non li copre: il massimo l'ha scelto l'Italia, ed è il più basso della tabella.</td></tr>
+        <tr><td><b>Violazioni di scarsa offensività</b></td>
+          <td>Ordine di rimediare entro un termine, o dichiarazione pubblica; se non ottemperi, multa <b>aumentata fino a un terzo</b></td>
+          <td class="yes">D.lgs. 179/2026, art. 22</td><td>Alternativa alla multa, a discrezione dell'autorità. Non esiste il pagamento in misura ridotta.</td></tr>
+        <tr><td><b>Reato ex art. 437-bis c.p.</b><br><span style="font-size:12px;color:var(--tx-3)">omessa adozione di misure di sicurezza / alterazione</span></td>
+          <td>Reclusione da <b>1 a 5 anni</b>; da <b>2 a 8</b> se è in pericolo la sicurezza dello Stato; fino a <b>3-10</b> per l'alterazione</td>
+          <td class="yes">D.lgs. 160/2026 — in vigore dal 30 set. 2026</td><td>Responsabilità penale personale, non sanzione d'impresa.</td></tr>
         <tr><td><b>Responsabilità dell'ente ex d.lgs. 231/2001</b></td>
           <td><b>600-1.000 quote</b> per il 437-bis; <b>200-700 quote</b> per il deepfake dannoso; più sanzioni interdittive</td>
-          <td class="part">Schema AG 418 — non ancora vigente</td><td>La forbice del 437-bis si colloca nella fascia alta del catalogo 231.</td></tr>
+          <td class="yes">D.lgs. 160/2026 — in vigore dal 30 set. 2026</td><td>La forbice del 437-bis si colloca nella fascia alta del catalogo 231.</td></tr>
         <tr><td><b>Illecita diffusione di deepfake dannosi</b> (art. 612-quater c.p.)</td>
           <td>Reclusione da <b>1 a 5 anni</b></td>
           <td class="yes">Già in vigore — L. 132/2025</td><td>Procedibile a querela, salvo i casi di procedibilità d'ufficio previsti dalla norma.</td></tr>
@@ -683,6 +713,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
   <div class="callout">
     <p><strong>Prima dell'Italia: un pezzo di vigilanza è salito a Bruxelles.</strong> L'Omnibus attribuisce all'<em>Ufficio per l'IA</em> il ruolo e i poteri di autorità di vigilanza del mercato, con <strong>competenza esclusiva</strong>, sui sistemi basati su modelli per finalità generali quando modello e sistema sono sviluppati dallo stesso fornitore o da fornitori della stessa impresa — e sui deployer interni a quella stessa impresa. I poteri della Commissione si estendono inoltre ai sistemi che sono, o sono integrati in, piattaforme e motori di ricerca di dimensioni molto grandi ai sensi del DSA. Per queste fasce, l'interlocutore non è l'autorità italiana. Il coordinamento è retto da leale cooperazione, proporzionalità e <em>ne bis in idem</em>, con obbligo di tenere conto delle sanzioni già inflitte per la stessa condotta.</p>
     <p><strong>Chi vigila, in Italia.</strong> La legge 132/2025 designa <em>AgID</em> come autorità di notifica e <em>ACN</em> come autorità di vigilanza del mercato e punto di contatto unico con le istituzioni europee, comprese le attività ispettive e sanzionatorie. Restano autorità di vigilanza del mercato, per i rispettivi settori, <em>Banca d'Italia</em>, <em>CONSOB</em> e <em>IVASS</em>. Restano inoltre pienamente ferme le competenze del <em>Garante privacy</em> e dell'<em>AGCOM</em>: un singolo sistema può quindi essere valutato contemporaneamente sotto AI Act, GDPR e DSA, da autorità diverse, con conseguenze cumulabili.</p>
+    <p><strong>Che cosa ha aggiunto il d.lgs. 179/2026.</strong> Come autorità di vigilanza <em>ai sensi dell'AI Act</em> il Garante interviene solo nei casi dell'art. 74, § 8: contrasto, frontiere, giustizia, processi democratici. Chiunque può presentare reclamo; se arriva all'autorità sbagliata viene trasmesso d'ufficio. Il provvedimento sanzionatorio è <em>pubblicato per estratto</em> sul sito dell'autorità: alla multa si somma il danno reputazionale.</p>
   </div>
 </section>
 
@@ -713,7 +744,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <!-- ===== 10. QUIZ ===== -->
 <section id="quiz">
   <div class="eyebrow">Parte 10 — Verifica</div>
-  <h2>Otto domande</h2>
+  <h2>Undici domande</h2>
   <p class="sub">Le confusioni che si incontrano più spesso, comprese alcune che circolano in articoli divulgativi.</p>
   <div id="quizbox"></div>
   <div id="quizres" style="margin-top:20px;padding:18px 22px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);display:none">
@@ -726,11 +757,11 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 <section id="fonti">
   <div class="eyebrow">Riferimenti</div>
   <h2>Fonti</h2>
-  <p class="sub">I contenuti di questa pagina sono ricavati direttamente dai testi normativi forniti. Le fonti giornalistiche e professionali sono usate solo per la conferma di date di pubblicazione e numerazione.</p>
+  <p class="sub">I contenuti fino al 27 luglio 2026 sono ricavati direttamente dai testi normativi. Per l'aggiornamento del 28 novembre 2026 ogni fonte dichiara se il testo è stato riletto o se ci si è affidati a commenti. Le fonti giornalistiche e professionali sono usate solo per la conferma di date di pubblicazione e numerazione.</p>
   <ol class="src-list" id="fonti-box"></ol>
 
   <div class="callout red" style="margin-top:26px">
-    <p><strong>Limiti di questo materiale.</strong> Tre in particolare. <em>Primo</em>: lo schema AG 418 è un atto in itinere — il testo definitivo può differire, e finché non è pubblicato in Gazzetta non produce effetti. <em>Secondo</em>: la delega dell'art. 24 della legge 132/2025 copre anche materie non trattate da questo schema — poteri di vigilanza, adeguamento sanzionatorio, alfabetizzazione — che arriveranno con uno o più decreti separati. <em>Terzo</em>: la qualificazione concreta di un sistema resta un giudizio da fare caso per caso. Questa pagina serve a farsi le domande giuste, non a chiudere le risposte.</p>
+    <p><strong>Limiti di questo materiale.</strong> Tre in particolare. <em>Primo</em>: del d.lgs. 160/2026 non è stato riletto il testo in Gazzetta; ciò che se ne dice viene da commenti professionali concordi. Restano da verificare l'importo della sanzione al terzo che non esibisce, il dettaglio delle sanzioni interdittive e l'applicazione ai fatti anteriori al 30 settembre 2026. <em>Secondo</em>: il d.lgs. 179/2026 rinvia a regolamenti non ancora adottati, e l'esito della delega dell'art. 16 della legge 132/2025 su dati e algoritmi di addestramento non risulta dalle fonti consultate. <em>Terzo</em>: la qualificazione concreta di un sistema resta un giudizio da fare caso per caso. Questa pagina serve a farsi le domande giuste, non a chiudere le risposte.</p>
   </div>
 </section>
 
@@ -740,7 +771,7 @@ footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;colo
 
 <footer>
   Materiale didattico · Modulo 3: quadro normativo europeo e italiano sull'intelligenza artificiale<br>
-  <span style="color:var(--line-2)">Aggiornato al 27 luglio 2026 · Non costituisce parere legale · Pagina autonoma, funziona offline</span>
+  <span style="color:var(--line-2)">Aggiornato al 28 novembre 2026 · Non costituisce parere legale · Pagina autonoma, funziona offline</span>
 </footer>
 
 <script>
@@ -799,7 +830,7 @@ function mkAcc(host,items){
       ['Sempre, oggi','Alfabetizzazione IA (art. 4) per il personale che usa i sistemi, e rispetto dei divieti (art. 5). Applicabili dal 2 febbraio 2025.'],
       ['Sempre','Usare il sistema conformemente alle istruzioni del fornitore (art. 26, § 1). Uscire dalle istruzioni può farti scivolare nella posizione di fornitore.'],
       ['Se il sistema è ad alto rischio','Sorveglianza umana affidata a persone con competenza e autorità adeguate; controllo della pertinenza dei dati di input che controlli tu; conservazione dei log per almeno sei mesi; monitoraggio del funzionamento e segnalazione al fornitore delle anomalie.'],
-      ['Se sei datore di lavoro','Informare i lavoratori e i loro rappresentanti prima di mettere in servizio un sistema ad alto rischio sul luogo di lavoro (art. 26, § 7). In Italia si somma l\'obbligo informativo dell\'art. 11 della legge 132/2025, che rinvia al d.lgs. 152/1997.'],
+      ['Se sei datore di lavoro','Informare i lavoratori e i loro rappresentanti prima di mettere in servizio un sistema ad alto rischio sul luogo di lavoro (art. 26, § 7). In Italia si somma l\'obbligo informativo dell\'art. 11 della legge 132/2025, che rinvia al d.lgs. 152/1997. E dal 23 ottobre 2026 l\'art. 41 del d.lgs. 179/2026 vale per <b>qualunque</b> sistema di IA, non solo ad alto rischio: su assunzione, modifica e cessazione del rapporto, sanzioni disciplinari e valutazioni decide una persona; il licenziamento in violazione è nullo.'],
       ['Se decidi su persone fisiche','Informare la persona interessata quando un sistema ad alto rischio dell\'allegato III è usato per prendere o assistere una decisione che la riguarda (art. 26, § 11); a quell\'informativa corrisponde il diritto della persona di ottenere, su richiesta, una spiegazione chiara e significativa del ruolo del sistema nella decisione (art. 86).'],
       ['Se sei ente pubblico o certi privati','Valutazione d\'impatto sui diritti fondamentali — FRIA — prima del primo utilizzo (art. 27). Riguarda organismi di diritto pubblico, soggetti privati che erogano servizi pubblici, e chi usa IA per merito creditizio o per prezzi e rischi in assicurazioni vita e salute.'],
       ['Se produci contenuti sintetici','Se generi o manipoli deepfake, o testi pubblicati per informare il pubblico su questioni di interesse pubblico, devi dichiararlo (art. 50, §§ 4). Se usi chatbot o riconoscimento emozioni, devi informare le persone.']
@@ -917,7 +948,7 @@ document.addEventListener('click',e=>{
 
 /* ===== TIMELINE ===== */
 (function(){
-  const OGGI=new Date('2026-07-27');
+  const OGGI=new Date(); OGGI.setHours(0,0,0,0);
   const F=[['all','Tutte'],['forn','Fornitori'],['depl','Utilizzatori (deployer)'],['alto','Alto rischio'],['gpai','Modelli general purpose'],['ita','Italia'],['pa','Settore pubblico']];
   const T=[
     {d:'2024-08-01',l:'1 agosto 2024',t:'L\'AI Act entra in vigore',c:['forn','depl','alto','gpai'],
@@ -931,7 +962,7 @@ document.addEventListener('click',e=>{
     {d:'2026-01-08',l:'8 gennaio 2026',t:'Termine per il decreto sull\'Osservatorio lavoro',c:['ita'],
      p:'Novanta giorni dall\'entrata in vigore della legge per il decreto del Ministro del lavoro che stabilisce composizione, funzionamento e compiti dell\'Osservatorio sull\'adozione di sistemi di IA nel mondo del lavoro. È un termine per l\'amministrazione, non per le imprese.',src:'L. 132/2025, art. 12, c. 2',who:['Ministero del lavoro']},
     {d:'2026-06-24',l:'24 giugno 2026',t:'Schema AG 418 trasmesso alle Camere',c:['ita','depl','forn'],
-     p:'Lo schema di decreto legislativo su IA e attività di polizia, responsabilità penale e responsabilità civile arriva al Senato per il parere delle Commissioni competenti.',src:'Atto del Governo n. 418',who:['Parlamento']},
+     p:'Lo schema di decreto legislativo su IA e attività di polizia, responsabilità penale e responsabilità civile arriva al Senato per il parere delle Commissioni competenti. Diventerà il d.lgs. 160/2026.',src:'Atto del Governo n. 418',who:['Parlamento']},
     {d:'2026-06-10',l:'10 giugno 2026',t:'Pubblicato il Codice di buone pratiche sulla trasparenza',c:['forn','depl'],
      p:'Viene pubblicato il Code of Practice on the transparency of AI-generated content, articolato in una sezione per i fornitori e una per i deployer. Sarà valutato adeguato dalla Commissione il mese successivo.',src:'Commissione europea',who:['fornitori','deployer']},
     {d:'2026-07-20',l:'20 luglio 2026',t:'Linee guida della Commissione sull\'art. 50',c:['forn','depl'],
@@ -942,10 +973,26 @@ document.addEventListener('click',e=>{
      p:'Terzo giorno successivo alla pubblicazione. Da oggi le nuove date di applicazione degli obblighi sui sistemi ad alto rischio sono diritto vigente, e valgono le semplificazioni per PMI e piccole imprese a media capitalizzazione.',src:'Reg. UE 2026/1744, art. 4',who:['tutti']},
     {d:'2026-08-02',l:'2 agosto 2026',t:'Applicazione generale dell\'AI Act — obblighi di trasparenza',c:['forn','depl','ita','pa'],
      p:'Scatta la data di applicazione generale del regolamento. Per la maggior parte delle imprese il pezzo concreto è l\'articolo 50: informare quando si interagisce con un\'IA, marcare i contenuti sintetici in formato leggibile dalla macchina, dichiarare i deepfake, informare chi è esposto a riconoscimento emozioni o categorizzazione biometrica. Non serve essere ad alto rischio per esserne toccati.',src:'Reg. UE 2024/1689, art. 113',who:['fornitori','deployer','chiunque generi contenuti']},
-    {d:'2026-08-23',l:'circa 23 agosto 2026',t:'Scadono i 60 giorni per i pareri parlamentari su AG 418',c:['ita'],
-     p:'Decorsi sessanta giorni dalla trasmissione, il decreto può essere emanato anche in mancanza dei pareri. La data è indicativa e va verificata sul calendario parlamentare.',src:'L. 132/2025, art. 24, c. 4',who:['Governo','Parlamento']},
-    {d:'2026-10-10',l:'10 ottobre 2026',t:'Scade la delega al Governo',c:['ita','forn','depl'],
-     p:'Dodici mesi dall\'entrata in vigore della legge 132/2025 per adottare i decreti legislativi di adeguamento all\'AI Act (art. 24) e la disciplina su dati, algoritmi e metodi matematici per l\'addestramento (art. 16). Il termine può essere prorogato di sessanta giorni se quello per i pareri scade nei trenta giorni antecedenti o successivamente.',src:'L. 132/2025, artt. 16 e 24',who:['Governo']},
+    {d:'2026-09-30',l:'30 settembre 2026',t:'In vigore il d.lgs. 160/2026: reato, 231, regole civili',c:['ita','depl','forn','alto'],
+     p:'Lo schema AG 418 è legge. Da oggi sono vigenti il reato dell\'art. 437-bis c.p., il nuovo illecito 231 dell\'art. 25-vicies, l\'ordine di esibizione della documentazione, la presunzione del nesso causale e l\'azione diretta contro l\'assicuratore.',src:'D.lgs. 9 settembre 2026, n. 160',who:['fornitori','deployer','enti con modello 231']},
+    {d:'2026-10-14',l:'14 ottobre 2026',t:'Prima norma armonizzata citata in Gazzetta UE',c:['forn','alto'],
+     p:'La EN 18286:2026, sul sistema di gestione della qualità dell\'art. 17, è la prima norma dell\'AI Act citata in Gazzetta. Per gestione dei rischi, dati, log e sorveglianza umana le norme non ci sono ancora.',src:'Dec. es. (UE) 2026/2274',who:['fornitori di sistemi ad alto rischio']},
+    {d:'2026-10-23',l:'23 ottobre 2026',t:'In vigore il d.lgs. 179/2026: vigilanza, sanzioni, tutela del lavoratore',c:['ita','depl','forn','pa','alto'],
+     p:'ACN, Banca d\'Italia, CONSOB, IVASS e AgID hanno poteri ispettivi e sanzionatori. Per i datori di lavoro scatta l\'art. 41: decisione finale a una persona, motivazione comprensibile su richiesta, licenziamento nullo in caso di violazione.',src:'D.lgs. 7 ottobre 2026, n. 179',who:['tutti','datori di lavoro']},
+    {d:'2026-11-09',l:'9 novembre 2026',t:'Linee guida AgID per l\'IA nella PA',c:['ita','pa'],
+     p:'Determinazione n. 169: strategia, governance affidata al Responsabile per la transizione digitale, indicatori per caso d\'uso, formazione documentata. Le linee guida su sviluppo e acquisti non risultano ancora adottate.',src:'AgID, det. n. 169/2026',who:['PA','fornitori della PA']},
+    {d:'2026-12-09',l:'9 dicembre 2026',t:'Il software diventa prodotto: nuova responsabilità da difetto',c:['ita','forn'],
+     p:'Per i prodotti immessi sul mercato da oggi vale il d.lgs. 211/2026, che recepisce la direttiva 2024/2853: chi mette in commercio software risponde dei danni senza bisogno di colpa. Si somma alle regole civili del d.lgs. 160/2026.',src:'D.lgs. 6 novembre 2026, n. 211',who:['fabbricanti','fornitori di software','importatori']},
+    {d:'2027-01-21',l:'21 gennaio 2027',t:'Scuola: decreto sulla formazione dei docenti',c:['ita','pa'],
+     p:'Novanta giorni dall\'entrata in vigore del d.lgs. 179/2026 per il decreto del Ministro dell\'istruzione sui criteri della formazione in materia di IA. Termine per l\'amministrazione.',src:'D.lgs. 179/2026, art. 38',who:['Ministero dell\'istruzione']},
+    {d:'2027-04-23',l:'23 aprile 2027',t:'Professioni e sanità: formazione obbligatoria sull\'IA',c:['ita'],
+     p:'Sei mesi per gli organismi nazionali degli ordini, che fissano contenuti e monte ore minimo, e per la Commissione ECM, che fissa la quota dell\'obbligo formativo triennale.',src:'D.lgs. 179/2026, artt. 47 e 51',who:['ordini professionali','professionisti sanitari']},
+    {d:'2027-09-30',l:'30 settembre 2027',t:'Sistemi di polizia già in uso: fine dell\'adeguamento',c:['ita','pa'],
+     p:'Un anno dall\'entrata in vigore del d.lgs. 160/2026 per rendere conformi i sistemi già sotto contratto, in sviluppo, in sperimentazione o in uso.',src:'D.lgs. 160/2026, art. 21',who:['forze di polizia','loro fornitori']},
+    {d:'2027-10-23',l:'23 ottobre 2027',t:'Equo compenso: parametri legati all\'uso dell\'IA',c:['ita'],
+     p:'Dodici mesi per integrare i decreti sui parametri: il compenso del professionista potrà variare con la classe di rischio del sistema usato.',src:'D.lgs. 179/2026, art. 49',who:['professionisti','ministeri vigilanti']},
+    {d:'2026-10-10',l:'10 ottobre 2026',t:'Scaduta la delega al Governo',c:['ita','forn','depl'],
+     p:'Dodici mesi dall\'entrata in vigore della legge 132/2025. La delega dell\'art. 24 è stata esercitata con i d.lgs. 160/2026 e 179/2026. Di quella dell\'art. 16, su dati e algoritmi di addestramento, è arrivato un pezzo — la tutela come segreto commerciale, art. 52 del d.lgs. 179/2026 — e non risulta altro.',src:'L. 132/2025, artt. 16 e 24',who:['Governo']},
     {d:'2026-12-02',l:'2 dicembre 2026',t:'Nuovi divieti e marcatura per i sistemi generativi già in commercio',c:['forn','depl'],
      p:'Due scadenze nello stesso giorno. Primo: entrano in applicazione i nuovi divieti dell\'art. 5 su nudificazione non consensuale e materiale pedopornografico sintetico — con la sanzione più alta del regolamento. Secondo: i fornitori di sistemi che generano contenuti sintetici già immessi sul mercato prima del 2 agosto 2026 devono essersi conformati all\'obbligo di marcatura dell\'art. 50, § 2.',src:'Reg. UE 2026/1744 (modifica artt. 5, 111 e 113)',who:['fornitori di sistemi generativi','deployer']},
     {d:'2027-08-02',l:'2 agosto 2027',t:'Modelli GPAI già sul mercato: fine del periodo di adeguamento',c:['gpai','forn'],
@@ -967,6 +1014,7 @@ document.addEventListener('click',e=>{
     {d:'2030-12-31',l:'31 dicembre 2030',t:'Sistemi IT su larga scala dell\'allegato X',c:['pa','alto'],
      p:'I sistemi di IA che sono componenti dei grandi sistemi informatici europei nel settore libertà, sicurezza e giustizia, immessi sul mercato prima del 2 agosto 2027, devono essere resi conformi entro questa data.',src:'Reg. UE 2024/1689, art. 111, § 1',who:['istituzioni UE','autorità nazionali']}
   ];
+  T.sort((a,b)=>a.d.localeCompare(b.d));
   const fw=document.getElementById('tl-filters'), tw=document.getElementById('tl');
   let cur='all';
   F.forEach(([k,l])=>{
@@ -1029,7 +1077,7 @@ mkAcc('l132',[
  {n:'art. 3',t:'La clausola che definisce tutto il resto',s:'nessun obbligo nuovo rispetto all\'AI Act',badge:['b-now','In vigore'],
   b:'<p>Il comma 5 dell\'art. 3 dice che la legge <b>non produce nuovi obblighi</b> rispetto a quelli previsti dall\'AI Act per i sistemi di IA e per i modelli per finalità generali. È una clausola di compatibilità con il diritto dell\'Unione: uno Stato membro non può appesantire unilateralmente un regolamento armonizzato.</p><p>Conseguenza operativa: se cerchi nella legge italiana un adempimento tecnico da spuntare, non lo troverai. Quello che troverai sono <i>principi</i>, <i>obblighi informativi</i> in settori di competenza nazionale, <i>norme penali</i> e <i>deleghe</i>. Il comma 6 aggiunge però un\'indicazione sostanziale: la cybersicurezza lungo tutto il ciclo di vita è definita <b>precondizione essenziale</b>, con approccio proporzionale basato sul rischio.</p>'},
  {n:'art. 11-12',t:'Lavoro: informare i lavoratori',s:'obbligo informativo e Osservatorio ministeriale',badge:['b-now','In vigore'],
-  b:'<p>Il datore di lavoro o il committente è tenuto a <b>informare il lavoratore</b> dell\'utilizzo dell\'intelligenza artificiale, nei casi e con le modalità dell\'art. 1-bis del d.lgs. 152/1997 — la norma sulla trasparenza dei sistemi decisionali e di monitoraggio automatizzati.</p><p>L\'uso dell\'IA in ambito lavorativo deve essere sicuro, affidabile e trasparente, non può contrastare con la dignità umana né violare la riservatezza dei dati, e deve garantire l\'assenza di discriminazioni fondate su sesso, età, origini etniche, credo religioso, orientamento sessuale, opinioni politiche e condizioni personali, sociali ed economiche.</p><p>Attenzione alla stratificazione: su un sistema di gestione del personale possono convergere <b>tre obblighi informativi distinti</b> — l\'art. 1-bis del d.lgs. 152/1997 richiamato dalla legge italiana, l\'art. 26, § 7 dell\'AI Act sull\'informazione ai lavoratori e ai loro rappresentanti, e gli obblighi di trasparenza del GDPR. Hanno destinatari, tempi e contenuti diversi.</p><p>L\'art. 12 istituisce presso il Ministero del lavoro un <b>Osservatorio</b> sull\'adozione di sistemi di IA nel mondo del lavoro, con il compito di definire una strategia, monitorare l\'impatto sul mercato del lavoro e promuovere la formazione.</p>'},
+  b:'<p>Il datore di lavoro o il committente è tenuto a <b>informare il lavoratore</b> dell\'utilizzo dell\'intelligenza artificiale, nei casi e con le modalità dell\'art. 1-bis del d.lgs. 152/1997 — la norma sulla trasparenza dei sistemi decisionali e di monitoraggio automatizzati.</p><p>L\'uso dell\'IA in ambito lavorativo deve essere sicuro, affidabile e trasparente, non può contrastare con la dignità umana né violare la riservatezza dei dati, e deve garantire l\'assenza di discriminazioni fondate su sesso, età, origini etniche, credo religioso, orientamento sessuale, opinioni politiche e condizioni personali, sociali ed economiche.</p><p>Attenzione alla stratificazione: su un sistema di gestione del personale possono convergere <b>tre obblighi informativi distinti</b> — l\'art. 1-bis del d.lgs. 152/1997 richiamato dalla legge italiana, l\'art. 26, § 7 dell\'AI Act sull\'informazione ai lavoratori e ai loro rappresentanti, e gli obblighi di trasparenza del GDPR. Hanno destinatari, tempi e contenuti diversi.</p><p><b>Dal 23 ottobre 2026 c\'è di più.</b> L\'art. 41 del d.lgs. 179/2026 attua questa norma con una regola sostanziale: le decisioni finali su costituzione, modifica e cessazione del rapporto, provvedimenti disciplinari e valutazioni non possono fondarsi solo su un trattamento automatizzato. Vedi la Parte 7.</p><p>L\'art. 12 istituisce presso il Ministero del lavoro un <b>Osservatorio</b> sull\'adozione di sistemi di IA nel mondo del lavoro, con il compito di definire una strategia, monitorare l\'impatto sul mercato del lavoro e promuovere la formazione.</p>'},
  {n:'art. 13',t:'Professioni intellettuali: informare il cliente',s:'l\'obbligo più immediato per gli studi professionali',badge:['b-now','In vigore'],
   b:'<p>Due regole brevi ma dense. <b>Prima:</b> l\'uso di sistemi di IA nelle professioni intellettuali è finalizzato al <i>solo</i> esercizio delle attività strumentali e di supporto, «con prevalenza del lavoro intellettuale oggetto della prestazione d\'opera». La prestazione resta umana; l\'IA la assiste.</p><p><b>Seconda:</b> per assicurare il rapporto fiduciario, le informazioni relative ai sistemi di IA utilizzati dal professionista sono comunicate al destinatario della prestazione «con linguaggio chiaro, semplice ed esaustivo».</p><p>La norma non specifica forma né momento. La lettura prudente è: informativa scritta, resa <b>prima</b> del conferimento dell\'incarico o al momento del conferimento, che indichi <i>quali</i> attività sono svolte con ausilio di IA — non una formula generica sepolta nel mandato. Per avvocati, commercialisti, consulenti del lavoro, notai, architetti e ingegneri è l\'adempimento da mettere in agenda per primo, perché non richiede tecnologia: richiede di riscrivere un documento.</p>'},
  {n:'art. 14-15',t:'PA e attività giudiziaria',s:'conoscibilità, tracciabilità, decisione umana',badge:['b-now','In vigore'],
@@ -1037,66 +1085,67 @@ mkAcc('l132',[
  {n:'art. 4',t:'Minori: consenso sotto i quattordici anni',s:'una soglia italiana da conoscere',badge:['b-now','In vigore'],
   b:'<p>L\'accesso alle tecnologie di IA da parte dei minori di quattordici anni, e il conseguente trattamento dei dati personali, richiedono il <b>consenso di chi esercita la responsabilità genitoriale</b>. Il minore che abbia compiuto quattordici anni può esprimere autonomamente il consenso, purché le informazioni siano facilmente accessibili e comprensibili.</p><p>Riguarda direttamente chi offre servizi digitali con componenti di IA rivolti anche a un pubblico giovane: la soglia va gestita nel flusso di registrazione, non in una clausola dell\'informativa.</p>'},
  {n:'art. 20',t:'Chi vigila in Italia',s:'AgID, ACN e le autorità di settore',badge:['b-now','In vigore'],
-  b:'<p><b>AgID</b> — Agenzia per l\'Italia digitale: promuove innovazione e sviluppo, ed è <b>autorità di notifica</b> ai sensi dell\'art. 70 dell\'AI Act; definisce le procedure ed esercita le funzioni in materia di notifica, valutazione, accreditamento e monitoraggio dei soggetti incaricati di verificare la conformità.</p><p><b>ACN</b> — Agenzia per la cybersicurezza nazionale: è <b>autorità di vigilanza del mercato</b> e <b>punto di contatto unico</b> con le istituzioni europee, ed è responsabile della vigilanza sui sistemi di IA, <i>incluse le attività ispettive e sanzionatorie</i>.</p><p><b>Banca d\'Italia, CONSOB e IVASS</b> restano autorità di vigilanza del mercato per i rispettivi settori, ai sensi dell\'art. 74, § 6 dell\'AI Act.</p><p>Restano ferme le competenze del <b>Garante per la protezione dei dati personali</b> e dell\'<b>AGCOM</b> come Coordinatore dei servizi digitali. Presso la Presidenza del Consiglio opera un Comitato di coordinamento fra le agenzie.</p>'},
+  b:'<p><b>AgID</b> — Agenzia per l\'Italia digitale: promuove innovazione e sviluppo, ed è <b>autorità di notifica</b> ai sensi dell\'art. 70 dell\'AI Act; definisce le procedure ed esercita le funzioni in materia di notifica, valutazione, accreditamento e monitoraggio dei soggetti incaricati di verificare la conformità.</p><p><b>ACN</b> — Agenzia per la cybersicurezza nazionale: è <b>autorità di vigilanza del mercato</b> e <b>punto di contatto unico</b> con le istituzioni europee, ed è responsabile della vigilanza sui sistemi di IA, <i>incluse le attività ispettive e sanzionatorie</i>.</p><p><b>Banca d\'Italia, CONSOB e IVASS</b> restano autorità di vigilanza del mercato per i rispettivi settori, ai sensi dell\'art. 74, § 6 dell\'AI Act.</p><p>Restano ferme le competenze del <b>Garante per la protezione dei dati personali</b> e dell\'<b>AGCOM</b> come Coordinatore dei servizi digitali. Presso la Presidenza del Consiglio opera un Comitato di coordinamento fra le agenzie.</p><p><b>Poteri e sanzioni</b> sono arrivati con il d.lgs. 179/2026, in vigore dal 23 ottobre 2026: vedi la Parte 7.</p>'},
  {n:'art. 25',t:'Diritto d\'autore e text and data mining',s:'due modifiche alla legge 633/1941',badge:['b-now','In vigore'],
   b:'<p><b>Opere create con l\'ausilio dell\'IA.</b> L\'art. 1 della legge sul diritto d\'autore viene modificato: sono protette le opere dell\'ingegno <b>umano</b>, «anche laddove create con l\'ausilio di strumenti di intelligenza artificiale, purché costituenti risultato del lavoro intellettuale dell\'autore». La formula conferma l\'impostazione europea: l\'output puramente automatico non è opera protetta, ma l\'uso dell\'IA non impedisce la protezione se resta un apporto creativo umano riconoscibile. La soglia di quell\'apporto è, prevedibilmente, il terreno del contenzioso futuro.</p><p><b>Estrazione di testo e dati.</b> Il nuovo art. 70-septies chiarisce che riproduzioni ed estrazioni da opere o materiali in rete o in banche dati <i>a cui si ha legittimamente accesso</i>, ai fini di estrazione di testo e dati tramite modelli e sistemi di IA anche generativa, sono consentite <b>in conformità agli artt. 70-ter e 70-quater</b> — cioè entro le eccezioni già esistenti per la ricerca scientifica e per il TDM generale, quest\'ultima superabile con riserva espressa del titolare.</p><p>Coerentemente, l\'art. 26 della legge aggiunge una nuova ipotesi penale all\'art. 171 della legge sul diritto d\'autore per chi riproduce o estrae testo o dati in violazione di quegli articoli, anche attraverso sistemi di IA.</p>'},
  {n:'art. 26',t:'Le nuove norme penali già vigenti',s:'aggravante comune, deepfake, aggiotaggio, market abuse',badge:['b-now','In vigore'],
-  b:'<p>Questa parte è <b>già diritto vigente dal 10 ottobre 2025</b>, a differenza di quella dello schema AG 418.</p><ul>'+
+  b:'<p>Questa parte è <b>diritto vigente dal 10 ottobre 2025</b>. Dal 30 settembre 2026 vi si aggiunge l\'art. 437-bis c.p., introdotto dal d.lgs. 160/2026.</p><ul>'+
     '<li><b>Nuova aggravante comune</b> (art. 61, n. 11-undecies c.p.): aver commesso il fatto mediante l\'impiego di sistemi di IA, quando questi abbiano costituito mezzo insidioso, oppure abbiano ostacolato la pubblica o privata difesa o aggravato le conseguenze del reato. Si applica <i>a qualunque reato</i>.</li>'+
     '<li><b>Nuovo art. 612-quater c.p.</b> — illecita diffusione di contenuti generati o alterati con IA: chi cagiona un danno ingiusto cedendo, pubblicando o diffondendo senza consenso immagini, video o voci falsificati o alterati con IA e idonei a ingannare sulla loro genuinità è punito con la reclusione da <b>uno a cinque anni</b>. Punibile a querela, con procedibilità d\'ufficio nei casi indicati.</li>'+
     '<li><b>Art. 294 c.p.</b> — attentato contro i diritti politici: reclusione da due a sei anni se l\'inganno è realizzato con sistemi di IA.</li>'+
     '<li><b>Art. 2637 c.c.</b> — aggiotaggio: reclusione da due a sette anni se il fatto è commesso mediante sistemi di IA.</li>'+
     '<li><b>Art. 185 TUF</b> — manipolazione del mercato: reclusione da due a sette anni e multa da 25.000 a 6 milioni di euro se il fatto è commesso con sistemi di IA.</li></ul>'+
     '<p>Per un\'impresa quotata o vigilata, le ultime due voci non sono folklore: alzano sensibilmente il profilo di rischio dell\'uso di IA in comunicazione finanziaria e in attività di trading.</p>'},
- {n:'art. 16, 24',t:'Le deleghe al Governo',s:'da qui nascono i decreti attuativi',badge:['b-soon','Scadenza 10 ott. 2026'],
-  b:'<p>Due deleghe distinte, entrambe da esercitare entro <b>dodici mesi</b> dall\'entrata in vigore della legge, cioè entro il <b>10 ottobre 2026</b>, con possibile proroga di sessanta giorni.</p><p><b>Art. 16</b> — disciplina organica sull\'utilizzo di dati, algoritmi e metodi matematici per l\'addestramento, «senza obblighi ulteriori» rispetto all\'AI Act: individuazione del regime giuridico, strumenti di tutela risarcitori o inibitori, apparato sanzionatorio, competenza delle sezioni specializzate in materia di impresa.</p><p><b>Art. 24</b> — adeguamento generale all\'AI Act, con criteri direttivi che comprendono: attribuzione alle autorità dell\'art. 20 di tutti i poteri di vigilanza, ispettivi e sanzionatori; modifiche alla normativa bancaria, finanziaria, assicurativa e dei pagamenti; potere di irrogare le sanzioni dell\'art. 99 dell\'AI Act; percorsi di alfabetizzazione e formazione, anche tramite ordini professionali e associazioni di categoria, con possibile riconoscimento di un equo compenso modulato su responsabilità e rischi; disciplina dell\'IA per l\'attività di polizia; poteri ispettivi anche senza preavviso; adeguamento del quadro sanzionatorio.</p><p><b>Da tenere d\'occhio:</b> lo schema AG 418 attua solo una parte di questa delega. I poteri sanzionatori delle autorità e l\'adeguamento del quadro sanzionatorio arriveranno con uno o più decreti ulteriori. Risulta segnalata l\'elaborazione di un <b>secondo schema di decreto legislativo</b> su poteri delle autorità nazionali, vigilanza del mercato, coordinamento fra amministrazioni e autorità indipendenti, sanzioni, spazi di sperimentazione e uso dell\'IA in formazione, lavoro, professioni, sanità e pubblica amministrazione. È un profilo in evoluzione, non verificato su fonte ufficiale primaria: va seguito, non dato per acquisito.<span class="ref" data-r="7">[7]</span></p>'},
- {n:'⚠',t:'Il nodo che il legislatore delegato dovrà sciogliere',s:'ne bis in idem fra sanzione amministrativa europea e reato interno',badge:['b-soon','Da seguire'],
+ {n:'art. 16, 24',t:'Le deleghe al Governo',s:'da qui sono nati i decreti attuativi',badge:['b-now','Esercitate'],
+  b:'<p>Due deleghe distinte, entrambe da esercitare entro <b>dodici mesi</b> dall\'entrata in vigore della legge, cioè entro il <b>10 ottobre 2026</b>, con possibile proroga di sessanta giorni.</p><p><b>Art. 16</b> — disciplina organica sull\'utilizzo di dati, algoritmi e metodi matematici per l\'addestramento, «senza obblighi ulteriori» rispetto all\'AI Act: individuazione del regime giuridico, strumenti di tutela risarcitori o inibitori, apparato sanzionatorio, competenza delle sezioni specializzate in materia di impresa.</p><p><b>Art. 24</b> — adeguamento generale all\'AI Act, con criteri direttivi che comprendono: attribuzione alle autorità dell\'art. 20 di tutti i poteri di vigilanza, ispettivi e sanzionatori; modifiche alla normativa bancaria, finanziaria, assicurativa e dei pagamenti; potere di irrogare le sanzioni dell\'art. 99 dell\'AI Act; percorsi di alfabetizzazione e formazione, anche tramite ordini professionali e associazioni di categoria, con possibile riconoscimento di un equo compenso modulato su responsabilità e rischi; disciplina dell\'IA per l\'attività di polizia; poteri ispettivi anche senza preavviso; adeguamento del quadro sanzionatorio.</p><p><b>Com\'è finita.</b> La delega dell\'art. 24 è stata esercitata con due decreti: il <b>d.lgs. 160/2026</b> su polizia, penale e civile, e il <b>d.lgs. 179/2026</b> su autorità, sanzioni, sperimentazione, lavoro e formazione. Della delega dell\'art. 16 è arrivato un pezzo, dentro il secondo decreto: dati, algoritmi e metodi matematici di addestramento sono tutelabili come segreti commerciali. Una disciplina organica dell\'addestramento non risulta dalle fonti consultate.</p>'},
+ {n:'⚠',t:'Il nodo del doppio binario',s:'ne bis in idem fra sanzione amministrativa europea e reato interno',badge:['b-soon','Risolto a metà'],
   b:'<p>È il punto in cui diritto europeo e diritto italiano rischiano di sovrapporsi in modo problematico, e riguarda direttamente le imprese esposte a entrambi i binari.</p>'+
     '<p>Il considerando 15 dell\'Omnibus riconosce che le condotte contemplate dai nuovi divieti dell\'art. 5 possono violare anche altre leggi, compreso il diritto penale, e che i divieti non ne impediscono il perseguimento. Ma aggiunge un vincolo: nella misura in cui la violazione dei divieti possa dar luogo a sanzioni di carattere penale — che gli Stati membri possono stabilire ai sensi dell\'art. 99, § 1 dell\'AI Act — e nella misura in cui la medesima condotta sia già sanzionata dal diritto penale, compreso quello attuativo delle direttive 2011/93/UE e (UE) 2024/1385, <b>gli Stati membri devono assicurare il rispetto del principio del ne bis in idem</b> conformemente alla Carta.</p>'+
-    '<p>Il terreno italiano è già occupato: la legge 132/2025 ha introdotto l\'art. 612-quater c.p. e diverse circostanze aggravanti, e lo schema AG 418 aggiunge il nuovo art. 437-bis c.p. e il correlativo illecito 231. Il legislatore delegato dovrà coordinare tre piani — sanzione amministrativa europea, reato interno, responsabilità dell\'ente — evitando duplicazioni punitive sullo stesso fatto.</p>'+
-    '<p>Il considerando 16 fa inoltre salvi i rimedi civilistici nazionali a tutela dei diritti fondamentali, compresi immagine, riservatezza e dignità umana. Letto insieme alle regole processuali dello schema AG 418, è un\'indicazione precisa sul contenzioso che si aprirà su queste fattispecie.</p>'}
+    '<p>Il terreno italiano è già occupato: la legge 132/2025 ha introdotto l\'art. 612-quater c.p. e diverse circostanze aggravanti, e il d.lgs. 160/2026 ha aggiunto il nuovo art. 437-bis c.p. e il correlativo illecito 231. Il d.lgs. 179/2026 coordina due dei tre piani con una clausola: tutte le sanzioni amministrative dell\'art. 23 si applicano «salvo che il fatto costituisca reato». Resta aperto il terzo: lo stesso fatto può costare all\'ente sia la sanzione 231 sia, per profili non penali, quella amministrativa.</p>'+
+    '<p>Il considerando 16 fa inoltre salvi i rimedi civilistici nazionali a tutela dei diritti fondamentali, compresi immagine, riservatezza e dignità umana. Letto insieme alle regole processuali del d.lgs. 160/2026, è un\'indicazione precisa sul contenzioso che si aprirà su queste fattispecie.</p>'}
 ]);
 
-/* ===== AG 418 ===== */
+/* ===== D.LGS. 160/2026 ===== */
 mkAcc('ag',[
- {n:'§',t:'Che cos\'è, e a che punto è',s:'inquadramento e stato della procedura',badge:['b-draft','Schema'],
-  b:'<p>Schema di decreto legislativo di adeguamento al Reg. UE 2024/1689 <b>in materia di utilizzo dei sistemi di IA per l\'attività di polizia e di responsabilità penale e civile</b>. Attua l\'art. 24, commi 1, 2 lett. h), 3, 4 e 5 della legge 132/2025.</p><p>Trasmesso alla Presidenza del Senato il <b>24 giugno 2026</b> per il parere delle Commissioni parlamentari. Decorsi sessanta giorni dalla trasmissione il decreto può essere emanato anche in mancanza dei pareri. La delega scade il 10 ottobre 2026, prorogabile di sessanta giorni al ricorrere delle condizioni previste.</p><p>Si compone di <b>22 articoli in tre titoli</b>: il Titolo I sull\'IA nell\'attività di polizia (artt. 1-10), il Titolo II sulle disposizioni penali e civili (artt. 11-20), il Titolo III sulle disposizioni transitorie e finanziarie (artt. 21-22).</p><p style="margin-top:12px;color:var(--amb)"><b>Da tenere presente:</b> essendo un atto in itinere, il testo può essere modificato in sede di parere o di emanazione. Quanto segue descrive lo schema come trasmesso.</p>'},
- {n:'437-bis',t:'Il nuovo reato: omesse misure di sicurezza e alterazione',s:'nuovo art. 437-bis del codice penale',badge:['b-draft','Schema'],
+ {n:'§',t:'Che cos\'è, e che cosa è cambiato rispetto allo schema',s:'d.lgs. 9 settembre 2026, n. 160',badge:['b-now','In vigore'],
+  b:'<p>Decreto legislativo di adeguamento al Reg. UE 2024/1689 <b>in materia di utilizzo dei sistemi di IA per l\'attività di polizia e di responsabilità penale e civile</b>. Attua l\'art. 24 della legge 132/2025. Ventidue articoli: Titolo I sulla polizia, Titolo II sulle disposizioni penali e civili.</p><p>Approvato in esame preliminare il 10 giugno 2026, trasmesso alle Camere il 24 giugno come Atto del Governo n. 418, pubblicato in Gazzetta n. 214 del 15 settembre, <b>in vigore dal 30 settembre 2026</b>.</p><p><b>Che cosa è cambiato fra schema e testo finale.</b> Nel reato: «pericolo concreto» è diventato «pericolo»; la pena più alta resta solo per il pericolo alla sicurezza dello Stato; l\'utilizzatore professionale ha un comma a sé. Nella parte sulla polizia: autorizzazione del giudice per il riconoscimento facciale a posteriori su un indiziato, banche dati di confronto costruite per ogni utilizzo e poi cancellate, valutazione d\'impatto privacy accanto a quella sui diritti fondamentali. <b>Le regole civili sono rimaste invariate.</b></p>'},
+ {n:'437-bis',t:'Il nuovo reato: omesse misure di sicurezza e alterazione',s:'nuovo art. 437-bis del codice penale',badge:['b-now','In vigore'],
   b:'<p>Collocato fra i delitti di comune pericolo mediante violenza, per affinità con l\'art. 437 sull\'omessa collocazione di impianti antinfortunistici.</p>'+
-    '<p><b>Comma 1 — condotta omissiva.</b> Omessa predisposizione di misure tecniche o di sorveglianza umana idonee a prevenire alterazioni del funzionamento di sistemi di IA <b>ad alto rischio</b>. Riguarda chi opera in una delle fasi rilevanti del ciclo di vita: <i>progettazione, addestramento, produzione, immissione sul mercato o utilizzo professionale</i> — un elenco costruito, dice la relazione, per coprire tutte le posizioni di garanzia individuate dall\'AI Act: fornitore, importatore, distributore, deployer. La punibilità richiede il verificarsi di un <b>pericolo concreto</b>. Pena: reclusione da <b>uno a cinque anni</b> se il pericolo riguarda la vita o l\'incolumità individuale; da <b>due a otto anni</b> se riguarda la pubblica incolumità o la sicurezza dello Stato.</p>'+
-    '<p><b>Comma 2 — condotta attiva.</b> Fuori dai casi del comma 1, chi <i>non avendo il controllo lecito</i> del sistema ne altera il funzionamento: reclusione da <b>due a sei anni</b>, o da <b>tre a dieci anni</b> nei casi più gravi. È la norma di chiusura contro la manipolazione esterna.</p>'+
-    '<p><b>Comma 3 — forma colposa.</b> Punibile solo per <b>colpa grave</b>, sul modello dell\'art. 590-sexies c.p., con pena ridotta da un terzo a un sesto. La scelta è motivata dall\'esigenza di non criminalizzare ogni scostamento dallo standard tecnico in un dominio in rapida evoluzione.</p>'+
+    '<p><b>Comma 1 — chi costruisce e vende.</b> Omessa adozione di misure tecniche di sicurezza o di sorveglianza umana su sistemi di IA <b>ad alto rischio</b>, nella <i>progettazione, addestramento, produzione o immissione sul mercato</i>. Basta che ne derivi un <b>pericolo</b>: il testo finale ha tolto l\'aggettivo «concreto». Pena: reclusione da <b>uno a cinque anni</b> se il pericolo riguarda la vita o l\'incolumità, pubblica o individuale; da <b>due a otto anni</b> se riguarda la sicurezza dello Stato.</p>'+
+    '<p><b>Comma 2 — chi altera.</b> Fuori dai casi del comma 1, chi altera il funzionamento di un sistema ad alto rischio: reclusione da <b>due a sei anni</b>, o da <b>tre a dieci anni</b> se è in pericolo la sicurezza dello Stato. È la norma di chiusura contro la manipolazione.</p>'+
+    '<p><b>Comma 3 — forma colposa.</b> Per i fatti del comma 1 commessi con <b>colpa grave</b> la pena è ridotta da un terzo a un sesto. La scelta è motivata dall\'esigenza di non criminalizzare ogni scostamento dallo standard tecnico in un dominio in rapida evoluzione.</p>'+
+    '<p><b>Comma 4 — chi usa.</b> È la novità del testo finale. L\'<i>utilizzatore professionale</i> è uscito dal comma 1: risponde, con le stesse pene, solo se omette <b>intenzionalmente</b> le misure di sorveglianza umana. Per un deployer la soglia è quindi più alta che per un fornitore — ma la sorveglianza umana smette di essere un adempimento da dichiarare.</p>'+
     '<p style="margin-top:12px"><b>Perché cambia il calcolo.</b> Fino a oggi la mancata adozione di misure di sicurezza su un sistema ad alto rischio era un problema di conformità amministrativa. Con questa norma, se dall\'omissione deriva un pericolo concreto, diventa un fatto penalmente rilevante per la <i>persona fisica</i> che aveva la posizione di garanzia — non per l\'azienda in astratto.</p>'},
- {n:'231',t:'Responsabilità dell\'ente: nuovo art. 25-vicies',s:'modifica al d.lgs. 231/2001',badge:['b-draft','Schema'],
+ {n:'231',t:'Responsabilità dell\'ente: nuovo art. 25-vicies',s:'modifica al d.lgs. 231/2001',badge:['b-now','In vigore'],
   b:'<p>Il nuovo articolo si colloca dopo l\'art. 25-undevicies e introduce due ipotesi.</p><ul>'+
     '<li><b>Art. 437-bis c.p.</b> — sanzione pecuniaria da <b>seicento a mille quote</b>. La relazione colloca esplicitamente la forbice «nella fascia alta del catalogo», con l\'art. 25-septies — omicidio colposo e lesioni gravi da violazione delle norme antinfortunistiche — come parametro di riferimento.</li>'+
     '<li><b>Art. 612-quater c.p.</b> (deepfake dannoso, già in vigore) — sanzione pecuniaria da <b>duecento a settecento quote</b>.</li></ul>'+
     '<p>A entrambe si applicano le <b>sanzioni interdittive</b> dell\'art. 9, comma 2, lett. b), c), d) ed e): sospensione o revoca di autorizzazioni, divieto di contrattare con la pubblica amministrazione, esclusione da agevolazioni e finanziamenti, divieto di pubblicizzare beni e servizi. È esclusa l\'interdizione dall\'esercizio dell\'attività, per proporzionalità.</p>'+
-    '<p style="margin-top:12px"><b>Conseguenza organizzativa immediata.</b> Se lo schema diventa decreto, i <b>modelli organizzativi 231</b> vanno aggiornati con un presidio dedicato ai sistemi di IA — mappatura dei sistemi ad alto rischio, individuazione delle posizioni di garanzia lungo il ciclo di vita, protocolli sulle misure tecniche e sulla sorveglianza umana, flussi verso l\'organismo di vigilanza. Per le imprese che già hanno un modello, è un cantiere prevedibile; per chi non ce l\'ha, è un argomento in più per costruirlo.</p>'},
- {n:'art. 17',t:'Accesso alle prove: la documentazione diventa esibibile',s:'ordine di esibizione a favore del danneggiato',badge:['b-draft','Schema'],
+    '<p style="margin-top:12px"><b>Conseguenza organizzativa immediata.</b> I <b>modelli organizzativi 231</b> vanno aggiornati ora, con un presidio dedicato ai sistemi di IA — mappatura dei sistemi ad alto rischio, individuazione delle posizioni di garanzia lungo il ciclo di vita, protocolli sulle misure tecniche e sulla sorveglianza umana, flussi verso l\'organismo di vigilanza. Per le imprese che già hanno un modello, è un cantiere prevedibile; per chi non ce l\'ha, è un argomento in più per costruirlo.</p>'},
+ {n:'art. 17',t:'Accesso alle prove: la documentazione diventa esibibile',s:'ordine di esibizione a favore del danneggiato',badge:['b-now','In vigore'],
   b:'<p>Lo strumento pensato per superare l\'asimmetria informativa fra chi subisce il danno e chi controlla il sistema, modellato sull\'ordine di esibizione della disciplina antitrust.</p>'+
     '<p>Il giudice può ordinare alla controparte o al terzo che ne dispone l\'<b>esibizione degli elementi di prova pertinenti</b> sul funzionamento del sistema, su istanza di chi allega di avere subito il danno. Lo standard richiesto all\'istante è quello della <b>verosimiglianza</b> della fondatezza della domanda, anche quanto al collegamento fra l\'output del sistema e il danno lamentato.</p>'+
     '<p><b>Cosa può essere ordinato di esibire</b>, secondo l\'elencazione esemplificativa: i <i>registri</i> dell\'art. 12 dell\'AI Act, la documentazione del <i>sistema di gestione dei rischi</i> dell\'art. 9, le informazioni pertinenti della <i>documentazione tecnica</i> dell\'art. 11, e le informazioni su parametri e modalità di <i>supervisione umana</i> dell\'art. 14.</p>'+
-    '<p><b>Le conseguenze del rifiuto.</b> In generale il giudice può desumere argomenti di prova ai sensi dell\'art. 116 c.p.c. Ma quando l\'inadempimento riguarda proprio quella documentazione regolatoria, scatta una sanzione più incisiva: i <b>fatti allegati dall\'istante possono essere ritenuti ammessi</b>, previa valutazione di ogni altro elemento. Per il terzo inadempiente è prevista una sanzione pecuniaria da <b>1.500 a 10.000 euro</b>.</p>'+
+    '<p><b>Le conseguenze del rifiuto.</b> In generale il giudice può desumere argomenti di prova ai sensi dell\'art. 116 c.p.c. Ma quando l\'inadempimento riguarda proprio quella documentazione regolatoria, scatta una sanzione più incisiva: i <b>fatti allegati dall\'istante possono essere ritenuti ammessi</b>, previa valutazione di ogni altro elemento. Per il terzo inadempiente è prevista una sanzione pecuniaria: lo schema la fissava da 1.500 a 10.000 euro, importo da verificare sul testo pubblicato.</p>'+
     '<p>Sono previste tutele per i segreti commerciali, con rinvio all\'art. 121-ter del codice della proprietà industriale.</p>'+
     '<p style="margin-top:12px;padding:12px 15px;background:rgba(125,211,252,.07);border-left:3px solid var(--ac);border-radius:0 8px 8px 0"><b>La lettura che conta per un\'impresa.</b> La documentazione che l\'AI Act ti impone di produrre smette di essere un adempimento verso l\'autorità e diventa <i>materiale probatorio nelle mani della controparte</i>. E l\'incentivo si rovescia: chi non ha la documentazione non evita il problema, lo aggrava — perché l\'assenza può tradursi nell\'ammissione dei fatti avversari.</p>'},
- {n:'art. 18-19',t:'Nesso causale presunto, conformità che non salva',s:'il cuore della riforma sull\'onere della prova',badge:['b-draft','Schema'],
+ {n:'art. 18-19',t:'Nesso causale presunto, conformità che non salva',s:'il cuore della riforma sull\'onere della prova',badge:['b-now','In vigore'],
   b:'<p><b>Art. 18 — presunzione del nesso di causalità.</b> Il nesso fra la violazione di un obbligo previsto dall\'AI Act e il danno è <b>presunto, salvo prova contraria</b>. È una presunzione relativa: l\'inversione riguarda <i>solo</i> il nesso causale, mentre la colpa e la violazione dell\'obbligo restano da provare a carico dell\'attore.</p>'+
-    '<p>È il punto più delicato dell\'intero schema. Nel contenzioso su sistemi complessi, dimostrare che <i>quel</i> output ha causato <i>quel</i> danno è quasi sempre l\'ostacolo insuperabile per il danneggiato. Presumerlo sposta l\'equilibrio in modo sostanziale: al convenuto tocca dimostrare che il danno si sarebbe verificato comunque, o che deriva da altra causa.</p>'+
+    '<p>È il punto più delicato dell\'intero decreto. Nel contenzioso su sistemi complessi, dimostrare che <i>quel</i> output ha causato <i>quel</i> danno è quasi sempre l\'ostacolo insuperabile per il danneggiato. Presumerlo sposta l\'equilibrio in modo sostanziale: al convenuto tocca dimostrare che il danno si sarebbe verificato comunque, o che deriva da altra causa.</p>'+
     '<p><b>Art. 19 — la conformità non esclude la responsabilità.</b> Il rispetto degli obblighi dell\'AI Act, <i>anche se attestato da certificazione</i> rilasciata ai sensi del capo III, sezione 5, non esclude di per sé la responsabilità del convenuto. La finalità dichiarata è impedire che il sistema di valutazione della conformità si trasformi in un\'immunità sostanziale dalla responsabilità civile.</p>'+
     '<p>Resta però fermo il <b>valore probatorio</b> della conformità nella valutazione complessiva del comportamento. In pratica: la certificazione non è uno scudo, ma è un argomento — e la sua assenza è un argomento contrario.</p>'+
     '<p><b>Ambito.</b> L\'accesso alle prove dell\'art. 17 si applica a <i>tutte</i> le azioni risarcitorie, contrattuali ed extracontrattuali, per danni cagionati nell\'utilizzo di un sistema di IA. La presunzione causale e la regola sulla conformità si applicano invece solo alle azioni in cui il danno deriva dalla <b>violazione di un obbligo previsto dall\'AI Act</b>. Sono fatte salve le discipline speciali, fra cui l\'art. 82 del GDPR.</p>'},
- {n:'art. 20',t:'Azione diretta contro l\'assicuratore',s:'sul modello della RC auto',badge:['b-draft','Schema'],
+ {n:'art. 20',t:'Azione diretta contro l\'assicuratore',s:'sul modello della RC auto',badge:['b-now','In vigore'],
   b:'<p>Il danneggiato può agire <b>direttamente contro l\'impresa di assicurazione</b> che copre la responsabilità civile per i danni cagionati nell\'utilizzo di sistemi di IA, nei limiti del massimale, sul modello dell\'art. 144 del codice delle assicurazioni private.</p>'+
     '<p>Prima del giudizio il danneggiato può chiedere a chi intende citare se esista una copertura assicurativa. Chi riceve la richiesta deve comunicare <b>entro trenta giorni</b> l\'esistenza del contratto, i suoi estremi e la denominazione dell\'impresa. La comunicazione omessa o incompleta è sanzionata sul piano probatorio: il giudice può desumerne argomenti di prova. La richiesta <b>non è condizione di procedibilità</b>.</p>'+
     '<p>Sono disciplinati i profili tipici dell\'azione diretta: opponibilità al danneggiato delle sole eccezioni contrattuali anteriori al sinistro; diritto di rivalsa dell\'assicuratore verso l\'assicurato; <b>litisconsorzio necessario</b> del soggetto indicato come responsabile; allineamento del termine di prescrizione a quello dell\'azione principale.</p>'+
     '<p style="margin-top:12px"><b>Effetto collaterale prevedibile:</b> la nascita di un mercato assicurativo dedicato alla responsabilità da IA, e la comparsa di clausole sull\'esistenza e sull\'entità della copertura nelle trattative contrattuali fra fornitori e clienti.</p>'},
- {n:'359-ter',t:'IA nelle indagini penali e sequestro dei contenuti',s:'nuovo art. 359-ter c.p.p. e modifica alle norme di attuazione',badge:['b-draft','Schema'],
+ {n:'359-ter',t:'IA nelle indagini penali e sequestro dei contenuti',s:'nuovo art. 359-ter c.p.p. e modifica alle norme di attuazione',badge:['b-now','In vigore'],
   b:'<p><b>Identificazione biometrica remota in tempo reale a fini investigativi.</b> Tre ipotesi di impiego: conferma di identificazione e ricerca mirata di un indiziato; localizzazione di un sospetto non identificato; ricerca del latitante destinatario di misura cautelare o di ordine di esecuzione. Il perimetro dei reati è quello dell\'allegato II dell\'AI Act, con l\'ulteriore requisito interno che siano puniti con <b>reclusione non inferiore nel massimo a quattro anni</b>. Un\'ipotesi ulteriore riguarda la ricerca di vittime di sottrazione, tratta o sfruttamento sessuale.</p>'+
     '<p><b>Garanzie.</b> L\'impiego è subordinato alla richiesta del pubblico ministero al <b>giudice per le indagini preliminari</b> — riserva di giurisdizione, non autorizzazione del PM. L\'autorizzazione deve essere motivata, delimitare l\'area geografica, indicare le persone ricercate e predeterminare il tempo strettamente necessario, <b>non superiore a quindici giorni</b>, prorogabile con decreto motivato. In caso d\'urgenza è previsto un meccanismo di doppia convalida modellato sulle intercettazioni, con termini scanditi: dodici ore per la trasmissione al PM, ventiquattro per la richiesta di convalida al giudice, quarantotto per la decisione.</p>'+
     '<p><b>Sanzione processuale.</b> I risultati ottenuti fuori dai casi consentiti o in violazione delle prescrizioni sono <b>inutilizzabili</b>, secondo il paradigma dell\'art. 191 c.p.p.; dati, risultati e output vanno cancellati, salvo che costituiscano corpo del reato.</p>'+
-    '<p><b>Rimozione dei contenuti.</b> Viene modificato l\'art. 104 delle norme di attuazione del c.p.p., ampliando l\'ambito del sequestro preventivo mediante ordine ai prestatori di servizi intermediari per includere espressamente i <b>contenuti generati anche con sistemi di IA</b>.</p>'},
- {n:'Tit. I',t:'IA nell\'attività di polizia',s:'artt. 1-10: il titolo più esteso dello schema',badge:['b-draft','Schema'],
+    '<p><b>Banche dati di confronto.</b> Aggiunta del testo finale: vanno costituite specificamente per ciascun utilizzo e cancellate alla scadenza dell\'autorizzazione.</p><p><b>Rimozione dei contenuti.</b> Lo schema prevedeva la modifica — non riscontrata nei commenti al testo finale, da verificare — dell\'art. 104 delle norme di attuazione del c.p.p.: viene modificato l\'art. 104 delle norme di attuazione del c.p.p., ampliando l\'ambito del sequestro preventivo mediante ordine ai prestatori di servizi intermediari per includere espressamente i <b>contenuti generati anche con sistemi di IA</b>.</p>'},
+ {n:'Tit. I',t:'IA nell\'attività di polizia',s:'artt. 1-10: il titolo più esteso del decreto',badge:['b-now','In vigore'],
   b:'<p>Prima disciplina organica dell\'impiego di sistemi di IA nelle attività di polizia, costruita intorno al bilanciamento fra efficacia dell\'azione di prevenzione e contrasto e tutela dei diritti fondamentali.</p><ul>'+
     '<li><b>Artt. 1-2</b> — oggetto, finalità e definizioni, con rinvio dinamico alle definizioni dell\'art. 3 dell\'AI Act.</li>'+
     '<li><b>Art. 3</b> — ciclo di vita: ricerca, sperimentazione, sviluppo, addestramento, convalida e utilizzo.</li>'+
@@ -1107,9 +1156,27 @@ mkAcc('ag',[
     '<li><b>Art. 8</b> — sistemi di identificazione biometrica remota in tempo reale.</li>'+
     '<li><b>Art. 9</b> — valutazione d\'impatto sui diritti fondamentali e conservazione delle registrazioni.</li>'+
     '<li><b>Art. 10</b> — videosorveglianza dotata di tecnologia di riconoscimento.</li></ul>'+
-    '<p>L\'art. 21 detta le disposizioni transitorie per i sistemi già oggetto di rapporti contrattuali o in fase di sviluppo, sperimentazione o utilizzo alla data di entrata in vigore, richiamando i termini di applicazione dell\'AI Act.</p>'+
+    '<p>L\'art. 21 detta le disposizioni transitorie per i sistemi già oggetto di rapporti contrattuali o in fase di sviluppo, sperimentazione o utilizzo alla data di entrata in vigore, richiamando i termini di applicazione dell\'AI Act: l\'adeguamento va chiuso <b>entro il 30 settembre 2027</b>.</p>'+
+    '<p><b>Ritocchi del testo finale</b>, su indicazione del Garante privacy: il riconoscimento facciale a posteriori su una persona indiziata richiede l\'autorizzazione del giudice e può avvenire solo dopo il reato, sulle tracce registrate; alla valutazione d\'impatto sui diritti fondamentali si affianca quella sulla protezione dei dati.</p>'+
     '<p style="margin-top:12px">Per le imprese il titolo è rilevante in via indiretta ma concreta: <b>chi fornisce tecnologie alle forze di polizia</b> troverà qui i requisiti contrattuali, le procedure autorizzative e i vincoli documentali con cui dovrà misurarsi.</p>'}
 ]);
+
+/* ===== D.LGS. 179/2026 ===== */
+mkAcc('ag2',[
+ {n:'art. 5',t:'Chi vigila su chi',s:'cinque autorità, un punto di contatto',badge:['b-now','In vigore'],
+  b:`<p><b>ACN</b> vigila su tutti i sistemi di IA ed è il punto di contatto unico. <b>Banca d'Italia, CONSOB e IVASS</b> vigilano sui sistemi ad alto rischio usati in credito, servizi finanziari e assicurazioni. Il <b>Garante privacy</b> è autorità di vigilanza ai sensi dell'AI Act solo nei casi dell'art. 74, § 8 — contrasto, frontiere, giustizia, processi democratici — e conserva per intero i poteri sul trattamento dei dati. <b>AgID</b> è autorità di notifica: valuta, designa e controlla gli organismi che certificano.</p><p>Restano ferme le competenze dell'Ufficio europeo per l'IA: per i sistemi costruiti su un modello dello stesso fornitore l'interlocutore non è italiano.</p>`},
+ {n:'art. 15-18',t:'Ispezioni e reclami',s:'come può iniziare un procedimento',badge:['b-now','In vigore'],
+  b:`<p>Le autorità hanno i poteri dell'AI Act e degli artt. 14 e 16 del regolamento (UE) 2019/1020 sulla vigilanza del mercato: chiedere documenti, accedere ai locali, fare verifiche tecniche. Sulle prove in condizioni reali il decreto prevede espressamente <b>ispezioni a distanza o in loco, anche senza preavviso</b>.</p><p><b>Chiunque può presentare reclamo</b> (art. 18, che attua l'art. 85 dell'AI Act). Se arriva all'autorità sbagliata viene trasmesso d'ufficio a quella competente. In banca, finanza e assicurazioni restano utilizzabili i sistemi di risoluzione stragiudiziale già esistenti.</p><p>Le modalità delle ispezioni arriveranno con un DPCM su proposta di ACN; la procedura dei reclami con decreto del direttore generale. Il decreto non fissa un termine per nessuno dei due.</p>`},
+ {n:'art. 22-24',t:'Le sanzioni italiane',s:'massimi, alternative alla multa, pubblicità',badge:['b-now','In vigore'],
+  b:`<p>L'art. 23 fissa quattro fasce, tutte «salvo che il fatto costituisca reato»:</p><ul><li><b>35 milioni o 7%</b> — pratiche vietate dell'art. 5.</li><li><b>15 milioni o 3%</b> — obblighi di fornitori, rappresentanti, importatori, distributori e <b>deployer</b> (art. 26), <b>trasparenza dell'art. 50</b>, segnalazione degli incidenti gravi.</li><li><b>7,5 milioni o 1%</b> — informazioni inesatte, incomplete o fuorvianti ad autorità e organismi notificati.</li><li><b>1 milione o 0,5%</b> — valutazione d'impatto sui diritti fondamentali (art. 27) e diritto alla spiegazione (art. 86).</li></ul><p>Per PMI, microimprese e start-up innovative vale il minore fra importo e percentuale. Nel determinare la multa l'autorità considera anche se l'obbligo violato è <i>formale o sostanziale</i>.</p><p><b>L'alternativa.</b> Per le violazioni di scarsa offensività l'autorità può, invece della multa, ordinare di eliminare l'infrazione entro un termine, oppure — se è già cessata — disporre una dichiarazione pubblica. Chi non ottempera paga con aumento fino a un terzo.</p><p><b>Due cose da sapere prima.</b> Il provvedimento è <b>pubblicato per estratto</b> sul sito dell'autorità. E si applica la legge 689/1981 <b>tranne l'art. 16</b>: non esiste il pagamento in misura ridotta.</p><p>L'obbligo di alfabetizzazione dell'art. 4 non compare in nessuna fascia: nessuna multa dedicata. Resta un obbligo, e la sua assenza pesa nella valutazione di tutto il resto.</p>`},
+ {n:'art. 41-42',t:'Lavoro: decide una persona',s:'la norma nuova che tocca più imprese',badge:['b-now','In vigore'],
+  b:`<p>Vale per <b>qualunque sistema di IA</b> usato nel rapporto di lavoro, non solo per quelli ad alto rischio — ed è applicabile da subito, non dal 2027.</p><p><b>La regola.</b> Le decisioni finali su costituzione, modificazione e risoluzione del rapporto, compresi provvedimenti disciplinari e valutazioni delle prestazioni, non possono essere adottate unicamente sulla base di un trattamento automatizzato. La decisione è riservata a una persona fisica «che eserciti un potere effettivo e autonomo». <b>Il consenso del lavoratore non è un'eccezione.</b></p><p><b>La sanzione.</b> Il licenziamento in violazione è <b>nullo</b>; nulle anche le altre decisioni.</p><p><b>Il limite.</b> Restano fuori ricerca e selezione delle candidature, anche quando escludono dalle fasi successive. Per quelle vale l'AI Act: alto rischio, dal 2 dicembre 2027.</p><p><b>Trasparenza.</b> Informativa prima dell'avvio del trattamento. Su richiesta, il lavoratore ottiene da una persona una motivazione intelligibile, con il peso avuto dall'IA e i principali parametri considerati.</p><p><b>Sicurezza (art. 42).</b> I sistemi che incidono su organizzazione, ritmi, modalità della prestazione o decisioni rilevanti per la sicurezza entrano nella valutazione dei rischi dell'art. 28 del d.lgs. 81/2008, con informazione e formazione dei lavoratori.</p>`},
+ {n:'art. 38-51',t:'Formazione: professioni, sanità, scuola, PA',s:'obblighi a scadenza per ordini e amministrazioni',badge:['b-soon','Scadenze 2027']},
+ {n:'art. 26, 52',t:'Sperimentazione e segreti commerciali',s:'due norme a favore di chi sviluppa',badge:['b-now','In vigore'],
+  b:`<p><b>Spazio di sperimentazione italiano per l'IA.</b> Istituito sotto la vigilanza di AgID e ACN, con priorità a PMI e start-up. Non è ancora accessibile: mancano le regole di funzionamento.</p><p><b>Dati e algoritmi come segreto commerciale.</b> Il nuovo comma 1-bis dell'art. 98 del codice della proprietà industriale comprende fra le informazioni tutelabili dati, algoritmi e metodi matematici di addestramento: architetture dei modelli, funzioni di ottimizzazione, procedure e configurazioni. Servono i tre requisiti di sempre — segretezza, valore economico, misure di protezione adeguate. Competenti le sezioni specializzate in materia di impresa.</p>`},
+ {n:'211',t:'Fuori dai due decreti: il software diventa prodotto',s:'d.lgs. 6 novembre 2026, n. 211 — direttiva (UE) 2024/2853',badge:['b-soon','Dal 9 dic. 2026'],
+  b:`<p>Non è un decreto sull'IA, ma la tocca in pieno. Riscrive gli artt. 114-127 del Codice del consumo: il <b>software è prodotto</b>, comunque fornito, e chi lo immette sul mercato risponde dei danni senza bisogno di colpa. Risponde come fabbricante anche chi lo modifica in modo sostanziale. Escluso il software libero fornito fuori da un'attività commerciale.</p><p>Vale per i prodotti immessi sul mercato <b>dal 9 dicembre 2026</b>. Il difetto si presume se non esibisci le prove ordinate dal giudice o se non rispetti requisiti di sicurezza obbligatori.</p><p><b>Come si incastra.</b> Per lo stesso danno un'impresa può trovarsi davanti due binari: quello del prodotto difettoso, senza colpa, e quello del d.lgs. 160/2026, con nesso causale presunto se ha violato l'AI Act. Fonte: commenti professionali, testo non riletto.</p>`}
+].map(x=>x.b?x:Object.assign(x,{b:`<p><b>Professioni (artt. 47 e 49).</b> La formazione iniziale e continua degli ordini include percorsi sull'IA: profili tecnici, giuridici e deontologici, con un monte ore minimo. Gli organismi nazionali li definiscono <b>entro il 23 aprile 2027</b>. L'equo compenso potrà variare con la classe di rischio del sistema usato: parametri <b>entro il 23 ottobre 2027</b>.</p><p><b>Sanità (art. 51).</b> Entro il 23 aprile 2027 la Commissione ECM fissa la quota dell'obbligo formativo triennale da dedicare all'IA.</p><p><b>Scuola (artt. 36-38).</b> Decreto del Ministro dell'istruzione sulla formazione dei docenti <b>entro il 21 gennaio 2027</b>.</p><p><b>Pubblica amministrazione (art. 40).</b> Il Ministro per la PA definisce con linee guida il quadro minimo di competenze. Dal 9 novembre 2026 ci sono anche le Linee guida AgID sull'adozione dell'IA, determinazione n. 169.</p><p>Per le imprese il segnale è indiretto ma chiaro: l'alfabetizzazione dell'art. 4 smette di essere un invito generico e diventa, settore per settore, un obbligo con ore e scadenze.</p>`})));
 </script>
 <script>
 /* ===== CHECKLIST PER PROFILO ===== */
@@ -1126,6 +1193,7 @@ mkAcc('ag',[
       ['Non etichettare retroattivamente i contenuti già prodotti','Le Linee guida escludono l\'obbligo retroattivo per i contenuti anteriori al 2 agosto 2026, pur invitando a farlo su base volontaria ove possibile.'],
       ['Verifica che non entri dalla finestra un uso ad alto rischio','Il caso tipico: uno strumento comprato per altro che finisce a filtrare curricula o valutare prestazioni.'],
       ['Metti a contratto le garanzie del fornitore','Chiedi documentazione, istruzioni per l\'uso, dichiarazione di conformità e manleve. Costa poco in trattativa, molto dopo.'],
+      ['Se l\'IA entra nelle decisioni sul personale, fai decidere una persona','D.lgs. 179/2026, art. 41, dal 23 ottobre 2026. Vale per qualunque sistema: valutazioni, sanzioni disciplinari, cessazione. Il licenziamento deciso solo dalla macchina è nullo.'],
       ['Coordina con GDPR e sicurezza','Base giuridica, informativa, eventuale DPIA. L\'AI Act si aggiunge al GDPR, non lo sostituisce.']
     ],
     chk2:[
@@ -1138,18 +1206,23 @@ mkAcc('ag',[
       ['Scrivi istruzioni per l\'uso destinate al deployer','Art. 13. Non è documentazione commerciale: è l\'atto che delimita la tua responsabilità e definisce l\'uso conforme.'],
       ['Progetta la sorveglianza umana, non dichiararla','Art. 14. Deve essere una misura tecnica e organizzativa effettiva, non una frase nel manuale.'],
       ['Prepara il monitoraggio post-immissione e la segnalazione incidenti','Artt. 72 e 73. Orientamenti della Commissione attesi entro il 2 settembre 2027.'],
-      ['Conserva tutto in modo ricostruibile','Se lo schema AG 418 diventa decreto, questa documentazione sarà esibibile su ordine del giudice e la sua assenza potrà giocare contro di te.']
+      ['Conserva tutto in modo ricostruibile','Dal 30 settembre 2026 (d.lgs. 160/2026, art. 17) questa documentazione è esibibile su ordine del giudice, e la sua assenza può giocare contro di te.'],
+      ['Rifai i conti sulla responsabilità da prodotto','Dal 9 dicembre 2026 il software è prodotto (d.lgs. 211/2026): rispondi dei danni senza colpa. Rivedi contratti, aggiornamenti di sicurezza e copertura assicurativa.'],
+      ['Proteggi dati e configurazioni di addestramento come segreti','Art. 98 c.p.i., modificato dal d.lgs. 179/2026: tutelabili se segreti, di valore e protetti da misure adeguate. Senza le misure, niente tutela.']
     ],
     chk3:[
       ['Parti dal presupposto che sei in allegato III','Selezione, filtro delle candidature, valutazione dei candidati, decisioni su promozione e cessazione, assegnazione dei compiti, monitoraggio delle prestazioni: punto 4 dell\'allegato III.'],
       ['Verifica se il tuo ATS usa componenti di IA','Molti sistemi di gestione delle candidature includono scoring o ranking automatici senza che sia evidente dall\'interfaccia. Chiedilo per iscritto al fornitore.'],
       ['Escludi il riconoscimento delle emozioni','Vietato sul luogo di lavoro dall\'art. 5. Riguarda anche gli strumenti di analisi dei colloqui video che valutano espressioni o tono di voce.'],
       ['Informa i lavoratori e i loro rappresentanti','Art. 26, § 7 AI Act prima della messa in servizio; art. 11 L. 132/2025 con rinvio all\'art. 1-bis del d.lgs. 152/1997. Sono obblighi distinti che convivono.'],
+      ['Riserva a una persona le decisioni finali sul rapporto','D.lgs. 179/2026, art. 41: già in vigore, per qualunque sistema di IA. Chi decide deve avere potere effettivo e autonomo; il consenso del lavoratore non sana. Selezione e screening delle candidature restano fuori da questa norma, non dall\'AI Act.'],
+      ['Preparati a motivare','Su richiesta il lavoratore ha diritto a una motivazione comprensibile, con il peso avuto dall\'IA e i parametri considerati. Serve che qualcuno sappia darla.'],
+      ['Aggiorna il documento di valutazione dei rischi','Art. 42: i sistemi che incidono su organizzazione, ritmi o sicurezza entrano nel DVR, con formazione dei lavoratori.'],
       ['Informa i candidati e le persone su cui il sistema decide','Art. 86 AI Act: diritto alla spiegazione del ruolo del sistema nella decisione, su richiesta.'],
       ['Prepara la valutazione d\'impatto sui diritti fondamentali','Art. 27. Verifica se rientri fra i soggetti tenuti. L\'ufficio per l\'IA metterà a disposizione un questionario semplificato.'],
       ['Affida la sorveglianza umana a chi ha competenza e autorità','Non basta un\'approvazione formale: chi supervisiona deve poter effettivamente disattendere il suggerimento del sistema.'],
       ['Conserva i log almeno sei mesi','Obbligo del deployer di sistemi ad alto rischio, salvo diverse previsioni di legge.'],
-      ['Metti in calendario il 2 dicembre 2027','È la data in cui questi obblighi diventano esigibili. Sedici mesi sembrano tanti finché non si prova a mappare i processi.']
+      ['Metti in calendario il 2 dicembre 2027','È la data in cui questi obblighi diventano esigibili. Un anno sembra tanto finché non si prova a mappare i processi.']
     ],
     chk4:[
       ['Riscrivi l\'informativa al cliente','Art. 13 L. 132/2025: le informazioni sui sistemi di IA utilizzati vanno comunicate con linguaggio chiaro, semplice ed esaustivo. È l\'adempimento più immediato e non richiede tecnologia.'],
@@ -1158,19 +1231,20 @@ mkAcc('ag',[
       ['Definisci una regola sulla riservatezza dei dati dei clienti','Quali strumenti sono autorizzati, cosa non può mai essere inserito in un prompt, dove risiedono i dati. Il segreto professionale non conosce eccezioni tecnologiche.'],
       ['Documenta la revisione umana','Chi controlla cosa, e come lo si dimostra a posteriori. È la difesa naturale in caso di contestazione.'],
       ['Verifica gli obblighi deontologici del tuo ordine','Alcuni ordini professionali hanno adottato o stanno adottando indicazioni proprie, che si sommano alla legge.'],
-      ['Segui la delega sull\'equo compenso','L\'art. 24 della L. 132/2025 prevede fra i criteri direttivi la possibilità di riconoscere un equo compenso modulabile su responsabilità e rischi connessi all\'uso dell\'IA, oltre a percorsi di alfabetizzazione tramite ordini e associazioni.'],
+      ['Metti in agenda formazione ed equo compenso','D.lgs. 179/2026: entro il 23 aprile 2027 gli ordini fissano la formazione obbligatoria sull\'IA con monte ore minimo (art. 47); entro il 23 ottobre 2027 i parametri dell\'equo compenso terranno conto della classe di rischio del sistema usato (art. 49).'],
+      ['Verifica ogni citazione prodotta con l\'IA','I tribunali di Firenze, Siracusa e Verona hanno sanzionato atti con precedenti inventati o testo da chatbot non controllato: le allucinazioni sono considerate fatto notorio.'],
       ['Non dare per scontato che sia tutto a basso rischio','Se lo studio usa strumenti di valutazione del merito creditizio o assicurativo per conto di clienti, il quadro cambia.']
     ],
     chk5:[
       ['Mappa gli usi che ricadono nel punto 5 dell\'allegato III','Valutazione dell\'affidabilità creditizia e del merito di credito; valutazione dei rischi e determinazione dei prezzi per assicurazioni vita e salute. Sono espressamente ad alto rischio.'],
       ['Ricorda l\'esclusione per l\'antifrode','I sistemi utilizzati al solo scopo di individuare frodi finanziarie sono esclusi dalla qualificazione ad alto rischio per il credito.'],
-      ['Verifica chi è la tua autorità di vigilanza del mercato','Per il settore bancario, finanziario e assicurativo restano competenti Banca d\'Italia, CONSOB e IVASS ai sensi dell\'art. 74, § 6 dell\'AI Act.'],
+      ['Verifica chi è la tua autorità di vigilanza del mercato','Per il settore bancario, finanziario e assicurativo sono competenti Banca d\'Italia, CONSOB e IVASS (art. 74, § 6 dell\'AI Act; d.lgs. 179/2026, art. 5), con le procedure sanzionatorie di TUB, TUF e codice delle assicurazioni.'],
       ['Prepara la valutazione d\'impatto sui diritti fondamentali','Art. 27: chi usa IA per merito creditizio o per prezzi e rischi in assicurazioni vita e salute rientra espressamente fra i soggetti tenuti.'],
       ['Integra la conformità AI Act nel quadro prudenziale esistente','Modello di gestione dei rischi, validazione dei modelli, funzione di controllo: le strutture ci sono già, vanno estese ai sistemi di IA.'],
       ['Presta attenzione all\'art. 185 TUF','La L. 132/2025 ha aggiunto una circostanza specifica per la manipolazione del mercato commessa mediante sistemi di IA: reclusione da due a sette anni e multa fino a sei milioni.'],
       ['Verifica lo spazio di sperimentazione per gli istituti finanziari','La L. 132/2025 fa salvo il regime dell\'art. 36 del d.l. 34/2019 per la sperimentazione di sistemi di IA destinati a istituti finanziari.'],
-      ['Prepara il modello 231 all\'arrivo del nuovo reato presupposto','Se lo schema AG 418 diventa decreto, il nuovo art. 437-bis c.p. entra nel catalogo con sanzioni nella fascia alta e sanzioni interdittive.'],
-      ['Considera il rischio contenzioso civile','Presunzione del nesso causale, accesso alle prove, azione diretta contro l\'assicuratore: il profilo di rischio civile su decisioni automatizzate di massa cambia sensibilmente.']
+      ['Aggiorna il modello 231: il nuovo reato presupposto è in vigore','Dal 30 settembre 2026 l\'art. 437-bis c.p. è nel catalogo (art. 25-vicies), con sanzioni nella fascia alta e sanzioni interdittive.'],
+      ['Considera il rischio contenzioso civile','Presunzione del nesso causale, accesso alle prove, azione diretta contro l\'assicuratore: dal 30 settembre 2026 sono diritto vigente, e il profilo di rischio civile su decisioni automatizzate di massa cambia sensibilmente.']
     ]
   };
   for(const id in CK){
@@ -1206,12 +1280,12 @@ mkAcc('ag',[
      o:['Esclude la responsabilità: la conformità è una causa di esonero',
         'Nessuno: la responsabilità civile è del tutto indipendente dalla conformità regolatoria',
         'Non esclude la responsabilità, ma conserva valore probatorio nella valutazione complessiva del comportamento'],
-     a:2,e:'È la regola dell\'art. 19 dello schema AG 418, pensata per impedire che la valutazione di conformità diventi un\'immunità sostanziale. La certificazione non è uno scudo, ma è un argomento a tuo favore — e simmetricamente la sua assenza è un argomento contro.'},
+     a:2,e:'È la regola dell\'art. 19 del d.lgs. 160/2026, in vigore dal 30 settembre 2026, pensata per impedire che la valutazione di conformità diventi un\'immunità sostanziale. La certificazione non è uno scudo, ma è un argomento a tuo favore — e simmetricamente la sua assenza è un argomento contro.'},
     {q:'Cosa succede se, in un giudizio risarcitorio, non esibisci la documentazione tecnica che l\'AI Act ti impone di avere?',
      o:['Nulla: nessuno può obbligarti a produrre documenti riservati',
         'Il giudice può ritenere ammessi i fatti allegati dalla controparte, previa valutazione degli altri elementi',
         'Scatta automaticamente una sanzione amministrativa dell\'autorità di vigilanza'],
-     a:1,e:'Art. 17 dello schema AG 418. È una sanzione probatoria più incisiva del semplice argomento di prova, calibrata proprio sulla documentazione regolatoria. Il messaggio implicito è chiaro: non averla non ti mette al riparo, ti espone di più. Per il terzo inadempiente è prevista anche una sanzione pecuniaria da 1.500 a 10.000 euro.'},
+     a:1,e:'Art. 17 del d.lgs. 160/2026. È una sanzione probatoria più incisiva del semplice argomento di prova, calibrata proprio sulla documentazione regolatoria. Il messaggio implicito è chiaro: non averla non ti mette al riparo, ti espone di più. Per il terzo inadempiente è prevista anche una sanzione pecuniaria.'},
     {q:'L\'Omnibus digitale ha rinviato le scadenze. Quali obblighi sono slittati?',
      o:['Tutto l\'AI Act è slittato al 2 dicembre 2027',
         'Solo il capo III, sezioni 1, 2 e 3: allegato III al 2 dicembre 2027, allegato I al 2 agosto 2028. Divieti, trasparenza e sanzioni restano alle date originarie',
@@ -1237,6 +1311,11 @@ mkAcc('ag',[
         'No: l\'art. 3, comma 5, esclude espressamente obblighi nuovi. Ciò che aggiunge sono principi settoriali, obblighi informativi in materie nazionali, norme penali e deleghe',
         'Sì, ma solo per la pubblica amministrazione'],
      a:1,e:'Uno Stato membro non può appesantire unilateralmente un regolamento armonizzato. Restano però nella competenza nazionale il penale, il civile, l\'organizzazione delle autorità e i settori come lavoro, sanità, giustizia e professioni — ed è esattamente lì che la legge italiana interviene, con obblighi informativi che sono reali anche se non "tecnici".'}
+    ,{q:'Un software di IA propone il licenziamento di un dipendente per scarso rendimento e l\'azienda lo esegue senza altro esame. Il sistema non è ad alto rischio. Che cosa succede?',
+     o:['Nulla: l\'obbligo di decisione umana vale solo per i sistemi ad alto rischio, dal 2 dicembre 2027',
+        'Il licenziamento è nullo: dal 23 ottobre 2026 la decisione finale spetta a una persona con potere effettivo e autonomo, per qualunque sistema di IA',
+        'È valido se il lavoratore aveva acconsentito all\'uso del sistema'],
+     a:1,e:'Art. 41 del d.lgs. 179/2026. La norma non guarda al livello di rischio ma all\'oggetto della decisione: costituzione, modifica e cessazione del rapporto, provvedimenti disciplinari, valutazioni. Il consenso del lavoratore è espressamente escluso come eccezione. Restano fuori ricerca e selezione delle candidature, che ricadono nell\'AI Act.'}
   ];
   const box=document.getElementById('quizbox'); let done=0,right=0;
   Q.forEach((q,i)=>{
@@ -1257,9 +1336,9 @@ mkAcc('ag',[
           document.getElementById('qr-t').textContent=right+' / '+Q.length;
           document.getElementById('qr-s').textContent =
             right===Q.length?'Pieno. Hai il quadro giusto: obblighi diversi, soggetti diversi, date diverse.':
-            right>=6?'Solido. Rileggi le spiegazioni sbagliate: di solito nascondono la confusione fra fonte europea e fonte italiana.':
-            right>=4?'A metà. Le parti 2, 3 e 4 sono quelle da rivedere: ruolo, livello di rischio e calendario.':
-            'Vale la pena rifare il percorso dalla Parte 1. La distinzione fra i quattro testi è il presupposto di tutto il resto.';
+            right>=7?'Solido. Rileggi le spiegazioni sbagliate: di solito nascondono la confusione fra fonte europea e fonte italiana.':
+            right>=5?'A metà. Le parti 2, 3 e 4 sono quelle da rivedere: ruolo, livello di rischio e calendario.':
+            'Vale la pena rifare il percorso dalla Parte 1. La distinzione fra i cinque testi è il presupposto di tutto il resto.';
           r.scrollIntoView({behavior:'smooth',block:'nearest'});
         }
       });
@@ -1276,12 +1355,17 @@ mkAcc('ag',[
     ['Commissione europea — Comunicazione C(2026) 5054 final del 20 luglio 2026','Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689. Atto non vincolante ex art. 96, § 1, lett. d); cinquantuno pagine, con documento di domande e risposte e scheda illustrativa. Con esse la Commissione valuta adeguato il Codice di buone pratiche.','https://digital-strategy.ec.europa.eu/'],
     ['Code of Practice on the transparency of AI-generated content','Pubblicato il 10 giugno 2026, articolato in una sezione per i fornitori e una per i deployer. Valutato adeguato ai sensi dell\'art. 50, § 7 dell\'AI Act. L\'adesione non conferisce presunzione di conformità.','https://digital-strategy.ec.europa.eu/'],
     ['Legge 23 settembre 2025, n. 132','Disposizioni e deleghe al Governo in materia di intelligenza artificiale. Pubblicata in GU n. 223 del 25 settembre 2025, in vigore dal 10 ottobre 2025.','https://www.normattiva.it/'],
-    ['Atto del Governo n. 418 — Schema di decreto legislativo','Adeguamento della normativa nazionale al Reg. UE 2024/1689 in materia di utilizzo dei sistemi di IA per l\'attività di polizia e di responsabilità penale e civile. Trasmesso alla Presidenza del Senato il 24 giugno 2026. Comprende relazione illustrativa, relazione tecnica e articolato.','https://www.senato.it/'],
+    ['D.lgs. 9 settembre 2026, n. 160 (già Atto del Governo n. 418)','Adeguamento della normativa nazionale al Reg. UE 2024/1689 in materia di utilizzo dei sistemi di IA per l\'attività di polizia e di responsabilità penale e civile. GU n. 214 del 15 settembre 2026, in vigore dal 30 settembre 2026. In questa revisione non riletto sul testo: contenuti e differenze dallo schema ricavati da Sistema Penale, Diritto Bancario e Osservatorio italiano sul diritto delle nuove tecnologie.','https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-09-09;160'],
     ['INNOVA JUS — Anno I, n. 4, agosto 2026: «L\'AI Act riscritto»','Rivista mensile del Centro Studi Innova Jus, direzione scientifica Prof. Avv. Michele Iaselli. Fascicolo monografico sul Reg. UE 2026/1744, chiuso al 25 luglio 2026. Fonte per l\'iter dell\'atto, per le Linee guida del 20 luglio, per il chiarimento sul periodo di grazia e per la segnalazione del secondo schema di decreto legislativo in elaborazione.','https://innovajus.it/'],
     ['Giurisprudenza Penale — Pubblicazione in GU della L. 132/2025','Conferma della data di pubblicazione e di entrata in vigore della legge italiana.','https://www.giurisprudenzapenale.com/2025/09/26/intelligenza-artificiale-pubblicata-in-gazzetta-ufficiale-e-in-vigore-dal-10-ottobre-2025-la-legge-23-settembre-2025-n-132/'],
     ['Altalex — Il Digital Omnibus sull\'IA in GUUE: cosa cambia per le imprese','Conferma della pubblicazione e della numerazione del regolamento di semplificazione.','https://www.altalex.com/documents/2026/07/27/digital-omnibus-intelligenza-artificiale-guue-cambia-imprese'],
     ['Key4biz — AI Act, pubblicate in Gazzetta UE le modifiche del Digital Omnibus','Cronaca della pubblicazione e sintesi delle principali modifiche.','https://www.key4biz.it/ai-act-pubblicate-in-gazzetta-ufficiale-ue-le-modifiche-del-digital-omnibus/582570/'],
-    ['Diritto Bancario — Digital omnibus sull\'IA: in GU UE le modifiche all\'AI Act','Analisi delle modifiche con taglio bancario e finanziario.','https://www.dirittobancario.it/art/digital-omnibus-sullia-in-gu-ue-le-modifiche-allai-act/']
+    ['Diritto Bancario — Digital omnibus sull\'IA: in GU UE le modifiche all\'AI Act','Analisi delle modifiche con taglio bancario e finanziario.','https://www.dirittobancario.it/art/digital-omnibus-sullia-in-gu-ue-le-modifiche-allai-act/'],
+    ['D.lgs. 7 ottobre 2026, n. 179','Adeguamento della normativa nazionale al Reg. UE 2024/1689: autorità, poteri di vigilanza, sanzioni, spazi di sperimentazione, formazione, lavoro. GU n. 234 dell\'8 ottobre 2026, in vigore dal 23 ottobre 2026. Riletto sul testo pubblicato in Gazzetta: artt. 5, 15, 17, 18, 22-26, 38, 40-42, 47-54.','https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-10-07;179'],
+    ['D.lgs. 6 novembre 2026, n. 211','Recepimento della direttiva (UE) 2024/2853 sulla responsabilità per danno da prodotti difettosi. GU del 21 novembre 2026; si applica ai prodotti immessi sul mercato dal 9 dicembre 2026. Fonte: commento CMS, testo non riletto.','https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-11-06;211'],
+    ['Sistema Penale — Pubblicati in Gazzetta i decreti attuativi (d.lgs. 160/2026 e 179/2026)','Scheda del 20 ottobre 2026. Fonte per le differenze fra lo schema AG 418 e il testo finale del d.lgs. 160/2026.','https://www.sistemapenale.it/it/notizie/intelligenza-artificiale-pubblicati-in-gazzetta-ufficiale-i-decreti-attuativi-dlgs-160-2026-179-2026'],
+    ['AgID — Determinazione n. 169 del 9 novembre 2026','Linee guida per l\'adozione di IA nella pubblica amministrazione. Fonte: Agenda Digitale; determinazione non riletta.','https://www.agid.gov.it/'],
+    ['Decisione di esecuzione (UE) 2026/2274 del 12 ottobre 2026','Cita in Gazzetta UE la EN 18286:2026 sul sistema di gestione della qualità. Fonte: commenti specialistici; decisione non riletta.','https://eur-lex.europa.eu/']
   ];
   const w=document.getElementById('fonti-box'); if(!w)return;
   S.forEach(([t,d,u],i)=>{
@@ -1343,6 +1427,37 @@ mkAcc('ag',[
   const uso = v => USI.find(u => u.v === v);
 
   // ---------------------------------------------------------------- le regole
+  const PMI = ['PMI e start-up', 'Si applica il <b>minore</b> fra importo fisso e percentuale. Nessun pagamento in misura ridotta.'];
+  const LIEVE = ['Se è lieve', 'Per violazioni di scarsa offensività l’autorità può ordinare di rimediare entro un termine invece di multare; chi non ottempera paga con aumento fino a un terzo (art. 22).'];
+  function sanzioniItaliane(alto, deroga, trasparenza, ruolo, haFria){
+    const L = [];
+    if(alto){
+      L.push(['Multa', ruolo === 'fornitore'
+        ? '<b>Fino a 15 M€ o 3%</b> per gli obblighi del fornitore (art. 16) e la segnalazione degli incidenti gravi. D.lgs. 179/2026, art. 23, c. 2.'
+        : ruolo === 'deployer'
+        ? '<b>Fino a 15 M€ o 3%</b> per gli obblighi del deployer (art. 26): istruzioni, sorveglianza umana, log, informazione ai lavoratori. D.lgs. 179/2026, art. 23, c. 2.'
+        : '<b>Fino a 15 M€ o 3%</b> per gli obblighi di importatori e distributori (artt. 23-24). D.lgs. 179/2026, art. 23, c. 2.']);
+      if(ruolo === 'deployer')
+        L.push(['Fascia ridotta', (haFria ? 'Valutazione d’impatto sui diritti fondamentali (art. 27) e d' : 'D') +
+          'iritto alla spiegazione (art. 86): <b>fino a 1 M€ o 0,5%</b>. È la fascia più bassa, scelta dall’Italia (art. 23, c. 4).']);
+      L.push(['Informazioni false', 'Risposte inesatte, incomplete o fuorvianti ad autorità od organismi notificati: <b>fino a 7,5 M€ o 1%</b> (art. 23, c. 3).']);
+      L.push(['Penale', ruolo === 'deployer'
+        ? 'Art. 437-bis, c. 4 c.p.: reclusione <b>da 1 a 5 anni</b> se ometti <b>intenzionalmente</b> la sorveglianza umana e ne deriva un pericolo per la vita o l’incolumità. D.lgs. 160/2026, già in vigore.'
+        : 'Art. 437-bis c.p.: reclusione <b>da 1 a 5 anni</b> se ometti misure tecniche o di sorveglianza umana e ne deriva un pericolo per la vita o l’incolumità; pena ridotta per colpa grave. D.lgs. 160/2026, già in vigore.']);
+      L.push(['Ente (231)', 'Per il 437-bis: <b>da 600 a 1.000 quote</b>, più sanzioni interdittive (art. 25-vicies).']);
+      L.push(['In causa civile', 'Se violi un obbligo dell’AI Act il nesso con il danno si presume; se non esibisci log e documentazione i fatti avversari possono essere ritenuti ammessi (d.lgs. 160/2026, artt. 17-18).']);
+    } else if(deroga){
+      L.push(['Multa', 'Nessuna fascia dedicata alla deroga dell’art. 6, § 3. Ma se è infondata il sistema è ad alto rischio, e tornano le fasce da <b>15 M€ o 3%</b>.']);
+      L.push(['Informazioni false', 'Se la valutazione consegnata all’autorità è inesatta o fuorviante: <b>fino a 7,5 M€ o 1%</b> (d.lgs. 179/2026, art. 23, c. 3).']);
+    }
+    if(trasparenza)
+      L.push([alto ? 'Trasparenza' : 'Multa', '<b>Fino a 15 M€ o 3%</b> per la violazione dell’art. 50' + (alto ? ', nella stessa fascia' : '. D.lgs. 179/2026, art. 23, c. 2') + '. Già applicabile.']);
+    if(!L.length)
+      L.push(['Multa', 'Nessuna fascia dell’art. 23 riguarda questa configurazione. Anche l’alfabetizzazione dell’art. 4 non ha una multa dedicata: resta un obbligo.']);
+    else { L.push(LIEVE); L.push(PMI); }
+    return L;
+  }
+
   function classifica(s){
     const u = uso(s.uso), catena = [], obblighi = [];
     let livello, articolo, sotto = '', registro = 'non richiesta';
@@ -1352,10 +1467,15 @@ mkAcc('ag',[
       catena.push({si:true, t:`L'uso ricade fra le pratiche vietate: <b>${u.vietato}</b>.`});
       catena.push({t:'Nessuna configurazione successiva rileva: il divieto non ammette mitigazioni tecniche o consenso.'});
       obblighi.push(['Non immettere sul mercato e non utilizzare', 'AI Act, art. 5']);
-      obblighi.push(['Se il sistema è già in uso: dismissione', 'divieti applicabili dal 2 agosto 2025']);
+      obblighi.push(['Se il sistema è già in uso: dismissione', 'divieti dal 2 febbraio 2025, multe dal 2 agosto 2025']);
       return {livello:'Pratica vietata', classe:'vietato', articolo:'art. 5',
-              sotto:'in vigore dal 2 agosto 2025', catena, obblighi,
-              data:'2 agosto 2025 — già applicabile', sanzione:'fino a 35 M€ o 7% del fatturato mondiale',
+              sotto:'vietato dal 2 febbraio 2025', catena, obblighi,
+              data:'2 febbraio 2025 — già applicabile', sanzione:'fino a 35 M€ o 7% del fatturato mondiale',
+              sanzioni:[
+                ['Multa', '<b>Fino a 35 M€ o, se superiore, 7%</b> del fatturato mondiale annuo. D.lgs. 179/2026, art. 23, c. 1.'],
+                ['Chi la irroga', 'ACN; Banca d’Italia, CONSOB o IVASS se sei un soggetto vigilato. Il provvedimento è pubblicato sul sito dell’autorità.'],
+                ['Se è anche reato', 'La multa si applica «salvo che il fatto costituisca reato»: su deepfake dannosi, per esempio, prevale l’art. 612-quater c.p., con responsabilità 231 dell’ente da 200 a 700 quote.'],
+                PMI],
               classeSanzione:'no', registro:'irrilevante: il sistema non può essere immesso'};
     }
 
@@ -1454,9 +1574,11 @@ mkAcc('ag',[
           : deroga ? 'la documentazione della deroga serve prima dell’immissione'
           : trasparenza ? '2 agosto 2026 (art. 50) — art. 4 già oggi'
           : 'art. 4 già applicabile dal 2 febbraio 2025',
-      sanzione: (alto || trasparenza || deroga) ? 'fino a 15 M€ o 3% del fatturato mondiale'
-              : 'nessuna fascia specifica per la classificazione',
-      classeSanzione: alto ? 'org' : (trasparenza || deroga) ? 'org' : 'ok',
+      sanzione: (alto || trasparenza) ? 'fino a 15 M€ o 3% del fatturato mondiale'
+              : deroga ? 'nessuna fascia dedicata — 15 M€ o 3% se la deroga non regge'
+              : 'nessuna multa dedicata',
+      sanzioni: sanzioniItaliane(alto, deroga, trasparenza, ruoloEffettivo, !!u.allegato),
+      classeSanzione: (alto || trasparenza || deroga) ? 'org' : 'ok',
       registro
     };
   }
@@ -1552,6 +1674,7 @@ mkAcc('ag',[
     $('e-data').textContent = r.data;
     $('e-sanzione').textContent = r.sanzione;
     $('e-sanzione').className = 'v ' + (r.classeSanzione || '');
+    $('e-sanzioni').innerHTML = r.sanzioni.map(([k, t]) => `<li><span>${k}</span><div>${t}</div></li>`).join('');
     $('e-registro').textContent = r.registro;
 
     const cf = controfattuali(r);
@@ -1615,7 +1738,7 @@ mkAcc('ag',[
 })();
 </script>
 <!-- sito:pie -->
-<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 27 luglio 2026 &middot; <a href="https://innov2e.github.io/I2ETools/normativa-ai-scadenze-obblighi.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 28 novembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/normativa-ai-scadenze-obblighi.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
 <!-- /sito:pie -->
 </body>
 </html>
