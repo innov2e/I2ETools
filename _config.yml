@@ -2,3 +2,4 @@
 # Le cartelle che iniziano con "_" sono già escluse; qui il resto da non pubblicare.
 exclude:
   - README.md
+  - tools
