@@ -17,8 +17,9 @@ _bmad-output/*
 # file e il pattern "regia/" non lo intercetterebbe.
 regia
 *.docente.html
-# Pagine per chi conduce: cartella intera fuori da git
-docenti/
+# Pagine per chi conduce — vivono in I2ETools-riservato/docenti.
+# Senza barra finale: "docenti" è un collegamento simbolico, come "regia".
+docenti
 
 # Materiale privato: mai su GitHub, a qualsiasi livello si trovi la cartella
 private/

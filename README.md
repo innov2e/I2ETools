@@ -31,9 +31,9 @@ con il suo `indirizzo`, cioè il percorso relativo alla radice.
 Queste cartelle esistono solo in locale o nel repository privato
 `I2ETools-riservato`, e `.gitignore` le esclude:
 
-- `docenti/`: le copie delle pagine per chi conduce l'aula
-  (`*.docente.html`).
-- `regia`: collegamento al repository privato, con le note di regia.
+- `docenti`: collegamento a `I2ETools-riservato/docenti`, con le copie
+  delle pagine per chi conduce l'aula (`*.docente.html`).
+- `regia`: collegamento a `I2ETools-riservato/regia`, con le note di regia.
 - `private/`: materiale privato, a qualsiasi livello si trovi.
 - `_bmad/`, `_bmad-output/` (tranne `planning-artifacts/`), `.claude/`:
   strumenti di lavoro locali.

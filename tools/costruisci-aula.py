@@ -6,7 +6,8 @@ Una sorgente, due file in uscita:
   pagina.html                  pubblico, senza una riga di regia
   docenti/pagina.docente.html  con le note inline, autoconsistente, offline
 
-Le copie docente stanno in docenti/, fuori da git. Le pagine pubbliche
+Le copie docente stanno in docenti/, collegamento al repository privato
+I2ETools-riservato, dove sono versionate. Le pagine pubbliche
 stanno nelle cartelle dei temi: i link relativi della copia sono ricalcolati
 da docenti/, così arrivano ancora alle stesse pagine del sito.
 
@@ -118,7 +119,7 @@ def main():
     fatte = [u for p in pagine if p.exists() and (u := costruisci(p))]
     if not fatte:
         sys.exit("nessuna pagina costruita")
-    print(f"\n{len(fatte)} file pronti. Non committarli: restano locali o vanno nel repo privato.")
+    print(f"\n{len(fatte)} file pronti. Stanno in docenti/: committali in I2ETools-riservato.")
 
 
 if __name__ == "__main__":
