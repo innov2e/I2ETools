@@ -4,7 +4,13 @@
 Una sorgente, due file in uscita:
 
   pagina.html                  pubblico, senza una riga di regia
-  pagina.docente.html          con le note inline, autoconsistente, offline
+  docenti/pagina.docente.html  con le note inline, autoconsistente, offline
+
+Le copie docente stanno in docenti/, fuori da git. Dentro, i link relativi
+verso il sito sono riscritti con ../ perché la cartella è un livello sotto.
+
+Una copia docente già presente in docenti/ senza la firma di questo script
+è scritta a mano: lo script non la tocca e lo dice.
 
 Il file di regia conserva solo il testo della nota: la cornice grafica
 (<div class="docente">) la ricostruisce questo script.
@@ -25,6 +31,9 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 REGIA = RADICE / "regia"
+DOCENTI = RADICE / "docenti"
+FIRMA = "<!-- generata da tools/costruisci-aula.py: non modificare a mano -->"
+LINK_RELATIVO = re.compile(r"""((?:href|src)=")(?![a-z][a-z0-9+.-]*:|//|#|/|'|\.\./)([^"]+)\"""", re.I)
 MARCATORE = re.compile(r"<!--\s*regia:\s*([a-z0-9-]+)\s*-->")
 CORNICE = ('  <div class="docente">\n    <div class="dt">{titolo}</div>\n'
            '{corpo}\n  </div>')
@@ -67,9 +76,16 @@ def costruisci(pagina: Path) -> Path | None:
     if orfani:
         print(f"  attenzione: blocchi di regia senza segnaposto: {', '.join(sorted(orfani))}")
 
-    uscita = pagina.with_suffix(".docente.html")
+    uscita = DOCENTI / pagina.with_suffix(".docente.html").name
+    if uscita.exists() and FIRMA not in uscita.read_text(encoding="utf-8"):
+        print(f"  {uscita.relative_to(RADICE)} è scritta a mano: non la sovrascrivo")
+        return None
+
+    testo = LINK_RELATIVO.sub(lambda m: f'{m.group(1)}../{m.group(2)}"', testo)
+    testo = testo.replace("<head>", "<head>\n" + FIRMA, 1)
+    DOCENTI.mkdir(exist_ok=True)
     uscita.write_text(testo, encoding="utf-8")
-    print(f"  {pagina.name} + {quanti} blocchi -> {uscita.name} ({len(testo) // 1024} KB)")
+    print(f"  {pagina.name} + {quanti} blocchi -> {uscita.relative_to(RADICE)} ({len(testo) // 1024} KB)")
     return uscita
 
 
