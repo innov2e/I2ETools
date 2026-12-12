@@ -1,1 +1,57 @@
 # I2ETools
+
+Strumenti formativi INNOV2E sull'intelligenza artificiale: guide, mappe e
+banchi di prova interattivi. Ogni pagina è un file HTML autonomo, che
+funziona anche offline.
+
+Sito pubblicato con GitHub Pages dal ramo `main`:
+<https://innov2e.github.io/I2ETools/>
+
+Uso consentito con citazione della fonte. Vietata la rivendita.
+
+## Struttura
+
+```text
+index.html          catalogo del sito (generato)
+manifest.json       elenco delle pagine: temi, titoli, indirizzi, date
+fondamenti/         che cosa è un sistema di AI, come si classifica, da dove viene
+alfabetizzazione/   il corso: prompt, contesto, normativa
+guide/              materiale operativo da usare sul lavoro
+bmad/               che cos'è BMAD, come si installa, come si usa
+strumenti/          banchi di prova interattivi, estratti dai corsi
+tools/              script di costruzione e verifica (non pubblicati)
+```
+
+Le cartelle delle pagine corrispondono ai temi del manifest. Una pagina
+nuova va nella cartella del suo tema e va dichiarata in `manifest.json`
+con il suo `indirizzo`, cioè il percorso relativo alla radice.
+
+### Fuori da git
+
+Queste cartelle esistono solo in locale o nel repository privato
+`I2ETools-riservato`, e `.gitignore` le esclude:
+
+- `docenti/`: le copie delle pagine per chi conduce l'aula
+  (`*.docente.html`).
+- `regia`: collegamento al repository privato, con le note di regia.
+- `private/`: materiale privato, a qualsiasi livello si trovi.
+- `_bmad/`, `_bmad-output/` (tranne `planning-artifacts/`), `.claude/`:
+  strumenti di lavoro locali.
+
+## Script
+
+Da lanciare dalla radice del repository.
+
+| Comando | Che cosa fa |
+| --- | --- |
+| `python3 tools/costruisci-sito.py` | Rigenera navigazione, catalogo e mappa da `manifest.json`. Con `--verifica` dice cosa cambierebbe senza scrivere. |
+| `python3 tools/verifica.py` | Controlla che ogni pagina mantenga le promesse del sito: niente risorse esterne, navigazione allineata, indice nelle pagine lunghe. |
+| `python3 tools/estrai-tool.py [id …]` | Estrae uno strumento da un corso del repository privato e lo pubblica in `strumenti/`. Con `--tutti` rifà anche quelli già presenti. |
+| `python3 tools/costruisci-aula.py [pagina]` | Costruisce in `docenti/` la copia per chi conduce, unendo la pagina pubblica e le note di `regia/`. Non sovrascrive le copie scritte a mano. |
+| `python3 tools/regia-server.py` | Apre il pannello locale per scrivere le note di regia e ricostruire le copie docente. |
+
+Dopo aver aggiunto, spostato o rinominato una pagina:
+
+1. aggiorna `manifest.json`;
+2. lancia `python3 tools/costruisci-sito.py`;
+3. lancia `python3 tools/verifica.py` e correggi finché non risulta conforme.
