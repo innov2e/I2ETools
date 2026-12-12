@@ -6,8 +6,9 @@ Una sorgente, due file in uscita:
   pagina.html                  pubblico, senza una riga di regia
   docenti/pagina.docente.html  con le note inline, autoconsistente, offline
 
-Le copie docente stanno in docenti/, fuori da git. Dentro, i link relativi
-verso il sito sono riscritti con ../ perché la cartella è un livello sotto.
+Le copie docente stanno in docenti/, fuori da git. Le pagine pubbliche
+stanno nelle cartelle dei temi: i link relativi della copia sono ricalcolati
+da docenti/, così arrivano ancora alle stesse pagine del sito.
 
 Una copia docente già presente in docenti/ senza la firma di questo script
 è scritta a mano: lo script non la tocca e lo dice.
@@ -15,7 +16,8 @@ Una copia docente già presente in docenti/ senza la firma di questo script
 Il file di regia conserva solo il testo della nota: la cornice grafica
 (<div class="docente">) la ricostruisce questo script.
 
-Le note vivono in regia/<pagina>.html, suddivise da marcatori
+Le note vivono in regia/<nome-della-pagina>.html (solo il nome, senza la
+cartella del tema), suddivise da marcatori
 
     <!-- regia: <id> -->
 
@@ -23,8 +25,10 @@ e vengono iniettate nei segnaposto omonimi della pagina pubblica.
 
 Uso:
     python3 tools/costruisci-aula.py                 # tutte le pagine con regia
-    python3 tools/costruisci-aula.py memoria-e-contesto-ai.html
+    python3 tools/costruisci-aula.py alfabetizzazione/memoria-e-contesto-ai.html
 """
+import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -81,17 +85,23 @@ def costruisci(pagina: Path) -> Path | None:
         print(f"  {uscita.relative_to(RADICE)} è scritta a mano: non la sovrascrivo")
         return None
 
-    testo = LINK_RELATIVO.sub(lambda m: f'{m.group(1)}../{m.group(2)}"', testo)
+    def riloca(m):
+        percorso, _, frammento = m.group(2).partition("#")
+        nuovo = os.path.relpath(pagina.parent / percorso, DOCENTI).replace(os.sep, "/")
+        return f'{m.group(1)}{nuovo}{"#" + frammento if frammento else ""}"'
+    testo = LINK_RELATIVO.sub(riloca, testo)
     testo = testo.replace("<head>", "<head>\n" + FIRMA, 1)
     DOCENTI.mkdir(exist_ok=True)
     uscita.write_text(testo, encoding="utf-8")
-    print(f"  {pagina.name} + {quanti} blocchi -> {uscita.relative_to(RADICE)} ({len(testo) // 1024} KB)")
+    print(f"  {pagina.relative_to(RADICE)} + {quanti} blocchi -> {uscita.relative_to(RADICE)} ({len(testo) // 1024} KB)")
     return uscita
 
 
 def elenco_pagine():
-    """Le pagine pubbliche del sito, escluse le copie generate."""
-    return sorted(f for f in RADICE.glob("*.html") if not f.name.endswith(".docente.html"))
+    """Le pagine pubbliche del sito, come le dichiara il manifest."""
+    m = json.loads((RADICE / "manifest.json").read_text(encoding="utf-8"))
+    return sorted(RADICE / a["indirizzo"] for a in m["artefatti"]
+                  if a.get("indirizzo") and (RADICE / a["indirizzo"]).exists())
 
 
 def main():
@@ -101,7 +111,8 @@ def main():
     if len(sys.argv) > 1:
         pagine = [RADICE / a for a in sys.argv[1:]]
     else:
-        pagine = sorted(RADICE / f.name for f in REGIA.glob("*.html"))
+        per_nome = {p.name: p for p in elenco_pagine()}
+        pagine = sorted(per_nome[f.name] for f in REGIA.glob("*.html") if f.name in per_nome)
 
     print("Costruzione delle copie per chi conduce:")
     fatte = [u for p in pagine if p.exists() and (u := costruisci(p))]

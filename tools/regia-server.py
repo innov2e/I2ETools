@@ -35,12 +35,15 @@ FINE_PAGINA = "__fine__"
 # ---------------------------------------------------------------- lettura
 
 def pagine_pubbliche():
-    return sorted(f for f in RADICE.glob("*.html") if not f.name.endswith(".docente.html"))
+    """Le pagine del sito come le dichiara il manifest, per percorso relativo."""
+    m = json.loads((RADICE / "manifest.json").read_text(encoding="utf-8"))
+    return sorted(a["indirizzo"] for a in m["artefatti"]
+                  if a.get("indirizzo") and (RADICE / a["indirizzo"]).exists())
 
 
 def blocchi_regia(nome):
     """{id: testo} delle note di una pagina."""
-    f = REGIA / nome
+    f = REGIA / Path(nome).name
     if not f.exists():
         return {}
     testo = f.read_text(encoding="utf-8")
@@ -116,7 +119,7 @@ def stato_pagina(nome):
 
 def scrivi_regia(nome, note: dict):
     REGIA.mkdir(exist_ok=True)
-    f = REGIA / nome
+    f = REGIA / Path(nome).name
     testo = ("<!-- Regia d'aula: NON distribuire.\n"
              "     Scritta dal pannello, iniettata da tools/costruisci-aula.py. -->\n")
     for chiave in sorted(note):
@@ -211,11 +214,11 @@ class Pannello(SimpleHTTPRequestHandler):
             self.wfile.write(corpo)
             return
         if rotta.path == "/api/pagine":
-            self._json([stato_pagina(p.name) for p in pagine_pubbliche()])
+            self._json([stato_pagina(p) for p in pagine_pubbliche()])
             return
         if rotta.path == "/api/pagina":
             nome = parse_qs(rotta.query).get("file", [""])[0]
-            if not (RADICE / nome).exists():
+            if nome not in pagine_pubbliche():
                 return self._json({"errore": "pagina inesistente"}, 404)
             self._json(stato_pagina(nome))
             return
@@ -225,6 +228,8 @@ class Pannello(SimpleHTTPRequestHandler):
         rotta = urlparse(self.path).path
         try:
             d = self._corpo()
+            if d.get("file") and d["file"] not in pagine_pubbliche():
+                return self._json({"errore": "pagina inesistente"}, 404)
             if rotta == "/api/nota":
                 nome, chiave = d["file"], d["id"]
                 note = blocchi_regia(nome)
