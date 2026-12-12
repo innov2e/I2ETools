@@ -34,7 +34,9 @@ Queste cartelle esistono solo in locale o nel repository privato
 - `docenti`: collegamento a `I2ETools-riservato/docenti`, con le copie
   delle pagine per chi conduce l'aula (`*.docente.html`).
 - `regia`: collegamento a `I2ETools-riservato/regia`, con le note di regia.
-- `private/`: materiale privato, a qualsiasi livello si trovi.
+- `private/`: materiale privato, a qualsiasi livello si trovi. In radice
+  fa da transito per le pagine scritte a mano prima di inserirle nel
+  progetto. `verifica.py` non la controlla.
 - `_bmad/`, `_bmad-output/` (tranne `planning-artifacts/`), `.claude/`:
   strumenti di lavoro locali.
 

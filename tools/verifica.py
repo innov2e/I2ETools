@@ -116,7 +116,7 @@ def main():
     else:
         pagine = sorted(p for p in RADICE.glob("**/*.html")
                         if ".docente." not in p.name
-                        and not any(x.startswith((".", "_")) or x in ("tools", "docenti")
+                        and not any(x.startswith((".", "_")) or x in ("tools", "docenti", "private")
                                     for x in p.relative_to(RADICE).parts))
 
     tutti = []
