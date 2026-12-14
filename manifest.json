@@ -80,7 +80,7 @@
       "tema": "alfabetizzazione",
       "indirizzo": "alfabetizzazione/prompt-engineering-struttura.html",
       "accesso": "aperto",
-      "aggiornato": "2026-08-20",
+      "aggiornato": "2026-12-14",
       "ordine": 1
     },
     {
@@ -92,8 +92,8 @@
       "tema": "alfabetizzazione",
       "indirizzo": "alfabetizzazione/memoria-e-contesto-ai.html",
       "accesso": "aperto",
-      "aggiornato": "2026-12-12",
-      "ordine": 2,
+      "aggiornato": "2026-12-14",
+      "ordine": 3,
       "manipolabile": true
     },
     {
@@ -106,7 +106,7 @@
       "indirizzo": "alfabetizzazione/normativa-ai-scadenze-obblighi.html",
       "accesso": "aperto",
       "aggiornato": "2026-11-28",
-      "ordine": 3,
+      "ordine": 5,
       "manipolabile": true
     },
     {
@@ -119,8 +119,32 @@
       "indirizzo": "alfabetizzazione/normativa-ai-esploratore.html",
       "accesso": "aperto",
       "aggiornato": "2026-11-28",
-      "ordine": 4,
+      "ordine": 6,
       "manipolabile": true
+    },
+    {
+      "id": "palestra-copilot",
+      "titolo": "Palestra del prompt con Copilot",
+      "etichetta": "Modulo fondamentale · palestra",
+      "descrizione": "Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.",
+      "tipo": "tool",
+      "tema": "alfabetizzazione",
+      "indirizzo": "alfabetizzazione/palestra-prompt-copilot.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-14",
+      "ordine": 2
+    },
+    {
+      "id": "memoria-copilot",
+      "titolo": "La memoria in Copilot",
+      "etichetta": "Modulo 2 · Copilot",
+      "descrizione": "I quattro luoghi della memoria cercati uno per uno nell'interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.",
+      "tipo": "tool",
+      "tema": "alfabetizzazione",
+      "indirizzo": "alfabetizzazione/memoria-copilot.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-14",
+      "ordine": 4
     },
     {
       "id": "banco-pilastri",

@@ -235,7 +235,7 @@ html{scroll-padding-top:calc(var(--sito-h,0px) + 80px)}
 .logo-c{display:none}
 body.proietta .topbar{background:rgba(251,250,248,.94)}
 body.proietta .logo-w{display:none} body.proietta .logo-c{display:block}
-.tech-i{display:none} body.tech .tech-i{display:inline}
+.tech-i{display:none} body.tech .tech-i{display:inline} body.tech .no-tech{display:none}
 body:not(.tech) tr.tech-row{display:none}
 .lz{display:inline-block;min-width:22px;text-align:center;font-family:var(--mono);font-weight:700;color:var(--ac);margin-right:4px}
 /* quattro luoghi */
@@ -305,7 +305,9 @@ body:not(.tech) tr.tech-row{display:none}
 </div></div>
 <div class="sito-tema qui"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
 <a class="" href="../alfabetizzazione/prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
+<a class="" href="../alfabetizzazione/palestra-prompt-copilot.html">Palestra del prompt con Copilot<small>Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.</small></a>
 <a class="qui" href="../alfabetizzazione/memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ha quattro luoghi da cui arriva ciò che sembra sapere, e nessuno funziona come la memoria umana.</small></a>
+<a class="" href="../alfabetizzazione/memoria-copilot.html">La memoria in Copilot<small>I quattro luoghi della memoria cercati uno per uno nell&#x27;interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.</small></a>
 <a class="" href="../alfabetizzazione/normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
 <a class="" href="../alfabetizzazione/normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
 </div></div>
@@ -381,11 +383,11 @@ body:not(.tech) tr.tech-row{display:none}
 <main>
 
 <section class="hero" style="border:none">
-  <div class="hero-tag">Corso Base &nbsp;·&nbsp; BA2 — Memoria e contesto</div>
+  <div class="hero-tag">Corso Base &nbsp;·&nbsp; BA2 — Memoria e contesto<span class="tech-i"> &nbsp;+&nbsp; <strong style="color:var(--info)">Corso Avanzato &nbsp;·&nbsp; AV2 — Ingegneria del contesto e della memoria</strong></span></div>
   <h1>Un'AI non ha<br>una memoria.<br><span style="color:var(--ac)">Ha quattro luoghi.</span></h1>
   <p class="lead">Quattro posti da cui arriva ciò che sembra sapere, e nessuno funziona come la memoria umana. Il modello, di per sé, non ricorda nulla: è un sistema <strong>senza stato</strong> che riceve un testo e produce il testo successivo. Tutto ciò che sembra memoria — la chat che prosegue, il modello che ricorda il tuo nome, il progetto che conosce i tuoi documenti — è un pezzo di software che <em>ricostruisce e reinserisce testo</em> a ogni singolo turno.</p>
   <p class="lead" style="margin-top:14px">Capire dove quel testo viene preso, chi decide cosa entra e cosa resta fuori, è la differenza fra subire lo strumento e pilotarlo.</p>
-  <div style="margin-top:26px;font-size:13px;color:var(--tx-3)">Attiva l'interruttore <strong style="color:var(--ac)">Tecnico</strong> in alto a destra per mostrare gli approfondimenti su API, architetture e parametri.</div>
+  <div style="margin-top:26px;font-size:13px;color:var(--tx-3)"><span class="no-tech">Attiva l'interruttore <strong style="color:var(--ac)">Tecnico</strong> in alto a destra per vedere gli approfondimenti tecnici e i contenuti che si trattano nel corso Avanzato.</span><span class="tech-i">Modalità <strong style="color:var(--info)">Tecnico</strong> attiva: vedi anche gli approfondimenti tecnici e i contenuti del corso Avanzato (AV2), segnati come tali. Spegni l'interruttore in alto a destra per tornare alla sola versione Base.</span></div>
 </section>
 
 <!-- ===== 1 ===== -->
@@ -400,11 +402,11 @@ body:not(.tech) tr.tech-row{display:none}
   <ul>
     <li><strong>Perché sembra che ricordi.</strong> Non ricorda: rilegge. La continuità è un'illusione prodotta dalla ripetizione.</li>
     <li><strong>Perché costa di più andare avanti.</strong> Ogni turno rispedisce tutto il pregresso. Il decimo messaggio di una chat lunga costa molto più del primo.</li>
-    <li><strong>Perché si perde l'inizio.</strong> Il blocco ha una dimensione massima. Quando la supera, qualcosa deve uscire — e ciò che esce, di norma, è il più vecchio.</li>
+    <li><strong>Perché si perde l'inizio.</strong> Il testo che il modello può leggere in una volta ha un limite: si chiama <strong>finestra di contesto</strong> (in inglese <em>context window</em>), e da qui in avanti la chiameremo semplicemente <em>finestra</em>. Quando la conversazione diventa più grande della finestra, qualcosa deve uscire — e ciò che esce, di norma, è il più vecchio.</li>
   </ul>
 
   <div class="callout">
-    <p>La formulazione corretta non è "l'AI dimentica", ma: <em>a ogni turno qualcuno decide quale testo entra nella finestra</em>. La domanda operativa diventa quindi — chi è questo qualcuno, e quanto posso influenzarlo?</p>
+    <p>La formulazione corretta non è "l'AI dimentica", ma: <em>a ogni turno qualcuno decide quale testo entra nella finestra</em>. La domanda operativa diventa quindi — chi è questo qualcuno, e quanto posso influenzarlo? Risponderemo nella <a href="#luoghi">Parte 3</a>, dopo aver visto da dove arriva il testo.</p>
   </div>
 
   <div class="techbox">
@@ -431,10 +433,11 @@ body:not(.tech) tr.tech-row{display:none}
   <h2>La finestra di contesto</h2>
   <p class="sub">Lo spazio finito in cui deve entrare tutto: istruzioni, memoria, documenti, cronologia e domanda.</p>
 
-  <p>La finestra di contesto è la quantità massima di testo che il modello può leggere in una volta, misurata in <strong>token</strong> (frammenti di parola: in italiano, all'incirca 1 token ogni 3-4 caratteri). Nel 2026 i modelli di punta di Anthropic, OpenAI e Google si collocano sulla soglia di <strong>1 milione di token</strong> — indicativamente 700.000–750.000 parole<span class="ref" data-r="6">[6]</span>. Sembra tantissimo. E in effetti lo è, ma con due avvertenze che cambiano tutto.</p>
+  <p>La finestra di contesto, che abbiamo incontrato nella Parte 1, è la quantità massima di testo che il modello può leggere in una volta, misurata in <strong>token</strong> (frammenti di parola: in italiano, all'incirca 1 token ogni 3-4 caratteri). Nel 2026 i modelli di punta di Anthropic, OpenAI e Google si collocano sulla soglia di <strong>1 milione di token</strong> — indicativamente 700.000–750.000 parole<span class="ref" data-r="6">[6]</span>. Sembra tantissimo. E in effetti lo è, ma con due avvertenze che cambiano tutto.</p>
 
   <h3>Avvertenza 1: la finestra si riempie di roba che non hai scritto tu</h3>
   <p>Muovi il turno qui sotto per vedere cosa contiene realmente la finestra a ogni scambio. Il testo che digiti è quasi sempre la parte più piccola.</p>
+  <p><strong>Una parola che useremo da qui in avanti: prompt.</strong> Per il modello, tutto ciò che sta nella finestra è un unico testo da continuare: istruzioni, memoria, documenti, cronologia e la tua domanda insieme. Questo testo completo è il <em>prompt</em>. Nel linguaggio comune «prompt» indica solo la domanda che scrivi; il diagramma qui sotto mostra perché è molto di più. Lo approfondiremo nella lezione sull'anatomia di un prompt (BA4).</p>
 
   <div class="turn">
     <div class="turn-ctrl">
@@ -444,7 +447,7 @@ body:not(.tech) tr.tech-row{display:none}
     </div>
     <div class="stack" id="t-stack"></div>
     <div class="meter">
-      <span>occupazione finestra</span>
+      <span>occupazione di una finestra da 128.000 token</span>
       <div class="meter-tr"><div class="meter-fl" id="t-fill"></div></div>
       <span class="turn-lbl" id="t-pct">0%</span>
     </div>
@@ -483,9 +486,9 @@ body:not(.tech) tr.tech-row{display:none}
     </div>
 
     <p class="xpl-story">
-      Un gruppo di <span class="tg" data-k="persone" data-min="1" data-max="500" data-step="1">12</span> persone
-      usa un assistente <span class="tg" data-k="sessioni" data-min="1" data-max="40" data-step="1">6</span> volte al giorno.
-      A ogni sessione allega <span class="tg" data-k="pagine" data-min="0" data-max="400" data-step="1">15</span> pagine di documenti
+      In un gruppo di <span class="tg" data-k="persone" data-min="1" data-max="500" data-step="1">12</span> persone,
+      ciascuno apre <span class="tg" data-k="sessioni" data-min="1" data-max="40" data-step="1">6</span> conversazioni al giorno con un assistente.
+      In ogni conversazione allega <span class="tg" data-k="pagine" data-min="0" data-max="400" data-step="1">15</span> pagine di documenti
       e scambia <span class="tg" data-k="turni" data-min="1" data-max="60" data-step="1">10</span> messaggi,
       su una finestra da <span class="tg" data-k="finestra" data-min="8" data-max="1000" data-step="8" data-suffix="k">200</span> token.
       Il fornitore chiede <span class="tg" data-k="prezzo" data-min="0.1" data-max="30" data-step="0.1" data-dec="1">3.0</span> € per milione di token in ingresso.
@@ -525,7 +528,7 @@ body:not(.tech) tr.tech-row{display:none}
       <div class="xpl-cell" id="c-costo">
         <div class="k">Spesa mensile</div>
         <div class="v" id="x-costo">—</div>
-        <div class="n">solo token in ingresso, 20 giorni lavorativi</div>
+        <div class="n">solo token in ingresso, 20 giorni lavorativi; vale se paghi a consumo</div>
       </div>
       <div class="xpl-cell amb">
         <div class="k">Sovrapprezzo italiano</div>
@@ -544,7 +547,7 @@ body:not(.tech) tr.tech-row{display:none}
       <button class="xbtn" id="x-reset">Ripristina</button>
     </div>
 
-    <p class="xpl-note"><strong>Come sono calcolati i numeri.</strong> Stime, non fatturazione: 1 pagina &#8776; 500 parole; in italiano &#8776; 1 token ogni 3,5 caratteri, in inglese &#8776; 1 ogni 4,3 &#8212; da cui il sovrapprezzo. La cronologia viene riletta per intero a ogni turno: è il motivo per cui il costo cresce con il quadrato dei messaggi, non in modo lineare.<span class="tech-i"> La cache riduce il prezzo del contesto ripetuto, non la sua occupazione della finestra.</span> I prezzi al milione di token variano per modello e fornitore: metti il tuo.</p>
+    <p class="xpl-note"><strong>Come sono calcolati i numeri.</strong> Stime, non fatturazione. La spesa riguarda chi paga a consumo, cioè per token elaborati; con una licenza a canone fisso per utente non la vedi in bolletta, ma finestra e qualità si comportano allo stesso modo. Le altre ipotesi: 1 pagina &#8776; 500 parole; in italiano &#8776; 1 token ogni 3,5 caratteri, in inglese &#8776; 1 ogni 4,3 &#8212; da cui il sovrapprezzo. La cronologia viene riletta per intero a ogni turno: è il motivo per cui il costo cresce con il quadrato dei messaggi, non in modo lineare.<span class="tech-i"> La cache riduce il prezzo del contesto ripetuto, non la sua occupazione della finestra.</span> I prezzi al milione di token variano per modello e fornitore: metti il tuo.</p>
   </div>
 
 </section>
@@ -605,8 +608,31 @@ body:not(.tech) tr.tech-row{display:none}
   <p>Apri i quattro luoghi per vedere come funzionano davvero, dove sbagliano e che cosa puoi fare tu.</p>
   <div id="lev"></div>
 
+  <h3 id="chi-decide">Chi decide che cosa entra nella finestra</h3>
+  <p>Nella Parte 1 ci eravamo chiesti chi è il «qualcuno» che a ogni turno decide quale testo entra nella finestra. Ora che conosciamo i quattro luoghi possiamo rispondere: non è uno solo, sono quattro, e su ciascuno hai un margine diverso.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:20%">Chi decide</th><th style="width:40%">Che cosa decide</th><th style="width:40%">Quanto puoi influenzarlo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tu</b></td>
+          <td>Che cosa scrivi e alleghi (②); che cosa metti nelle istruzioni personalizzate e che cosa lasci salvare in memoria (③); quali fonti colleghi (④); quando ricominciare da una chat nuova.</td>
+          <td><span class="yes">Del tutto.</span> È la parte che il corso ti insegna a usare bene.</td></tr>
+        <tr><td><b>L'applicazione</b><br><span style="font-size:12px;color:var(--tx-3)">il software del fornitore</span></td>
+          <td>Le istruzioni di fondo che mette davanti a ogni chat; quali memorie inserire (③); che cosa tagliare o riassumere quando la finestra è piena (②).</td>
+          <td><span class="part">In parte.</span> Con le impostazioni (memoria attiva o no, chat temporanee, progetti separati) e aprendo una chat nuova prima che sia lei a tagliare. In azienda alcune impostazioni le decide l'amministratore: se ha spento la personalizzazione, non puoi riattivarla tu<span class="ref" data-r="27">[27]</span>.</td></tr>
+        <tr><td><b>Il componente di ricerca</b></td>
+          <td>Quali passaggi dei documenti di progetto arrivano al modello a ogni domanda (④).</td>
+          <td><span class="part">Poco.</span> Scegli quali documenti caricare e come formulare la domanda; se un dato è cruciale, chiedilo in modo mirato o allegalo alla chat.</td></tr>
+        <tr><td><b>Il modello</b></td>
+          <td>Se usare uno strumento, che cosa cercare sul web o nelle applicazioni collegate (④).</td>
+          <td><span class="part">Indirettamente.</span> Chiedendo esplicitamente di cercare, o di non farlo, e indicando le fonti da usare.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le leve concrete per agire su ciascuno sono nella <a href="#pilotare">Parte 5</a>.</p>
+
   <div class="callout" style="margin-top:26px">
-    <p><strong>Come leggere i quattro luoghi.</strong> Ai due estremi ci sono l'addestramento (sa moltissimo, ma non lo controlli e non dice da dove viene) e il contesto (lo controlli del tutto, ma svanisce a fine chat). I luoghi ③ e ④ sono compromessi fra questi due estremi. Nessuno è migliore degli altri: si sceglie in base a <em>quanto spesso cambia l'informazione</em> e a <em>quanto deve essere verificabile</em>. La Parte 6 lo traduce in una tabella di scelta.</p>
+    <p><strong>Come leggere i quattro luoghi.</strong> Ai due estremi ci sono l'addestramento (sa moltissimo, ma non lo controlli e non dice da dove viene) e il contesto (lo controlli del tutto, ma svanisce a fine chat). Gli altri due aggiungono ciò che a entrambi manca: il luogo ③ fa durare le tue indicazioni da una chat all'altra senza che tu le ripeta; il luogo ④ porta informazioni aggiornate e con una fonte da controllare. Nessuno è migliore degli altri: si sceglie in base a <em>quanto spesso cambia l'informazione</em> e a <em>quanto deve essere verificabile</em>. La Parte 6 lo traduce in una tabella di scelta.</p>
   </div>
 <div class="tech">
   <div class="eyebrow av-head">Oltre il corso Base</div>
@@ -619,50 +645,58 @@ body:not(.tech) tr.tech-row{display:none}
 <section id="piattaforme">
   <div class="eyebrow">Parte 4 — Il panorama</div>
   <h2>Come lo implementano le varie piattaforme</h2>
-  <p class="sub">Stessi quattro luoghi, nomi commerciali diversi. Il numero cerchiato indica il luogo. Quadro aggiornato a luglio 2026: è l'area del settore che cambia più in fretta, verifica sempre le impostazioni della tua versione.</p>
+  <p class="sub">Stessi quattro luoghi, nomi commerciali diversi. Il numero cerchiato indica il luogo. Quadro aggiornato a luglio 2026, la colonna Copilot a dicembre 2026: è l'area del settore che cambia più in fretta, verifica sempre le impostazioni della tua versione.</p>
 
   <div class="tbl-wrap">
-    <table>
-      <thead><tr><th style="width:19%">Meccanismo</th><th style="width:27%">ChatGPT / OpenAI</th><th style="width:27%">Claude / Anthropic</th><th style="width:27%">Gemini / Google</th></tr></thead>
+    <table style="min-width:900px">
+      <thead><tr><th style="width:16%">Meccanismo</th><th style="width:21%">ChatGPT / OpenAI</th><th style="width:21%">Claude / Anthropic</th><th style="width:21%">Gemini / Google</th><th style="width:21%">Microsoft 365 Copilot</th></tr></thead>
       <tbody>
         <tr><td><span class="lz">③</span><b>Istruzioni personalizzate</b></td>
           <td>Custom instructions a livello di account; istruzioni per singolo Project; Custom GPT</td>
           <td>Preferenze di stile a livello account; istruzioni definite per ciascun Progetto<span class="ref" data-r="4">[4]</span></td>
-          <td>Istruzioni salvate; Gems (assistenti personalizzati)</td></tr>
+          <td>Istruzioni salvate; Gems (assistenti personalizzati)</td>
+          <td>Istruzioni personalizzate in Impostazioni › Personalizzazione, con un interruttore per sospenderle<span class="ref" data-r="25">[25]</span></td></tr>
         <tr><td><span class="lz">③</span><b>Memoria fra chat<br>— esplicita</b></td>
           <td><b>Saved memories</b>: fatti che chiedi di ricordare, visualizzabili e modificabili<span class="ref" data-r="2">[2]</span></td>
           <td>Puoi chiedere esplicitamente di ricordare qualcosa; memoria consultabile e modificabile da Impostazioni &gt; Capabilities<span class="ref" data-r="22">[22]</span></td>
-          <td>Puoi chiedere di ricordare preferenze; gestibili dalle impostazioni<span class="ref" data-r="5">[5]</span></td></tr>
+          <td>Puoi chiedere di ricordare preferenze; gestibili dalle impostazioni<span class="ref" data-r="5">[5]</span></td>
+          <td><b>Saved memories</b>: chiedi a Copilot di ricordare qualcosa; le memorie si gestiscono dalle impostazioni<span class="ref" data-r="25">[25]</span></td></tr>
         <tr><td><span class="lz">③</span><b>Memoria fra chat<br>— automatica</b></td>
           <td><b>Reference chat history</b>: sintesi automatica delle conversazioni passate, attiva dal 2025<span class="ref" data-r="1">[1]</span></td>
           <td>Sintesi automatica costruita in background dopo le conversazioni; <b>memoria separata per ogni Progetto</b><span class="ref" data-r="3">[3]</span></td>
-          <td><b>Personal context</b>: apprende dalle chat precedenti, attivo di default e disattivabile<span class="ref" data-r="12">[12]</span></td></tr>
+          <td><b>Personal context</b>: apprende dalle chat precedenti, attivo di default e disattivabile<span class="ref" data-r="12">[12]</span></td>
+          <td>Interruttore <b>Chat history</b>: decide se Copilot usa le chat precedenti per personalizzare. Spegnerlo cancella ciò che aveva dedotto dalle chat (se lo riaccendi entro 30 giorni torna)<span class="ref" data-r="26">[26]</span>. Può attingere anche a dati di lavoro come posta e chat di Teams<span class="ref" data-r="32">[32]</span></td></tr>
         <tr><td><span class="lz">③</span><b>Modalità senza memoria</b></td>
           <td>Chat temporanea</td>
           <td>Chat fuori dai progetti / disattivazione della memoria</td>
-          <td><b>Temporary Chat</b>: non salvata, non usata per personalizzare né per l'addestramento<span class="ref" data-r="12">[12]</span></td></tr>
+          <td><b>Temporary Chat</b>: non salvata, non usata per personalizzare né per l'addestramento<span class="ref" data-r="12">[12]</span></td>
+          <td><b>Chat temporanea</b>: non usa né aggiorna la memoria<span class="ref" data-r="25">[25]</span>. In azienda l'amministratore può spegnere la personalizzazione per tutti; è attiva per impostazione predefinita<span class="ref" data-r="27">[27]</span></td></tr>
         <tr><td><span class="lz">④</span><b>Documenti di progetto</b></td>
           <td>File nei Projects; knowledge dei Custom GPT</td>
           <td>Documenti di Progetto; sui piani a pagamento passa da solo alla ricerca per frammenti quando i documenti si avvicinano ai limiti di contesto<span class="ref" data-r="4">[4]</span></td>
-          <td>File in Gemini; <b>NotebookLM</b>: ambiente interamente ancorato alle fonti caricate<span class="ref" data-r="13">[13]</span></td></tr>
+          <td>File in Gemini; <b>NotebookLM</b>: ambiente interamente ancorato alle fonti caricate<span class="ref" data-r="13">[13]</span></td>
+          <td><b>Copilot Notebooks</b>: spazi in cui raccogli file, pagine e altri riferimenti su cui Copilot basa le risposte<span class="ref" data-r="28">[28]</span></td></tr>
         <tr><td><span class="lz">④</span><b>Ancoraggio verificabile</b></td>
           <td>Citazioni nella ricerca web; nei file dipende dal recupero</td>
           <td>Citazioni con riferimento ai documenti del progetto</td>
-          <td><b>NotebookLM</b> è il caso limite: ogni affermazione ha una citazione cliccabile al passaggio esatto<span class="ref" data-r="14">[14]</span></td></tr>
+          <td><b>NotebookLM</b> è il caso limite: ogni affermazione ha una citazione cliccabile al passaggio esatto<span class="ref" data-r="14">[14]</span></td>
+          <td>Nei Notebooks la domanda si può limitare ai soli riferimenti del notebook oppure allargare a «lavoro e web»<span class="ref" data-r="29">[29]</span></td></tr>
         <tr><td><span class="lz">④</span><b>Ricerca e applicazioni collegate</b></td>
           <td>Ricerca web, code interpreter, connettori, supporto MCP</td>
           <td>Ricerca web, connettori, MCP (standard originato in Anthropic)<span class="ref" data-r="15">[15]</span></td>
-          <td>Ricerca Google, estensioni, supporto MCP</td></tr>
+          <td>Ricerca Google, estensioni, supporto MCP</td>
+          <td>Dati di lavoro di Microsoft 365 (posta, Teams, file) nei limiti dei tuoi permessi; ricerca web attivabile o disattivabile dalle impostazioni<span class="ref" data-r="30">[30]</span></td></tr>
         <tr class="tech-row"><td><span class="lz">AV</span><b>Memoria per agenti<br>(via API)</b></td>
           <td>API con stato conversazionale lato server e strumenti di file</td>
           <td><b>Memory tool</b> su directory dedicata + <b>context editing</b> lato server<span class="ref" data-r="17">[17]</span></td>
-          <td>Caching esplicito del contesto e API di file</td></tr>
+          <td>Caching esplicito del contesto e API di file</td>
+          <td>Work IQ: gli agenti autorizzati possono leggere il profilo di memoria dell'utente, in distribuzione da dicembre 2026<span class="ref" data-r="31">[31]</span></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout blue">
-    <p><strong>NotebookLM merita una nota a parte.</strong> Non è un chatbot con dei file allegati: è un ambiente in cui il modello risponde <em>soltanto</em> a partire dalle fonti che carichi, con citazione puntuale al passaggio d'origine<span class="ref" data-r="13">[13]</span>. Il compromesso è dichiarato: rinunci alla conoscenza generale del modello in cambio di verificabilità. È la scelta giusta quando lavori su documenti che devono essere citati — normativa, contratti, letteratura, atti — e la scelta sbagliata quando ti serve che il modello ragioni <em>oltre</em> le fonti.</p>
+    <p><strong>NotebookLM merita una nota a parte.</strong> Non è un chatbot con dei file allegati: è un ambiente in cui il modello risponde <em>soltanto</em> a partire dalle fonti che carichi, con citazione puntuale al passaggio d'origine<span class="ref" data-r="13">[13]</span>. La rinuncia è dichiarata: rinunci alla conoscenza generale del modello in cambio di verificabilità. È la scelta giusta quando lavori su documenti che devono essere citati — normativa, contratti, letteratura, atti — e la scelta sbagliata quando ti serve che il modello ragioni <em>oltre</em> le fonti.</p>
   </div>
 
   <div class="techbox">
@@ -674,7 +708,7 @@ body:not(.tech) tr.tech-row{display:none}
 <!-- ===== 5 ===== -->
 <section id="pilotare">
   <div class="eyebrow">Parte 5 — Controllo</div>
-  <h2>Le otto leve per pilotare il contesto</h2>
+  <h2>Le leve per pilotare il contesto</h2>
   <p class="sub">Le prime cinque le usi da domani, in qualunque assistente, senza scrivere codice. Le ultime tre servono a chi costruisce sistemi: sono visibili con l'interruttore Tecnico e tornano nel corso Avanzato.</p>
 
   <div id="leve"></div>
@@ -695,7 +729,7 @@ body:not(.tech) tr.tech-row{display:none}
 <section id="scegliere">
   <div class="eyebrow">Parte 6 — Decidere</div>
   <h2>Quale meccanismo, per quale bisogno</h2>
-  <p class="sub">Le domande da porsi in ordine. La prima a cui rispondi «sì» indica il luogo giusto.</p>
+  <p class="sub">È la risposta pratica alla domanda lasciata aperta nella <a href="#malinteso">Parte 1</a>: <em>che cosa merita di occupare spazio nella finestra, adesso?</em> Parti dal bisogno nella prima colonna: la seconda ti indica il luogo giusto, la terza che cosa evitare.</p>
 
   <div class="tbl-wrap">
     <table>
@@ -712,7 +746,7 @@ body:not(.tech) tr.tech-row{display:none}
           <td>Se il materiale è piccolo e ci sta tutto nella finestra, allegarlo alla chat è più affidabile della ricerca per frammenti. Il progetto serve quando il materiale supera la finestra o lo riusi spesso.</td></tr>
         <tr><td><b>"Ogni risposta deve essere citabile"</b><br>normativa, contratti, ricerca</td>
           <td>Ambiente ancorato alle fonti<br><span style="font-size:12px;color:var(--tx-3)">luogo ④</span></td>
-          <td>NotebookLM o un sistema con citazioni puntuali. Accetta il compromesso: il sistema sarà volutamente riluttante ad andare oltre le fonti.</td></tr>
+          <td>NotebookLM o un sistema con citazioni puntuali. Accetta la rinuncia: il sistema sarà volutamente riluttante ad andare oltre le fonti.</td></tr>
         <tr><td><b>"L'informazione cambia di continuo"</b><br>prezzi, disponibilità, stato dei sistemi</td>
           <td>Ricerca e applicazioni collegate<br><span style="font-size:12px;color:var(--tx-3)">luogo ④</span></td>
           <td>Non caricare mai come file un dato che cambia: diventa obsoleto senza segnalarlo. Un dato vecchio ben formattato è peggio di un dato assente.</td></tr>
@@ -756,7 +790,7 @@ body:not(.tech) tr.tech-row{display:none}
 </main>
 
 <footer>
-  Materiale didattico · Corso Base «AI Literacy e prompting» · BA2 Memoria e contesto<br>
+  Materiale didattico · Corso Base «AI Literacy e prompting» · BA2 Memoria e contesto<span class="tech-i"> + Corso Avanzato «Progettare soluzioni con l'IA generativa» · AV2 Ingegneria del contesto e della memoria</span><br>
   <span style="color:var(--line-2)">Pagina autonoma — funziona offline. Ricerca aggiornata a luglio 2026.</span>
 </footer>
 
@@ -807,47 +841,56 @@ document.addEventListener('click',e=>{
 
 /* diagramma del turno */
 (function(){
+  const FIN=128000;   // finestra di esempio, dichiarata sotto la barra
   const T=[
-    {l:'Turno 1 — apri una chat dentro un progetto', pct:9,
-     n:'Prima ancora che tu scriva, la finestra contiene già tre blocchi che non hai digitato in questa chat.',
-     b:[['k-sys','System prompt della piattaforma','~2.000 tok'],
-        ['k-sys','Istruzioni personalizzate + istruzioni del progetto','~600 tok'],
-        ['k-mem','Memoria persistente (ciò che ha imparato su di te)','~400 tok'],
-        ['k-new','Il tuo messaggio','~80 tok']]},
-    {l:'Turno 2 — la domanda tocca i documenti caricati', pct:26,
-     n:'Il sistema recupera dai file del progetto solo i passaggi giudicati pertinenti, non i file interi. Questa selezione la fa un componente di ricerca, non il modello.',
-     b:[['k-sys','System prompt + istruzioni','~2.600 tok'],
-        ['k-mem','Memoria persistente','~400 tok'],
-        ['k-know','Estratti recuperati dai documenti del progetto','~14.000 tok'],
-        ['k-turn','Turno 1 (domanda + risposta)','~1.200 tok'],
-        ['k-new','Il tuo messaggio','~120 tok']]},
-    {l:'Turno 6 — il modello ha usato degli strumenti', pct:52,
-     n:'Ogni chiamata a uno strumento (ricerca web, lettura file, query) lascia nella finestra sia la richiesta sia il risultato grezzo. È la voce che cresce più in fretta.',
-     b:[['k-sys','System prompt + istruzioni','~2.600 tok'],
-        ['k-mem','Memoria persistente','~400 tok'],
-        ['k-know','Estratti recuperati','~14.000 tok'],
-        ['k-tool','Risultati di 7 chiamate a strumenti','~48.000 tok'],
-        ['k-turn','Turni 1-5','~9.000 tok'],
-        ['k-new','Il tuo messaggio','~90 tok']]},
-    {l:'Turno 20 — la finestra è satura', pct:97,
-     n:'Qualcosa deve uscire. Il sistema sceglie: di solito comprime i turni più vecchi in un riassunto e scarta i risultati degli strumenti già consumati. È il momento in cui "si perde l\'inizio" — e non è un guasto, è una politica di gestione.',
-     b:[['k-sys','System prompt + istruzioni','~2.600 tok'],
-        ['k-mem','Memoria persistente','~400 tok'],
-        ['k-cut','Turni 1-9 originali','scartati'],
-        ['k-turn','Riassunto automatico dei turni 1-9','~1.500 tok'],
-        ['k-cut','Risultati strumenti già consumati','svuotati'],
-        ['k-know','Estratti recuperati (aggiornati)','~16.000 tok'],
-        ['k-tool','Risultati strumenti recenti','~62.000 tok'],
-        ['k-turn','Turni 10-19','~22.000 tok'],
-        ['k-new','Il tuo messaggio','~110 tok']]}
+    {l:'Turno 1 — mandi il primo messaggio in una chat di progetto',
+     n:'Hai scritto un solo messaggio, circa 80 token. Il modello però ne riceve più di 3.000: prima del tuo testo l\'applicazione ha già messo tre blocchi che non hai scritto tu in questa chat.',
+     b:[['k-sys','Istruzioni di fondo della piattaforma',2000],
+        ['k-sys','Istruzioni personalizzate e del progetto',600],
+        ['k-mem','Memoria persistente (ciò che l\'assistente ricorda di te)',400],
+        ['k-new','Il tuo messaggio',80]]},
+    {l:'Turno 2 — la tua domanda riguarda i documenti del progetto',
+     n:'Il sistema recupera dai documenti del progetto solo i passaggi giudicati pertinenti, non i documenti interi. Questa selezione la fa un componente di ricerca, non il modello, e si ripete a ogni domanda.',
+     b:[['k-sys','Istruzioni di fondo della piattaforma',2000],
+        ['k-sys','Istruzioni personalizzate e del progetto',600],
+        ['k-mem','Memoria persistente (ciò che l\'assistente ricorda di te)',400],
+        ['k-know','Estratti dai documenti del progetto (per questa domanda)',14000],
+        ['k-turn','Cronologia: turno 1 (domanda e risposta)',1200],
+        ['k-new','Il tuo messaggio',120]]},
+    {l:'Turno 6 — il modello ha usato degli strumenti',
+     n:'Ogni chiamata a uno strumento (ricerca web, lettura di un file, interrogazione di un archivio) lascia nella finestra sia la richiesta sia il risultato grezzo. È la voce che cresce più in fretta.',
+     b:[['k-sys','Istruzioni di fondo della piattaforma',2000],
+        ['k-sys','Istruzioni personalizzate e del progetto',600],
+        ['k-mem','Memoria persistente (ciò che l\'assistente ricorda di te)',400],
+        ['k-know','Estratti dai documenti del progetto (per questa domanda)',14000],
+        ['k-tool','Risultati degli strumenti (7 chiamate nei turni 2-5)',48000],
+        ['k-turn','Cronologia: turni 1-5 (domande e risposte)',9000],
+        ['k-new','Il tuo messaggio',90]]},
+    {l:'Turno 20 — la finestra è satura',
+     n:'Qualcosa deve uscire. Il sistema sceglie: di solito comprime i turni più vecchi in un riassunto e svuota i risultati degli strumenti già usati. È il momento in cui "si perde l\'inizio" — e non è un guasto, è una regola di gestione.',
+     b:[['k-sys','Istruzioni di fondo della piattaforma',2000],
+        ['k-sys','Istruzioni personalizzate e del progetto',600],
+        ['k-mem','Memoria persistente (ciò che l\'assistente ricorda di te)',400],
+        ['k-know','Estratti dai documenti del progetto (per questa domanda)',16000],
+        ['k-cut','Risultati degli strumenti già usati (turni 2-9)','svuotati'],
+        ['k-tool','Risultati degli strumenti recenti (turni 10-19)',78000],
+        ['k-cut','Cronologia: turni 1-9 (domande e risposte)','scartati'],
+        ['k-turn','Riassunto automatico dei turni 1-9',1500],
+        ['k-turn','Cronologia: turni 10-19 (domande e risposte)',25000],
+        ['k-new','Il tuo messaggio',110]]}
   ];
   let i=0;
   const st=document.getElementById('t-stack'),lb=document.getElementById('t-lbl'),
         fl=document.getElementById('t-fill'),pc=document.getElementById('t-pct'),nt=document.getElementById('t-note');
+  const ft=v=>typeof v==='number'?'~'+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' tok':v;
   function draw(){
     const t=T[i];
-    st.innerHTML=t.b.map(([k,a,b])=>'<div class="blk '+k+'"><b>'+a+'</b><span>'+b+'</span></div>').join('');
-    lb.textContent=t.l; fl.style.width=t.pct+'%'; pc.textContent=t.pct+'%'; nt.textContent=t.n;
+    const tot=t.b.reduce((s,x)=>s+(typeof x[2]==='number'?x[2]:0),0);
+    const p=100*tot/FIN;
+    st.innerHTML=t.b.map(([k,a,b])=>'<div class="blk '+k+'"><b>'+a+'</b><span>'+ft(b)+'</span></div>').join('')+
+      '<div class="blk k-turn" style="border-style:dashed"><b>Totale che il modello legge</b><span>'+ft(tot)+'</span></div>';
+    lb.textContent=t.l; fl.style.width=Math.min(p,100)+'%';
+    pc.textContent=p.toLocaleString('it-IT',{maximumFractionDigits:p<10?1:0})+'%'; nt.textContent=t.n;
   }
   document.getElementById('t-next').addEventListener('click',()=>{i=(i+1)%T.length;draw();});
   document.getElementById('t-prev').addEventListener('click',()=>{i=(i-1+T.length)%T.length;draw();});
@@ -879,6 +922,7 @@ mkAcc('lev',[
 
 {n:'②',t:'Il contesto della conversazione',s:'Ciò che sta nella finestra adesso: massimo controllo, nessuna durata',badge:['b-sess','Volatile'],
  b:`<p><strong>Che cos'è.</strong> Il testo che il modello legge in questo momento: i tuoi messaggi, le sue risposte, <strong>i file che alleghi in questa chat</strong>, e i risultati delle ricerche fatte durante la risposta. Viene riaccumulato e rispedito a ogni turno (Parte 1). Controllo totale, durata nulla: chiusa la chat, sparisce.</p>
+<p><strong>Conversazione e finestra non sono la stessa cosa.</strong> La conversazione è ciò che tu e il modello vi siete scritti; la finestra è il contenitore in cui, a ogni turno, la conversazione viene rimessa insieme a ciò che arriva dai luoghi ③ e ④. Finché la conversazione ci sta, la vedi tutta riflessa nella finestra; quando diventa più lunga, una parte resta fuori. È il motivo per cui una chat lunga «dimentica» l'inizio anche se sullo schermo lo vedi ancora.</p>
 <p><strong>Allegare non è insegnare.</strong> Un documento allegato entra nel contesto di quella conversazione e basta: il modello non lo «impara», non lo ricorderà nella prossima chat e non ne viene modificato. Se ti serve in più conversazioni, devi riallegarlo o caricarlo in un progetto (luogo ④).</p>
 <p><strong>È anche il punto d'arrivo degli altri luoghi.</strong> Istruzioni, memoria, documenti di progetto, risultati di ricerca: tutto quello che vedi nei luoghi ③ e ④ finisce qui prima di arrivare al modello. Per questo la finestra si riempie di testo che non hai scritto tu (Parte 2).</p>
 <p><strong>La tecnica che quasi nessuno usa.</strong> Aprire una chat nuova non è una resa, è uno strumento. Quando una conversazione lunga inizia a peggiorare (il modello ignora vincoli già dati, ripete errori già corretti), il problema è quasi sempre il rumore accumulato nella finestra, non il modello. La mossa giusta è un <em>riepilogo di passaggio</em>:</p>
@@ -910,9 +954,9 @@ di passaggio per riprendere il lavoro in una chat nuova:
 <p><strong>Che cos'è.</strong> Ciò che il sistema ricorda di te da una conversazione all'altra. Ne esistono due tipi:</p>
 <ul><li><strong>Memoria esplicita</strong>: i fatti che chiedi di salvare («ricorda che lavoro nell'ufficio acquisti»). È un elenco che puoi leggere, correggere e cancellare voce per voce<span class="ref" data-r="2">[2]</span>.</li>
 <li><strong>Memoria automatica</strong>: una sintesi che il sistema costruisce da solo osservando le tue conversazioni<span class="ref" data-r="1">[1]</span><span class="ref" data-r="3">[3]</span><span class="ref" data-r="12">[12]</span>. Non la scrivi tu: la scrive un altro modello.</li></ul>
-<p><strong>Come arriva al modello.</strong> Nessuna magia: all'apertura della conversazione il sistema inserisce questo materiale nella finestra, insieme alle istruzioni. Da quel momento è contesto come tutto il resto.</p>
+<p><strong>Come arriva al modello.</strong> Nessuna magia: all'apertura della conversazione il sistema inserisce questo materiale nella finestra, insieme alle istruzioni personalizzate e a quelle di fondo. Da quel momento è contesto come tutto il resto.</p>
 <p><strong>Tre rischi da conoscere.</strong> <em>(a) Contaminazione</em>: preferenze nate in un ambito che si applicano dove non c'entrano; per questo alcuni prodotti tengono una memoria separata per ogni progetto<span class="ref" data-r="3">[3]</span>. <em>(b) Invecchiamento silenzioso</em>: un fatto salvato mesi fa e non più vero continua a influenzare ogni risposta, senza avvisarti. <em>(c) Opacità</em>: la memoria automatica è un'interpretazione, non una registrazione; può contenere deduzioni su di te che non hai mai dichiarato.</p>
-<p><strong>Igiene consigliata.</strong> Rileggi ogni tanto l'elenco delle memorie e cancella ciò che è scaduto; tieni separati gli ambiti che non devono mescolarsi; usa le chat temporanee per ciò che non vuoi entri nel tuo profilo<span class="ref" data-r="12">[12]</span>. E ricorda che la memoria è un archivio di dati personali: che cosa farci finire è una scelta da fare con consapevolezza (BA7).</p>`},
+<p><strong>Igiene consigliata.</strong> Rileggi ogni tanto l'elenco delle memorie e cancella ciò che è scaduto; tieni separati gli ambiti che non devono mescolarsi; usa le chat temporanee per ciò che non vuoi entri nel tuo profilo<span class="ref" data-r="12">[12]</span>. Molti prodotti permettono anche di spegnere soltanto l'uso della cronologia, lasciando attive istruzioni e memorie salvate: in Microsoft 365 Copilot è l'interruttore «Chat history»<span class="ref" data-r="26">[26]</span>. E ricorda che la memoria è un archivio di dati personali: che cosa farci finire è una scelta da fare con consapevolezza (BA7).</p>`},
 
 {n:'④',t:'Le fonti consultate al momento',s:'Documenti di progetto, ricerca web, archivi e applicazioni collegate',badge:['b-dyn','Dinamico'],
  b:`<p><strong>Che cos'è.</strong> Tutto ciò che il sistema va a prendere <em>mentre</em> risponde alla tua domanda. La fonte può essere stabile (i documenti caricati in un progetto) o cambiare di continuo (il web, un gestionale, la posta): in entrambi i casi a ogni domanda si va a pescare, e nella finestra arriva solo ciò che è stato pescato.</p>
@@ -949,7 +993,7 @@ mkAcc('leve',[
 {n:'02',t:'Posizionare e delimitare',s:'Dove metti il testo cambia quanto viene visto',
  b:'<p>Discende direttamente dal "lost in the middle": inizio e fine della finestra sono le posizioni forti, il centro è la zona di attenzione più debole<span class="ref" data-r="7">[7]</span>.</p><ul><li>Obiettivo e vincoli critici <strong>in testa</strong>.</li><li>Materiale lungo <strong>al centro</strong>, sempre dentro tag espliciti.</li><li>Domanda operativa e formato dell\'output <strong>in coda</strong>.</li><li>Sui prompt molto lunghi, <strong>ripeti in una riga finale</strong> l\'istruzione che non deve andare persa.</li></ul>'},
 {n:'03',t:'Separare gli spazi',s:'Isolamento: la difesa contro la contaminazione',
- b:'<p>Progetti distinti per ambiti distinti non è ordine formale: è una scelta di ingegneria del contesto. Separa le istruzioni permanenti, separa le fonti e — dove la piattaforma lo prevede — separa anche la memoria persistente, così le preferenze nate in un ambito non si applicano dove non c\'entrano<span class="ref" data-r="3">[3]</span>.</p><p>Corollario da tenere presente: se dividi il lavoro fra progetti e chat libere, <strong>dividi anche il contesto</strong>. Quello che il sistema impara nelle chat sciolte può non essere disponibile dentro il progetto, e viceversa.</p>'},
+ b:'<p>Progetti distinti per ambiti distinti non è ordine formale: è una scelta di ingegneria del contesto. Separa le istruzioni personalizzate, separa le fonti e — dove la piattaforma lo prevede — separa anche la memoria persistente, così le preferenze nate in un ambito non si applicano dove non c\'entrano<span class="ref" data-r="3">[3]</span>.</p><p>Corollario da tenere presente: se dividi il lavoro fra progetti e chat libere, <strong>dividi anche il contesto</strong>. Quello che il sistema impara nelle chat sciolte può non essere disponibile dentro il progetto, e viceversa.</p>'},
 {n:'04',t:'Fare igiene della memoria',s:'Un fatto scaduto inquina tutte le risposte future',
  b:'<p>La memoria persistente non ha una data di scadenza e non ti avvisa quando un\'informazione non è più vera. Un ruolo cambiato, un cliente non più seguito, una preferenza superata restano lì e continuano a orientare ogni risposta.</p><p><strong>Pratica consigliata:</strong> apri l\'elenco delle memorie una volta al mese e leggilo. È rapido e quasi sempre istruttivo — nella memoria automatica si trovano spesso inferenze su di te che non hai mai dichiarato esplicitamente.</p><p>Per tutto ciò che non deve entrare nel profilo, usa le modalità temporanee<span class="ref" data-r="12">[12]</span>.</p>'},
 {n:'05',t:'Scegliere strumenti al posto dei file per i dati volatili',s:'Un dato vecchio ben formattato è peggio di un dato assente',
@@ -975,7 +1019,7 @@ mkAcc('miti-box',[
 {n:'✕',t:'"Se cancello la chat, cancello anche la memoria"',s:'Confonde due archivi separati',
  b:'<p>Sono depositi distinti. Cancellare una conversazione non rimuove necessariamente ciò che il sistema ne aveva già estratto e salvato: la memoria si gestisce dal suo pannello, separatamente<span class="ref" data-r="2">[2]</span>. Vale anche il contrario: disattivare la memoria non cancella quella già accumulata.</p>'},
 {n:'✕',t:'"Sa che giorno è oggi e cosa è successo ieri"',s:'Confonde pesi e strumenti',
- b:'<p>Un modello, da solo, non ha accesso all\'orologio né alle notizie. Sa la data se il sistema gliela inserisce nel contesto — cosa che la maggior parte delle piattaforme fa — e conosce l\'attualità solo se dispone di uno strumento di ricerca e lo usa. Sono informazioni che arrivano nel contesto dalle istruzioni della piattaforma o da una ricerca (luoghi ③ e ④), mai dall\'addestramento (luogo ①).</p>'},
+ b:'<p>Un modello, da solo, non ha accesso all\'orologio né alle notizie. Sa la data se il sistema gliela inserisce nel contesto — cosa che la maggior parte delle piattaforme fa — e conosce l\'attualità solo se dispone di uno strumento di ricerca e lo usa. Sono informazioni che arrivano nel contesto dalle istruzioni di fondo della piattaforma o da una ricerca (luoghi ③ e ④), mai dall\'addestramento (luogo ①).</p>'},
 {n:'✕',t:'"Più contesto fornisco, meglio risponde"',s:'La curva non è monotona',
  b:'<p>Cresce fino a un punto, poi scende. Oltre la soglia, il materiale in più diluisce quello rilevante e sposta informazioni importanti nella zona centrale a bassa attenzione<span class="ref" data-r="7">[7]</span><span class="ref" data-r="8">[8]</span>. L\'obiettivo dichiarato nella disciplina che se ne occupa è trovare <em>il più piccolo insieme di token ad alto segnale</em><span class="ref" data-r="10">[10]</span>, non il più grande insieme possibile.</p>'},
 {n:'✕',cls:'tech',t:'"Il RAG è superato, ormai si fa tutto con la ricerca agentica"',s:'Semplifica un quadro che resta ibrido',
@@ -1008,7 +1052,15 @@ mkAcc('miti-box',[
     ['S','deepset — Context Engineering: the next frontier beyond prompt engineering','Rapporto fra formulazione del prompt e ingegneria del contesto.','https://www.deepset.ai/blog/context-engineering-the-next-frontier-beyond-prompt-engineering'],
     ['S','The AI Corner — Everything Claude has shipped in 2026','Panoramica delle funzionalità di memoria e loro gestione dalle impostazioni.','https://www.the-ai-corner.com/p/everything-claude-shipped-2026-complete-guide'],
     ['S','Redis — What is prompt caching?','Meccanismo della cache KV e ordini di grandezza dei risparmi.','https://redis.io/blog/what-is-prompt-caching/'],
-    ['S','Unblocked — Context engine vs RAG: retrieval isn\'t enough','Quando il recupero semantico basta e quando serve un livello di contesto più ricco.','https://getunblocked.com/blog/context-engine-vs-rag/']
+    ['S','Unblocked — Context engine vs RAG: retrieval isn\'t enough','Quando il recupero semantico basta e quando serve un livello di contesto più ricco.','https://getunblocked.com/blog/context-engine-vs-rag/'],
+    ['P','Microsoft Support — Personalize what Microsoft 365 Copilot remembers','Istruzioni personalizzate, memorie salvate, chat temporanea in Microsoft 365 Copilot.','https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers'],
+    ['P','Microsoft Support — How Microsoft 365 Copilot Chat history works','Interruttore Chat history e cancellazione delle deduzioni tratte dalle chat.','https://support.microsoft.com/en-us/Microsoft-365-Copilot/how-microsoft-365-copilot-chat-history-works'],
+    ['P','Microsoft Learn — Copilot personalization and memory','Controlli dell\'amministratore (Enhanced personalization) e conservazione della memoria.','https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory'],
+    ['P','Microsoft Support — How Microsoft 365 Copilot Notebooks works','Notebooks come spazi di lavoro ancorati a riferimenti scelti dall\'utente.','https://support.microsoft.com/en-us/microsoft-365-copilot/how-microsoft-365-copilot-notebooks-works'],
+    ['P','Microsoft Tech Community — What\'s new in Notebooks, ottobre 2026','Scelta fra solo notebook e «lavoro e web» come ambito della domanda.','https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-notebooks--october-2026/4559105'],
+    ['S','Message Center MC1421919 — Web content setting in Microsoft 365 Copilot','La ricerca web si attiva o disattiva da Impostazioni › Personalizzazione.','https://mc.merill.net/message/MC1421919'],
+    ['S','M365 Admin — Work IQ expands memory capabilities to agents','Accesso in sola lettura degli agenti alla memoria dell\'utente, da dicembre 2026.','https://m365admin.handsontek.net/?p=25863'],
+    ['P','Microsoft Zero Trust Workshop — Configure Microsoft 365 Copilot memory controls','La memoria di Copilot può attingere a posta e chat di Teams; attiva per impostazione predefinita.','https://microsoft.github.io/zerotrustassessment/hi/docs/workshop-guidance/AI/AI_183']
   ];
   const w=document.getElementById('fonti-box');
   S.forEach(([k,t,d,u],i)=>{
@@ -1241,7 +1293,7 @@ mkAcc('miti-box',[
 })();
 </script>
 <!-- sito:pie -->
-<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 12 dicembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/alfabetizzazione/memoria-e-contesto-ai.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 14 dicembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/alfabetizzazione/memoria-e-contesto-ai.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
 <!-- /sito:pie -->
 </body>
 </html>

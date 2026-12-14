@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La memoria in Copilot — trova i quattro luoghi in Microsoft 365 Copilot</title>
+<style>
+:root{
+  --bg:#0d0f14; --bg-2:#141821; --bg-3:#1b2030;
+  --line:#262d3d; --line-2:#333c52;
+  --tx:#e6e9f0; --tx-2:#a2acc2; --tx-3:#6d7891;
+  --ac:#5eead4; --ac-2:#2dd4bf;
+  --ok:#4ade80; --no:#f87171; --info:#60a5fa; --vio:#c084fc; --amb:#ffb547;
+  --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ac);color:#000}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;
+  background:rgba(13,15,20,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 22px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;letter-spacing:-.2px}
+.brand span{color:var(--ac)}
+.homelink{color:var(--tx-3);font-size:13px;font-weight:600;white-space:nowrap;
+  padding:6px 11px;border:1px solid var(--line);border-radius:7px;transition:.15s}
+.homelink:hover{color:var(--ac);border-color:var(--ac);text-decoration:none}
+.topnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--tx-3);font-size:13px;padding:6px 10px;border-radius:7px;white-space:nowrap;transition:.15s;font-weight:500}
+.topnav a:hover{color:var(--tx);background:var(--bg-3);text-decoration:none}
+.topnav a.active{color:var(--ac);background:rgba(94,234,212,.1)}
+.progress{position:fixed;top:60px;left:0;height:2px;background:linear-gradient(90deg,var(--ac-2),var(--ac));z-index:101;width:0}
+
+.tech-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx-3);white-space:nowrap;cursor:pointer;user-select:none}
+.tt-sw{width:36px;height:20px;border-radius:100px;background:var(--bg-3);border:1px solid var(--line-2);position:relative;transition:.2s}
+.tt-sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--tx-3);transition:.2s}
+body.tech .tt-sw{background:rgba(94,234,212,.2);border-color:var(--ac)}
+body.tech .tt-sw::after{left:18px;background:var(--ac)}
+body.tech .tech-toggle{color:var(--ac)}
+/* .tech nasconde senza colpire il body, che porta la stessa classe */
+body:not(.tech) .tech,body:not(.tech) .techbox{display:none}
+
+main{max-width:1080px;margin:0 auto;padding:60px 28px 140px}
+section{padding:70px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.8px;font-weight:750;margin-bottom:10px;line-height:1.2}
+h3{font-size:19px;font-weight:700;margin:34px 0 12px;letter-spacing:-.3px}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px}
+p{color:var(--tx-2);margin-bottom:14px;max-width:76ch}
+strong{color:var(--tx);font-weight:650}
+em{color:var(--ac);font-style:normal;font-weight:600}
+ul,ol{color:var(--tx-2);margin:0 0 16px 20px}
+li{margin-bottom:7px;max-width:74ch}
+code{font-family:var(--mono);font-size:.87em;background:var(--bg-3);padding:2px 6px;border-radius:4px;color:var(--ac)}
+.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:12px}
+.lead{font-size:18px;color:var(--tx-2);max-width:70ch}
+.sub{color:var(--tx-3);font-size:15px;margin-bottom:30px;max-width:76ch}
+
+.hero{padding:76px 0 56px;position:relative}
+.hero::before{content:'';position:absolute;top:-80px;left:-20%;width:70%;height:420px;
+  background:radial-gradient(ellipse at center,rgba(94,234,212,.12),transparent 65%);pointer-events:none}
+.hero-tag{display:inline-block;font-size:12px;padding:5px 12px;border-radius:100px;border:1px solid var(--line-2);color:var(--tx-2);margin-bottom:22px}
+.hero p{font-size:19px;margin-top:20px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h4{margin-top:0}
+.card p{font-size:14px;margin-bottom:0}
+
+.callout{border-left:3px solid var(--ac);background:rgba(94,234,212,.055);padding:16px 20px;border-radius:0 10px 10px 0;margin:24px 0}
+.callout p{margin-bottom:0;font-size:15px}
+.callout.blue{border-color:var(--info);background:rgba(96,165,250,.06)}
+.callout.red{border-color:var(--no);background:rgba(248,113,113,.06)}
+.callout.amb{border-color:var(--amb);background:rgba(255,181,71,.06)}
+.callout+.callout{margin-top:-8px}
+
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+th{background:var(--bg-3);text-align:left;padding:12px 14px;font-weight:650;font-size:12px;
+  text-transform:uppercase;letter-spacing:.6px;color:var(--tx-2);border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--tx-2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--tx)}
+.yes{color:var(--ok);font-weight:700}.no-m{color:var(--tx-3)}.part{color:var(--amb)}
+
+.code{position:relative;background:#0a0c11;border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden}
+.code-hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;
+  background:var(--bg-3);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--tx-3);
+  letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+.copy{background:transparent;border:1px solid var(--line-2);color:var(--tx-2);font-size:11px;
+  padding:3px 9px;border-radius:5px;cursor:pointer;transition:.15s;font-family:inherit;text-transform:none;letter-spacing:0}
+.copy:hover{border-color:var(--ac);color:var(--ac)}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+pre{padding:16px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.7;color:#cfd6e4;white-space:pre-wrap;word-break:break-word}
+
+.acc{border:1px solid var(--line);border-radius:11px;margin-bottom:9px;background:var(--bg-2);overflow:hidden}
+.acc-hd{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;transition:.15s;user-select:none}
+.acc-hd:hover{background:var(--bg-3)}
+.acc-n{width:34px;height:26px;flex-shrink:0;border-radius:7px;background:var(--bg-3);border:1px solid var(--line-2);
+  display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--ac);font-family:var(--mono)}
+.acc-t{flex:1;font-weight:650;font-size:15.5px}
+.acc-t small{display:block;font-weight:400;font-size:12.5px;color:var(--tx-3);margin-top:1px}
+.chev{color:var(--tx-3);transition:.25s;font-size:12px}
+.acc.open .chev{transform:rotate(90deg)}
+.acc-bd{display:none;padding:0 18px 20px;border-top:1px solid var(--line)}
+.acc.open .acc-bd{display:block}
+.acc-bd>p:first-child,.acc-bd>*:first-child{margin-top:16px}
+.badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:100px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.b-perm{background:rgba(74,222,128,.15);color:#86efac}
+.b-sess{background:rgba(96,165,250,.15);color:#93c5fd}
+.b-fix{background:rgba(192,132,252,.15);color:#d8b4fe}
+.b-dyn{background:rgba(255,181,71,.15);color:var(--amb)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--bg-2);border:1px solid var(--line);color:var(--tx-2);padding:8px 15px;
+  border-radius:8px;cursor:pointer;font-size:13.5px;font-family:inherit;transition:.15s;font-weight:550}
+.tab:hover{border-color:var(--line-2);color:var(--tx)}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#0b1a18;font-weight:700}
+.pane{display:none}
+.pane.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.techbox{border:1px dashed var(--line-2);border-radius:10px;padding:14px 18px;margin:16px 0;background:rgba(96,165,250,.035)}
+.techbox::before{content:'Approfondimento tecnico';display:block;font-size:10.5px;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--info);font-weight:700;margin-bottom:8px}
+.techbox p:last-child,.techbox ul:last-child{margin-bottom:0}
+
+.ref{font-size:10.5px;vertical-align:super;color:var(--ac);font-weight:700;cursor:pointer;padding:0 1px}
+.ref:hover{text-decoration:underline}
+
+footer{border-top:1px solid var(--line);padding:36px 28px;text-align:center;color:var(--tx-3);font-size:13px}
+
+/* diagramma turno */
+.turn{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;margin:22px 0}
+.turn-ctrl{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.turn-btn{background:var(--bg-3);border:1px solid var(--line-2);color:var(--tx-2);padding:6px 13px;
+  border-radius:7px;cursor:pointer;font-family:inherit;font-size:13px;transition:.15s}
+.turn-btn:hover{border-color:var(--ac);color:var(--ac)}
+.turn-lbl{font-size:12.5px;color:var(--tx-3);font-family:var(--mono)}
+.stack{display:flex;flex-direction:column;gap:5px}
+.blk{border-radius:7px;padding:8px 13px;font-size:12.6px;display:flex;justify-content:space-between;
+  align-items:center;gap:10px;border:1px solid transparent;animation:fade .3s}
+.blk b{font-weight:650}
+.blk span{font-family:var(--mono);font-size:11.5px;opacity:.75;white-space:nowrap}
+.k-sys{background:rgba(192,132,252,.13);border-color:rgba(192,132,252,.3);color:#e9d5ff}
+.k-mem{background:rgba(74,222,128,.11);border-color:rgba(74,222,128,.28);color:#bbf7d0}
+.k-know{background:rgba(96,165,250,.11);border-color:rgba(96,165,250,.28);color:#bfdbfe}
+.k-turn{background:rgba(160,170,190,.09);border-color:var(--line);color:var(--tx-2)}
+.k-tool{background:rgba(255,181,71,.11);border-color:rgba(255,181,71,.28);color:#fde68a}
+.k-new{background:rgba(94,234,212,.13);border-color:rgba(94,234,212,.32);color:#99f6e4}
+.k-cut{background:repeating-linear-gradient(45deg,rgba(248,113,113,.07),rgba(248,113,113,.07) 6px,transparent 6px,transparent 12px);
+  border-color:rgba(248,113,113,.3);color:#fca5a5;text-decoration:line-through;opacity:.72}
+.meter{margin-top:14px;display:flex;align-items:center;gap:11px;font-size:12px;color:var(--tx-3)}
+.meter-tr{flex:1;height:8px;background:var(--bg-3);border-radius:100px;overflow:hidden}
+.meter-fl{height:100%;background:linear-gradient(90deg,var(--ac-2),var(--amb),var(--no));width:0;transition:.5s}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.pill{font-size:12px;padding:5px 12px;border-radius:100px;background:var(--bg-3);border:1px solid var(--line);color:var(--tx-2)}
+.src-list{counter-reset:s;list-style:none;margin:18px 0 0;padding:0}
+.src-list li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-bottom:1px solid var(--line);font-size:13.5px;max-width:none}
+.src-list li:last-child{border-bottom:none}
+.src-list li::before{content:'['counter(s)']';position:absolute;left:0;top:9px;font-family:var(--mono);font-size:11.5px;color:var(--ac)}
+.src-list span{display:block;color:var(--tx-3);font-size:12.3px}
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.mx{background:var(--bg-2);border:1px solid var(--line);border-radius:11px;padding:15px;transition:.2s}
+.mx:hover{border-color:var(--ac);transform:translateY(-2px)}
+.mx-n{font-family:var(--mono);font-size:11px;color:var(--ac);font-weight:700;letter-spacing:1px}
+.mx b{display:block;margin:5px 0 4px;font-size:14.5px}
+.mx p{font-size:12.4px;color:var(--tx-3);margin:0}
+
+/* ===== explorable: dimensiona il tuo caso ===== */
+.xpl{background:linear-gradient(180deg,var(--bg-2),var(--bg-3));border:1px solid var(--line-2);border-radius:14px;padding:24px;margin:28px 0}
+.xpl-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.xpl-tag{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);font-weight:700}
+.xpl-hint{font-size:12px;color:var(--tx-3)}
+.xpl-story{font-size:16.5px;line-height:2.1;margin:14px 0 4px}
+.tg{color:var(--ac);font-family:var(--mono);font-weight:700;font-size:.95em;border-bottom:1px dashed var(--ac);cursor:ew-resize;padding:2px 3px;border-radius:4px;user-select:none;touch-action:none;white-space:nowrap}
+.tg:hover,.tg:focus{background:rgba(94,234,212,.14);outline:none}
+.tg.drag{background:rgba(94,234,212,.22)}
+.tg[contenteditable="true"]{cursor:text;background:rgba(94,234,212,.22)}
+.out{font-family:var(--mono);font-weight:700;color:var(--amb)}
+.out.big{font-size:1.12em}
+.xpl-slider{display:flex;align-items:center;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
+.xpl-slider label{font-size:13px;color:var(--tx-2);min-width:190px}
+.xpl-slider input[type=range]{flex:1;min-width:180px;accent-color:var(--ac);height:22px}
+.xpl-slider .val{font-family:var(--mono);font-size:13px;color:var(--ac);min-width:52px;text-align:right}
+.xpl-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.xpl-cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.xpl-cell .k{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx-3);font-weight:700}
+.xpl-cell .v{font-family:var(--mono);font-size:21px;font-weight:700;margin-top:6px;color:var(--tx)}
+.xpl-cell .n{font-size:11.5px;color:var(--tx-3);margin-top:4px;line-height:1.45}
+.xpl-cell.warn{border-color:var(--no)}.xpl-cell.warn .v{color:var(--no)}
+.xpl-cell.ok{border-color:var(--ok)}.xpl-cell.ok .v{color:var(--ok)}
+.xpl-cell.amb{border-color:var(--amb)}.xpl-cell.amb .v{color:var(--amb)}
+.xpl-verdict{margin-top:16px;font-size:14.5px;line-height:1.65;border-left:3px solid var(--amb);background:rgba(255,181,71,.06);padding:13px 18px;border-radius:0 10px 10px 0}
+.xpl-bar{margin-top:18px}
+.xpl-bar .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--tx-3);margin-bottom:6px}
+.xpl-tr{height:9px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
+.xpl-fl{height:100%;transition:width .18s}
+.xpl-fl.a{background:var(--info)}.xpl-fl.b{background:var(--vio)}.xpl-fl.c{background:var(--ac)}
+.xpl-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--tx-3);margin-top:8px}
+.xpl-lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle;font-style:normal}
+.xpl-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.xbtn{background:var(--bg);border:1px solid var(--line-2);color:var(--tx-2);font:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:8px;cursor:pointer}
+.xbtn:hover{border-color:var(--ac);color:var(--ac)}
+.xbtn.on{border-color:var(--ac);color:var(--ac);background:rgba(94,234,212,.1)}
+.xpl-note{font-size:12px;color:var(--tx-3);margin-top:14px;line-height:1.55}
+
+/* ===== modalità aula ===== */
+.docente{display:none;border:1px dashed var(--amb);background:rgba(255,181,71,.05);border-radius:10px;padding:14px 18px;margin:18px 0}
+body.aula .docente{display:block}
+.docente .dt{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--amb);font-weight:700;margin-bottom:8px}
+.docente p{font-size:14px;margin-bottom:8px}.docente p:last-child{margin-bottom:0}
+.docente ol{font-size:14px;margin:0 0 0 18px}.docente li{margin-bottom:5px}
+.aula-bar{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:8px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:10px;padding:7px}
+@media(max-width:640px){.aula-bar{right:8px;bottom:8px}}
+body.proietta{--bg:#fbfaf8;--bg-2:#fff;--bg-3:#f2efea;--line:#ddd6cc;--line-2:#c4bbae;--tx:#16181d;--tx-2:#414a5a;--tx-3:#6b7484;--ac:#0d7d70;--ac-2:#0a6459}
+body.proietta .xpl-story{font-size:19px}
+body.proietta p,body.proietta li{font-size:17px}
+
+/* barra del sito sopra la barra della pagina */
+.topbar{top:var(--sito-h,0px)}
+.progress{top:calc(var(--sito-h,0px) + 60px)}
+html{scroll-padding-top:calc(var(--sito-h,0px) + 80px)}
+.logo{display:block;height:26px;width:auto;flex-shrink:0}
+.logo-c{display:none}
+body.proietta .topbar{background:rgba(251,250,248,.94)}
+body.proietta .logo-w{display:none} body.proietta .logo-c{display:block}
+.tech-i{display:none} body.tech .tech-i{display:inline} body.tech .no-tech{display:none}
+body:not(.tech) tr.tech-row{display:none}
+.lz{display:inline-block;min-width:22px;text-align:center;font-family:var(--mono);font-weight:700;color:var(--ac);margin-right:4px}
+/* quattro luoghi */
+.luoghi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}
+.lg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.2s}
+.lg-card:hover{border-color:var(--ac);transform:translateY(-2px)}
+.lg-n{font-size:28px;line-height:1;color:var(--ac);font-weight:700}
+.lg-card b{display:block;margin:8px 0 4px;font-size:15.5px;color:var(--tx)}
+.lg-d{font-size:13px;color:var(--tx-3);margin:0 0 12px}
+.lg-card dl{margin:0;font-size:12.6px}
+.lg-card dt{color:var(--tx-3);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-top:8px}
+.lg-card dd{margin:2px 0 0;color:var(--tx-2)}
+.lg-card dd.hi{color:var(--ok)} .lg-card dd.mid{color:var(--amb)} .lg-card dd.lo{color:var(--no)}
+.acc-bd h4{color:var(--ac);margin-top:24px}
+.av-head{margin-top:30px}
+
+@media print{
+  .aula-bar,.homelink,nav,.turn-ctrl,.xpl-act{display:none!important}
+  body{background:#fff;color:#111}
+  .xpl,.card,.callout,.docente{break-inside:avoid;border-color:#bbb!important;background:#fff!important}
+  a{color:#111;text-decoration:underline}
+  .out,.tg{color:#111!important;border-bottom:none}
+}
+</style>
+<style>
+/* ===== componenti propri di questa pagina ===== */
+.fx-tbl td{vertical-align:middle}
+.fx-btn{background:none;border:0;padding:0;font:inherit;font-weight:650;font-size:14px;color:var(--tx);cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:7px;border-bottom:1px dashed var(--line-2)}
+.fx-btn:hover,.fx-btn:focus-visible{color:var(--ac);border-bottom-color:var(--ac);outline:none}
+.fx-btn::after{content:'i';display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font-size:10px;font-weight:700;font-style:italic;font-family:Georgia,serif;opacity:.7}
+.fx-chg{display:inline-block;font-size:9.5px;padding:2px 7px;border-radius:100px;background:rgba(255,181,71,.14);color:var(--amb);font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+.fx-tbl .fx-chg{margin-left:8px}
+.fs{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px;white-space:nowrap}
+.fs-si{background:rgba(74,222,128,.14);color:#86efac}
+.fs-no{background:rgba(248,113,113,.12);color:#fca5a5}
+.fs-parz{background:rgba(255,181,71,.14);color:var(--amb)}
+.fs-ver{background:rgba(96,165,250,.14);color:#93c5fd}
+.fs-n{display:block;font-size:12px;color:var(--tx-3);margin-top:4px;line-height:1.4}
+.fx-mis{font-family:var(--mono);font-size:12.5px;font-weight:700}
+.fx-req-alt{display:none;font-family:inherit;font-weight:400;font-size:12px;color:var(--tx-3)}
+body.v-chat .fx-req{display:none}
+body.v-chat .fx-req-alt{display:inline}
+body.v-chat .fx-tbl .col-chat{background:rgba(94,234,212,.06)}
+body.v-m365 .fx-tbl .col-m365{background:rgba(94,234,212,.06)}
+.fx-ov{position:fixed;inset:0;z-index:1500;background:rgba(5,7,10,.72);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:calc(var(--sito-h,0px) + 74px) 18px 24px;overflow-y:auto}
+.fx-ov.on{display:flex}
+.fx-card{position:relative;width:100%;max-width:760px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:26px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:fade .25s ease}
+.fx-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--tx-2);cursor:pointer;font-size:14px}
+.fx-x:hover{border-color:var(--ac);color:var(--ac)}
+.fx-kick{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:6px}
+.fx-card h3{margin:0 40px 12px 0;font-size:22px}
+.fx-card p{font-size:14.5px}
+.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.fx-two{grid-template-columns:1fr}}
+.fx-col{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.fx-col h4{margin:0 0 8px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fx-col p{font-size:13.5px;margin:0}
+.fx-cam{border-left:3px solid var(--amb);background:rgba(255,181,71,.06);padding:12px 16px;border-radius:0 10px 10px 0;margin:6px 0 4px}
+.fx-cam.none{border-color:var(--line-2);background:transparent}
+.fx-cam p{margin:0;font-size:14px}
+.fx-cam .fx-kick{color:var(--amb)}
+.fx-cam.none .fx-kick{color:var(--tx-3)}
+.fx-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.fx-foot .note{font-size:12.5px;color:var(--tx-3)}
+.ms-head{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px}
+.ms-head-k{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--ac);font-weight:800}
+.ms-head-r{font-family:var(--mono);font-size:14px;color:var(--tx-2);font-weight:600}
+.ms-head-p{font-size:13.5px;color:var(--tx-3);margin-bottom:14px}
+.ver-note{display:none;font-size:13.5px;border-left:3px solid var(--vio);background:rgba(192,132,252,.07);padding:9px 13px;border-radius:0 8px 8px 0;margin:14px 0 0}
+body.v-chat .ver-note{display:block}
+body.v-chat .ms[data-req="1"],body.v-chat .chip[data-req="1"],body.v-chat tr[data-req="1"]{display:none!important}
+.ver{background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:20px 22px;margin:28px 0}
+.ver-hd{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:8px}
+.ver p{font-size:14.5px;margin-bottom:12px}
+.ver-opts{display:flex;gap:8px;flex-wrap:wrap}
+.ver-opts button{background:var(--bg);border:1px solid var(--line-2);color:var(--tx-2);font:inherit;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:9px;cursor:pointer;text-align:left;transition:.15s}
+.ver-opts button small{display:block;font-weight:400;font-size:11.5px;color:var(--tx-3);margin-top:2px}
+.ver-opts button:hover{border-color:var(--ac);color:var(--tx)}
+.ver-opts button.on{border-color:var(--ac);background:rgba(94,234,212,.1);color:var(--ac)}
+
+.prog-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 6px}
+.prog-tr{flex:1;min-width:200px;height:10px;background:var(--bg-3);border:1px solid var(--line);border-radius:100px;overflow:hidden;display:flex}
+.prog-ok{background:var(--ok);height:100%;transition:width .3s}
+.prog-na{background:var(--tx-3);height:100%;transition:width .3s}
+.prog-lbl{font-family:var(--mono);font-size:12.5px;color:var(--tx-2)}
+.prog-lbl b{color:var(--ok)}
+.nav-count{font-family:var(--mono);font-size:11.5px;color:var(--ok);white-space:nowrap;padding:4px 9px;border:1px solid rgba(74,222,128,.35);border-radius:7px}
+
+.mappa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.mp{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mp-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.mp-n{font-size:26px;line-height:1;color:var(--ac);font-weight:700}
+.mp-hd b{font-size:15px}
+.mp-d{font-size:12.5px;color:var(--tx-3);margin:0 0 10px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;gap:8px;font-size:12.8px;padding:7px 10px;border-radius:8px;background:var(--bg-3);border:1px solid var(--line);color:var(--tx-2);cursor:pointer;text-align:left;font-family:inherit;transition:.15s}
+.chip:hover{border-color:var(--ac);color:var(--tx)}
+.chip i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--tx-3);min-width:26px}
+.chip .st{margin-left:auto;font-size:12px}
+.chip.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08);color:var(--tx)}
+.chip.na{opacity:.55}
+.chip.tech{display:none} body.tech .chip.tech{display:flex}
+
+.ms{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--bg-2);overflow:hidden;scroll-margin-top:calc(var(--sito-h,0px) + 80px)}
+.ms.ok{border-color:rgba(74,222,128,.5)}
+.ms.na{border-style:dashed}
+.ms.tech{display:none} body.tech .ms.tech{display:block}
+.ms-hd{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;user-select:none;transition:.15s}
+.ms-hd:hover{background:var(--bg-3)}
+.ms-id{min-width:62px;padding:4px 6px;border-radius:7px;background:var(--bg-3);border:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:13px;font-weight:700;color:var(--ac);font-family:var(--mono)}
+.ms-id small{font-family:inherit;font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;opacity:.8;margin-bottom:2px}
+.ms.ok .ms-id{background:rgba(74,222,128,.15);border-color:var(--ok);color:var(--ok)}
+.ms-t{flex:1;font-weight:650;font-size:15.5px}
+.ms-t small{display:block;font-weight:400;font-size:12.5px;color:var(--tx-3);margin-top:1px}
+.ms-lz{font-size:12px;color:var(--tx-3);white-space:nowrap;font-family:var(--mono)}
+.lic{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:100px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.lic-tutti{background:rgba(74,222,128,.13);color:#86efac}
+.lic-m365{background:rgba(192,132,252,.15);color:#d8b4fe}
+.lic-parz{background:rgba(255,181,71,.14);color:var(--amb)}
+.lic-av{background:rgba(96,165,250,.15);color:#93c5fd}
+.ms-bd{display:none;padding:4px 18px 20px;border-top:1px solid var(--line)}
+.ms.open .ms-bd{display:block}
+.ms.open .chev{transform:rotate(90deg)}
+.ms-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:14px}
+@media(max-width:860px){.ms-grid{grid-template-columns:1fr}}
+.ms-k{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ac);font-weight:700;margin:16px 0 7px}
+.ms-k:first-child{margin-top:0}
+.ms-bd p{font-size:14.5px;margin-bottom:10px}
+.ms-bd ul{font-size:14.5px}
+.path{display:flex;flex-direction:column;gap:6px;margin:0 0 4px;padding:0;list-style:none;counter-reset:p}
+.path li{counter-increment:p;position:relative;padding:8px 12px 8px 40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:13.8px;color:var(--tx);max-width:none;margin:0}
+.path li::before{content:counter(p);position:absolute;left:10px;top:8px;width:20px;height:20px;border-radius:50%;background:rgba(94,234,212,.14);color:var(--ac);font-size:11px;font-weight:700;display:grid;place-items:center;font-family:var(--mono)}
+.path em{font-weight:650}
+.lic-warn{display:none;border-left:3px solid var(--vio);background:rgba(192,132,252,.07);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--tx-2);margin:12px 0 0}
+body.v-chat .ms[data-lic="m365"] .lic-warn{display:block}
+body.v-chat .ms[data-lic="parz"] .lic-warn{display:block;border-color:var(--amb);background:rgba(255,181,71,.06)}
+.dim{border-left:3px solid var(--ac);background:rgba(94,234,212,.055);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;color:var(--tx-2);margin-top:6px}
+.dim a{font-weight:600}
+.bok{font-family:var(--mono);font-size:11px;color:var(--tx-3);margin-top:8px}
+.ms-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.mbtn{background:var(--bg);border:1px solid var(--line-2);color:var(--tx-2);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;transition:.15s}
+.mbtn:hover{border-color:var(--ac);color:var(--ac)}
+.mbtn.ok.on{border-color:var(--ok);background:rgba(74,222,128,.12);color:var(--ok)}
+.mbtn.na.on{border-color:var(--tx-3);background:var(--bg-3);color:var(--tx)}
+.mbtn.nx{margin-left:auto}
+
+.shot{margin:0 0 12px}
+.shot-ph{border:2px dashed var(--line-2);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.015),rgba(255,255,255,.015) 10px,transparent 10px,transparent 20px);padding:22px 16px;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.shot-ph .ic{font-size:26px;opacity:.6}
+.shot-ph b{font-family:var(--mono);font-size:12px;color:var(--amb)}
+.shot-ph span{font-size:12.8px;color:var(--tx-2);max-width:42ch;line-height:1.45}
+.shot-ph code{font-size:11px}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line-2);cursor:zoom-in;background:#fff}
+.shot-ph + figcaption{display:none}
+.shot figcaption{font-size:12px;color:var(--tx-3);margin-top:6px;line-height:1.45}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+
+.qz{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.qz-q{font-weight:650;font-size:15px;margin-bottom:10px;color:var(--tx)}
+.qz-q i{font-style:normal;font-family:var(--mono);color:var(--ac);font-size:12px;margin-right:8px}
+.qz-o{display:flex;gap:7px;flex-wrap:wrap}
+.qz-o button{background:var(--bg);border:1px solid var(--line-2);color:var(--tx-2);font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+.qz-o button:hover:not([disabled]){border-color:var(--ac);color:var(--tx)}
+.qz-o button.giusta{border-color:var(--ok);background:rgba(74,222,128,.12);color:var(--ok);font-weight:650}
+.qz-o button.sbagliata{border-color:var(--no);background:rgba(248,113,113,.1);color:var(--no)}
+.qz-o button[disabled]{cursor:default}
+.qz-f{display:none;font-size:13.8px;margin-top:10px;color:var(--tx-2);border-left:3px solid var(--ok);padding:6px 12px}
+.qz-f.no{border-color:var(--no)}
+.qz.done .qz-f{display:block}
+.qz-score{font-family:var(--mono);font-size:13px;color:var(--tx-2);margin:10px 0 0}
+
+.shot-tbl td code{white-space:nowrap}
+.st-ok{color:var(--ok);font-weight:700}.st-no{color:var(--amb);font-weight:700}
+body.proietta .shot-ph{background:#fff}
+@media print{.ms-bd{display:block!important}.ms-act,.ctl,.ver-opts,.qz-o{display:none!important}.shot-ph{min-height:80px}}
+</style>
+</head>
+<body>
+<!-- sito:menu --><style>
+.sito-bar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:2px;flex-wrap:wrap;
+  padding:0 14px;background:#0b0d12;border-bottom:1px solid #262d3d;font:600 13px/1 -apple-system,
+  BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.sito-bar a{text-decoration:none}
+.sito-marchio{color:#e6e9f0;padding:11px 12px 11px 0;letter-spacing:.4px;white-space:nowrap}
+.sito-marchio b{color:var(--ac,#7dd3fc)}
+.sito-tema{position:relative}
+.sito-tema>button{background:none;border:0;color:#a2acc2;font:inherit;padding:11px 12px;cursor:pointer;
+  border-bottom:2px solid transparent}
+.sito-tema>button:hover,.sito-tema.aperto>button{color:#e6e9f0}
+.sito-tema.qui>button{color:var(--ac,#7dd3fc);border-bottom-color:var(--ac,#7dd3fc)}
+.sito-menu{display:none;position:absolute;left:0;top:100%;min-width:290px;background:#12151d;
+  border:1px solid #333c52;border-radius:0 0 10px 10px;border-top:0;padding:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sito-tema.aperto .sito-menu{display:block}
+.sito-menu a,.sito-menu span.chiuso{display:block;padding:8px 10px;border-radius:7px;color:#c9d1de;font-weight:600}
+.sito-menu a:hover{background:#1b2030;color:#fff}
+.sito-menu a.qui{color:var(--ac,#7dd3fc)}
+.sito-menu small{display:block;color:#6d7891;font-weight:500;margin-top:2px;font-size:11.5px;line-height:1.4}
+.sito-menu span.chiuso{color:#6d7891;cursor:default}
+.sito-menu span.chiuso:before{content:'\1F512';margin-right:7px;opacity:.7}
+.sito-bar .sito-sp{flex:1}
+.sito-bar .sito-casa{color:#6d7891;padding:11px 0 11px 12px;white-space:nowrap}
+.sito-bar .sito-casa:hover{color:var(--ac,#7dd3fc)}
+@media(max-width:760px){.sito-marchio{padding-right:6px}.sito-tema>button{padding:11px 8px}
+  .sito-menu{position:static;min-width:0;border:0;box-shadow:none;background:#0f121a}}
+.sito-pie{border-top:1px solid #262d3d;margin-top:56px;padding:26px 20px 34px;color:#6d7891;
+  font:400 12.5px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}
+.sito-pie b{color:#a2acc2;font-weight:700}
+.sito-pie a{color:#6d7891;text-decoration:underline}
+.sito-pie .sito-lic{margin-top:6px;font-size:12px}
+@media print{.sito-bar{display:none}.sito-pie{border-color:#bbb;color:#333}}
+</style>
+<nav class="sito-bar" aria-label="Navigazione del sito">
+<a class="sito-marchio" href="../index.html">INNOV2E <b>Strumenti formativi</b></a>
+<div class="sito-tema"><button type="button">Fondamenti</button><div class="sito-menu">
+<a class="" href="../fondamenti/tipi-di-ai.html">I tipi di AI — guida per decision maker<small>La versione distesa della mappa: le stesse cinque distinzioni, spiegate per chi deve decidere.</small></a>
+<a class="" href="../fondamenti/timeline-tecnologica.html">Le tappe che hanno cambiato il mondo<small>Linea del tempo interattiva, dagli automi dell&#x27;antichità a ChatGPT, con vista lineare o logaritmica per mettere in evidenza l&#x27;accelerazione.</small></a>
+<a class="" href="../fondamenti/tipi-di-ai-index.html">Tipi di Intelligenza Artificiale<small>Cinque assi indipendenti per orientarsi tra ANI/AGI/ASI, machine learning, AI debole/forte e il Regolamento UE sull&#x27;IA.</small></a>
+</div></div>
+<div class="sito-tema qui"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
+<a class="" href="../alfabetizzazione/prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
+<a class="" href="../alfabetizzazione/palestra-prompt-copilot.html">Palestra del prompt con Copilot<small>Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.</small></a>
+<a class="" href="../alfabetizzazione/memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ha quattro luoghi da cui arriva ciò che sembra sapere, e nessuno funziona come la memoria umana.</small></a>
+<a class="qui" href="../alfabetizzazione/memoria-copilot.html">La memoria in Copilot<small>I quattro luoghi della memoria cercati uno per uno nell&#x27;interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Guide operative</button><div class="sito-menu">
+<a class="" href="../guide/libro-dei-prompting.html">Il Libro dei Prompting<small>360 prompt operativi su 8 livelli per un incarico di AI strategy enterprise: dalla prontezza dei dati al change management.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Strumenti</button><div class="sito-menu">
+<a class="" href="../strumenti/banco-pilastri.html">Banco dei 4 pilastri<small>Smonta un prompt nei suoi quattro elementi portanti e vedi che cosa cambia togliendone uno.</small></a>
+<a class="" href="../strumenti/come-vede-il-testo.html">Come il modello vede il testo<small>Il testo diventa token sotto i tuoi occhi: dove si spezzano le parole e quanto costa scrivere in italiano.</small></a>
+<a class="" href="../strumenti/filtro-anonimizzazione.html">Il filtro dell&#x27;anonimizzazione<small>Che cosa togliere da un testo prima di darlo in pasto a un modello, e che cosa resta comunque riconoscibile.</small></a>
+<a class="" href="../strumenti/banco-ruoli.html">Banco dei ruoli<small>Lo stesso compito assegnato a personaggi diversi: quanto cambia davvero la risposta.</small></a>
+<a class="" href="../strumenti/compositore-formato.html">Compositore di formato<small>Costruisci la forma dell&#x27;output — tabella, elenco, schema — e guarda l&#x27;effetto sulla resa.</small></a>
+<a class="" href="../strumenti/officina-catena.html">Officina della catena<small>Spezza un compito complesso in passaggi concatenati e osserva dove la catena si rompe.</small></a>
+<a class="" href="../strumenti/officina-precisione.html">Officina della precisione<small>Prendi una richiesta ambigua e togli l&#x27;ambiguità un pezzo alla volta.</small></a>
+<a class="" href="../strumenti/banco-esempi.html">Banco degli esempi<small>Zero, uno, pochi esempi: quanti ne servono davvero e quando cominciano a nuocere.</small></a>
+<a class="" href="../strumenti/ancoraggio-documento.html">Ancoraggio al documento<small>Come si obbliga un modello a rispondere solo con quello che c&#x27;è nel documento.</small></a>
+<a class="" href="../strumenti/verificatore-ragionamento.html">Verificatore di ragionamento<small>Metti alla prova un ragionamento in più passaggi e scopri dove si inceppa.</small></a>
+<a class="" href="../strumenti/registro-iterazione.html">Registro dell&#x27;iterazione<small>Tieni traccia dei tentativi: che cosa hai cambiato, che cosa è migliorato, che cosa no.</small></a>
+<a class="" href="../strumenti/banco-difese.html">Banco delle difese<small>Prova a far deragliare un prompt e vedi quali difese reggono.</small></a>
+<a class="" href="../strumenti/officina-meta-prompt.html">Officina del meta-prompt<small>Usa il modello per scrivere il prompt: quando funziona e quando gira a vuoto.</small></a>
+<a class="" href="../strumenti/compilatore-schede.html">Compilatore di schede<small>Documenta un prompt perché sia riusabile da un collega fra sei mesi.</small></a>
+<a class="" href="../strumenti/mia-libreria.html">La mia libreria<small>Raccogli i prompt collaudati in una libreria da esportare. Non salva nulla: il file va scaricato.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">BMAD</button><div class="sito-menu">
+<a class="" href="../bmad/bmad-anatomia.html">BMAD: cos&#x27;è e anatomia dell&#x27;installazione<small>Cos&#x27;è BMAD, come si colloca nell&#x27;harness engineering, il vocabolario prima dei comandi e dove finiscono davvero i file.</small></a>
+<a class="" href="../bmad/bmad-install-lab.html">BMAD: laboratorio di installazione<small>Nove esercitazioni su macOS e Windows: prerequisiti, primo giro di prova, moduli, orchestratore, personalizzazione, aggiornamento.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Corsi in aula</button><div class="sito-menu">
+<span class="chiuso">Prompting avanzato per funzioni — Modulo 1<small>Tronco comune più quattro percorsi verticali, ciascuno con la propria data room e i propri esercizi.</small></span>
+<span class="chiuso">Tecniche di base di prompt engineering<small>Cinque lezioni: dal prompt vago alla libreria di prompt collaudati. Ogni lezione ha slide, laboratorio, strumenti e verifica.</small></span>
+</div></div>
+<span class="sito-sp"></span>
+<a class="sito-casa" href="../index.html">Tutti i contenuti &#8594;</a>
+</nav>
+<script>
+(function(){
+  var bar=document.querySelector('.sito-bar'); if(!bar) return;
+  bar.querySelectorAll('.sito-tema>button').forEach(function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var t=b.parentNode, era=t.classList.contains('aperto');
+      bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+      t.classList.toggle('aperto', !era);
+    };
+  });
+  document.addEventListener('click',function(){
+    bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+})();
+</script><!-- /sito:menu -->
+
+<div class="progress" id="prog"></div>
+<div class="topbar">
+  <a href="../index.html" title="INNOV2E — Strumenti formativi"><img class="logo logo-w" alt="INNOV2E" src="data:image/png;base64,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"><img class="logo logo-c" alt="INNOV2E" src="data:image/png;base64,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q+QNcHAIjBQoe83n3R2tvf17ptHfD1UNcpvQKt2SAAANemlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNC40LjAtRXhpdjIiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iCiAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgeG1sbnM6R0lNUD0iaHR0cDovL3d3dy5naW1wLm9yZy94bXAvIgogICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iCiAgIHhtcE1NOkRvY3VtZW50SUQ9ImdpbXA6ZG9jaWQ6Z2ltcDowMWE0ZDc4OC01YzUzLTQ3MDEtOTQ2ZS0xMjAxYzZlYzcwODQiCiAgIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6YmU2NTI1NjctYmFjZi00YWQyLTk0YTgtZjllMDE4NTZjOTI1IgogICB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjcxZGU3M2UtMTA0OC00MDVmLTkyZTMtNTg2NDJhNTVmMjljIgogICBkYzpGb3JtYXQ9ImltYWdlL3BuZyIKICAgR0lNUDpBUEk9IjIuMCIKICAgR0lNUDpQbGF0Zm9ybT0iTWFjIE9TIgogICBHSU1QOlRpbWVTdGFtcD0iMTY3OTA1NjUwNDcwMTMxOCIKICAgR0lNUDpWZXJzaW9uPSIyLjEwLjMyIgogICB0aWZmOk9yaWVudGF0aW9uPSIxIgogICB4bXA6Q3JlYXRvclRvb2w9IkdJTVAgMi4xMCIKICAgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyMzowMzoxN1QxMzozNTowMiswMTowMCIKICAgeG1wOk1vZGlmeURhdGU9IjIwMjM6MDM6MTdUMTM6MzU6MDIrMDE6MDAiPgogICA8eG1wTU06SGlzdG9yeT4KICAgIDxyZGY6U2VxPgogICAgIDxyZGY6bGkKICAgICAgc3RFdnQ6YWN0aW9uPSJzYXZlZCIKICAgICAgc3RFdnQ6Y2hhbmdlZD0iLyIKICAgICAgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpkYmY3YWMwMi1hYzI0LTQ2Y2UtOGFhMi1kYmUyMTA0MGZhZTYiCiAgICAgIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkdpbXAgMi4xMCAoTWFjIE9TKSIKICAgICAgc3RFdnQ6d2hlbj0iMjAyMy0wMy0xN1QxMzozNTowNCswMTowMCIvPgogICAgPC9yZGY6U2VxPgogICA8L3htcE1NOkhpc3Rvcnk+CiAgPC9yZGY6RGVzY3JpcHRpb24+CiA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgCjw/eHBhY2tldCBlbmQ9InciPz6ASQgVAAAABmJLR0QA2QBtAAA9qf4kAAAACXBIWXMAADLAAAAywAEoZFrbAAAAB3RJTUUH5wMRDCME2E6BrAAAIABJREFUeNrtnXecJFXV/r81cWc2B1kyCys5CCoKCLi9BCUsAirga3YGA++r0AZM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"></a>
+  <a class="homelink" href="memoria-e-contesto-ai.html">← I quattro luoghi</a>
+  <div class="brand">Memoria in <span>Copilot</span></div>
+  <nav class="topnav" id="nav">
+    <a href="#prima">Inizio</a>
+    <a href="#mappa">Mappa</a>
+    <a href="#l1">① Addestramento</a>
+    <a href="#l2">② Conversazione</a>
+    <a href="#l3">③ Ciò che conserva</a>
+    <a href="#l4">④ Fonti</a>
+    <a href="#dove">Verifica</a>
+    <a href="#fonti">Fonti</a>
+  </nav>
+  <span class="nav-count" id="navcount" title="Missioni completate">0/0</span>
+  <div class="tech-toggle" id="ttog"><div class="tt-sw"></div>Tecnico</div>
+</div>
+
+<main>
+
+<section class="hero" style="border:none">
+  <div class="hero-tag">Corso Base &nbsp;·&nbsp; BA2 — Memoria e contesto &nbsp;·&nbsp; Laboratorio su Microsoft 365 Copilot<span class="tech-i"> &nbsp;+&nbsp; <strong style="color:var(--info)">Corso Avanzato &nbsp;·&nbsp; AV2</strong></span></div>
+  <h1>Lo stesso schema,<br>dentro <span style="color:var(--ac)">Copilot.</span></h1>
+  <p class="lead">Nel minitool <a href="memoria-e-contesto-ai.html">«Un'AI non ha una memoria. Ha quattro luoghi.»</a> hai visto da dove arriva ciò che un assistente sembra sapere. Qui li vai a cercare, uno per uno, nell'interfaccia di <strong>Microsoft 365 Copilot</strong>: dove si trovano, come si accendono e si spengono, e una prova pratica che mostra il luogo al lavoro.</p>
+  <p class="lead" style="margin-top:14px">Ogni elemento è una <em>missione</em>: la apri, la trovi in Copilot, fai la prova e la segni come trovata. I progressi restano salvati in questo browser.</p>
+  <div style="margin-top:26px;font-size:13px;color:var(--tx-3)"><span class="no-tech">Attiva l'interruttore <strong style="color:var(--ac)">Tecnico</strong> in alto a destra per vedere gli approfondimenti e la missione del corso Avanzato.</span><span class="tech-i">Modalità <strong style="color:var(--info)">Tecnico</strong> attiva: vedi anche gli approfondimenti e la missione del corso Avanzato (AV2).</span></div>
+</section>
+
+<!-- ===== PRIMA DI INIZIARE ===== -->
+<section id="prima">
+  <div class="eyebrow">Parte 1 — Prima di iniziare</div>
+  <h2>Quale Copilot hai davanti</h2>
+  <p class="sub">«Copilot» ha indicato per anni prodotti diversi: il Copilot personale, con l'account Microsoft privato, e Microsoft 365 Copilot, con l'account di lavoro. <strong>Dal 18 agosto 2026 il Copilot personale e Microsoft 365 Copilot sono la stessa app, con un selettore di account</strong><span class="ref" data-r="27">[27]</span>: puoi collegare un account personale, uno di lavoro o entrambi, e i dati delle due esperienze restano separati<span class="ref" data-r="26">[26]</span>.</p>
+  <p>Le missioni di questo laboratorio si fanno con l'<strong>account di lavoro</strong>, selezionato in alto nell'app. Con l'account personale molte voci hanno lo stesso nome, ma mancano i dati aziendali e non c'è un amministratore che decide per te. Sul web l'indirizzo dell'app di lavoro sta passando da <code>m365.cloud.microsoft</code> a <code>copilot.cloud.microsoft</code>, con reindirizzamento automatico<span class="ref" data-r="28">[28]</span>.</p>
+
+  <div class="ver" id="ver">
+    <div class="ver-hd">La tua versione</div>
+    <p>Esistono due livelli. <strong>Copilot Chat</strong> è incluso negli abbonamenti Microsoft 365 aziendali; <strong>Microsoft 365 Copilot</strong> è la licenza aggiuntiva che collega l'assistente a posta, Teams, riunioni e file. Alcune missioni funzionano solo con la licenza: indica quale hai e la pagina mostrerà solo quelle che puoi fare.</p>
+    <div class="ver-opts">
+      <button type="button" data-v="nonso">Non lo so<small>mostro tutto, senza avvisi</small></button>
+      <button type="button" data-v="chat">Copilot Chat<small>nascondo le missioni con licenza</small></button>
+      <button type="button" data-v="m365">Microsoft 365 Copilot<small>con licenza aggiuntiva</small></button>
+    </div>
+    <p class="ver-note" id="ver-note"></p>
+    <p style="font-size:12.5px;color:var(--tx-3);margin:12px 0 0">Come capirlo in fretta: se in alto a destra nella chat vedi il pulsante <strong>Work IQ</strong> (o, nelle versioni precedenti, un interruttore <strong>Lavoro / Web</strong>) e Copilot sa rispondere sulle tue mail, hai la licenza.</p>
+  </div>
+
+  <h3 id="confronto">Che cosa c'è in ciascuna versione</h3>
+  <p>Le funzioni che incontrerai nelle missioni, con la loro disponibilità in <strong>Copilot Chat</strong> e in <strong>Microsoft 365 Copilot</strong>. <strong>Clicca sul nome di una funzione</strong> per aprire la scheda che spiega che cos'è, come cambia fra le due versioni e se Microsoft ha annunciato modifiche. Il segno <span class="fx-chg">in cambiamento</span> indica le funzioni con novità annunciate.</p>
+  <div class="tbl-wrap">
+    <table class="fx-tbl">
+      <thead><tr><th style="width:30%">Funzione</th><th style="width:9%">Luogo</th><th style="width:24%" class="col-chat">Copilot Chat</th><th style="width:24%" class="col-m365">Microsoft 365 Copilot</th><th style="width:13%">Missione</th></tr></thead>
+      <tbody id="fx-tbody"></tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--tx-3)">Situazione verificata sulla documentazione Microsoft al 12 dicembre 2026. In entrambe le versioni l'amministratore può spegnere alcune funzioni per tutta l'organizzazione (missione 11).</p>
+
+  <div class="callout amb">
+    <p><strong>L'interfaccia sta cambiando proprio adesso.</strong> Da fine ottobre 2026 Microsoft sta distribuendo una nuova schermata iniziale (<em>Home</em>) che riunisce chat, attività delegate, Progetti e Workspaces; da dicembre la voce «Notebooks» diventa «Workspaces»<span class="ref" data-r="12">[12]</span>. A seconda di quando la tua organizzazione riceve gli aggiornamenti, potresti vedere la versione vecchia o quella nuova. Le etichette qui sono in italiano con il nome inglese tra parentesi: se una voce non c'è, cerca il nome inglese.</p>
+  </div>
+
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><h4>Come si fa una missione</h4><p>Ogni funzione di Copilot da trovare è una <strong>missione</strong>, numerata da 01 a 16. Apri la scheda, segui il percorso in Copilot, fai la prova pratica e leggi «che cosa dimostra». Poi premi <strong>Trovato</strong>.</p></div>
+    <div class="card"><h4>Se nella tua versione non c'è</h4><p>Premi <strong>Non disponibile per me</strong> e guarda l'animazione: anche quello è un dato da annotare, perché ti dice chi decide (Parte 3 del minitool).</p></div>
+    <div class="card"><h4>Alla fine</h4><p>Rimetti gli interruttori com'erano e fai la missione 10, che cancella le memorie di prova create durante il laboratorio.</p></div>
+  </div>
+</section>
+
+<!-- ===== MAPPA ===== -->
+<section id="mappa">
+  <div class="eyebrow">Parte 2 — La mappa</div>
+  <h2>I quattro luoghi, tradotti in Copilot</h2>
+  <p class="sub">Ogni voce è una funzione di Copilot che corrisponde a un luogo dello schema. Cliccala per andare alla missione; il segno di spunta compare quando l'hai trovata.</p>
+  <div class="prog-box">
+    <div class="prog-tr"><div class="prog-ok" id="pg-ok"></div><div class="prog-na" id="pg-na"></div></div>
+    <span class="prog-lbl" id="pg-lbl"></span>
+  </div>
+  <div class="mappa" id="mappa-box"></div>
+  <div class="callout">
+    <p><strong>La regola che resta vera anche in Copilot.</strong> Istruzioni personalizzate, memorie, file allegati, progetti, posta e risultati del web arrivano al modello tutti nello stesso modo: come testo inserito nella finestra, a ogni turno. Le impostazioni che troverai decidono <em>che cosa</em> entra in quella finestra, non che cosa il modello «sa».</p>
+  </div>
+  <div class="ctl">
+    <button class="mbtn" id="open-all" type="button">Apri tutte le missioni</button>
+    <button class="mbtn" id="close-all" type="button">Chiudi tutte</button>
+    <button class="mbtn" id="reset-all" type="button">Azzera i progressi</button>
+  </div>
+</section>
+
+<!-- ===== LUOGO 1 ===== -->
+<section id="l1">
+  <div class="eyebrow">Parte 3 — Luogo ①</div>
+  <h2>L'addestramento: quello che non puoi cambiare</h2>
+  <p class="sub">In Copilot non esiste un'impostazione che aggiunga o corregga ciò che il modello ha imparato. Puoi però vedere <em>quale</em> modello sta rispondendo e mettere alla prova i suoi limiti togliendogli le fonti. <a href="memoria-e-contesto-ai.html#luoghi">Ripassa il luogo ①</a>.</p>
+  <h3 class="ms-head" id="mh-1"><span class="ms-head-k">Missioni</span> <span class="ms-head-r"></span></h3>
+  <p class="ms-head-p">Apri una missione, cercala in Copilot seguendo il percorso, fai la prova e segna <strong>Trovato</strong>.</p>
+  <div id="m-1"></div>
+</section>
+
+<!-- ===== LUOGO 2 ===== -->
+<section id="l2">
+  <div class="eyebrow">Parte 4 — Luogo ②</div>
+  <h2>Il contesto della conversazione</h2>
+  <p class="sub">Controllo totale, durata nulla. Qui trovi dove si allegano i file, dove stanno le chat passate e come si riparte pulito. <a href="memoria-e-contesto-ai.html#malinteso">Ripassa «il modello non ricorda: rilegge»</a>.</p>
+  <h3 class="ms-head" id="mh-2"><span class="ms-head-k">Missioni</span> <span class="ms-head-r"></span></h3>
+  <p class="ms-head-p">Apri una missione, cercala in Copilot seguendo il percorso, fai la prova e segna <strong>Trovato</strong>.</p>
+  <div id="m-2"></div>
+</section>
+
+<!-- ===== LUOGO 3 ===== -->
+<section id="l3">
+  <div class="eyebrow">Parte 5 — Luogo ③</div>
+  <h2>Ciò che Copilot conserva</h2>
+  <p class="sub">È la parte di Copilot che Microsoft chiama <em>Copilot Memory</em> e che si governa da un'unica pagina: <strong>Impostazioni › Personalizzazione</strong>. Ci trovi le due metà del luogo ③: le istruzioni che scrivi tu (③a) e la memoria, esplicita e automatica (③b). <a href="memoria-e-contesto-ai.html#luoghi">Ripassa il luogo ③</a>.</p>
+  <h3 class="ms-head" id="mh-3"><span class="ms-head-k">Missioni</span> <span class="ms-head-r"></span></h3>
+  <p class="ms-head-p">Apri una missione, cercala in Copilot seguendo il percorso, fai la prova e segna <strong>Trovato</strong>.</p>
+  <div id="m-3"></div>
+</section>
+
+<!-- ===== LUOGO 4 ===== -->
+<section id="l4">
+  <div class="eyebrow">Parte 6 — Luogo ④</div>
+  <h2>Le fonti consultate al momento</h2>
+  <p class="sub">Tutto ciò che Copilot va a prendere mentre risponde: i tuoi dati di lavoro, il web, i file di un progetto o di un workspace, le fonti di un agente. Qui il controllo è parziale: scegli le fonti, non i passaggi che vengono ripescati. <a href="memoria-e-contesto-ai.html#luoghi">Ripassa il luogo ④</a>.</p>
+  <h3 class="ms-head" id="mh-4"><span class="ms-head-k">Missioni</span> <span class="ms-head-r"></span></h3>
+  <p class="ms-head-p">Apri una missione, cercala in Copilot seguendo il percorso, fai la prova e segna <strong>Trovato</strong>.</p>
+  <div id="m-4"></div>
+</section>
+
+<!-- ===== DOVE LO METTI ===== -->
+<section id="dove">
+  <div class="eyebrow">Parte 7 — Verifica</div>
+  <h2>Dove lo metti, in Copilot?</h2>
+  <p class="sub">La tabella di scelta del minitool (<a href="memoria-e-contesto-ai.html#scegliere">Parte 6</a>), tradotta nelle funzioni che hai appena trovato. Per ogni bisogno scegli la funzione di Copilot giusta.</p>
+  <div id="quiz"></div>
+  <p class="qz-score" id="qz-score"></p>
+</section>
+
+
+<!-- ===== FONTI ===== -->
+<section id="fonti">
+  <div class="eyebrow">Riferimenti</div>
+  <h2>Fonti</h2>
+  <p class="sub">Documentazione ufficiale Microsoft (<span style="color:var(--ok)">P</span> = fonte primaria) e annunci o analisi di terze parti (<span style="color:var(--amb)">S</span> = fonte secondaria). I percorsi nell'interfaccia sono verificati sulla documentazione al 12 dicembre 2026.</p>
+  <ol class="src-list" id="fonti-box"></ol>
+  <div class="callout amb" style="margin-top:26px">
+    <p><strong>Avvertenza sulla deperibilità.</strong> Copilot è il prodotto che cambia più spesso fra quelli trattati nel corso: nomi delle voci, posizione degli interruttori e disponibilità per licenza si spostano da un mese all'altro e da un'organizzazione all'altra. Lo schema dei quattro luoghi invece non cambia: se una voce si sposta, chiediti in quale luogo cade e cercala lì.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="fx-ov" id="fx-ov" aria-hidden="true">
+  <div class="fx-card" role="dialog" aria-modal="true" aria-labelledby="fx-title">
+    <button class="fx-x" type="button" aria-label="Chiudi la scheda">&#10005;</button>
+    <div id="fx-body"></div>
+  </div>
+</div>
+
+<footer>
+  Materiale didattico · Corso Base «AI Literacy e prompting» · BA2 Memoria e contesto · Laboratorio su Microsoft 365 Copilot<span class="tech-i"> + Corso Avanzato «Progettare soluzioni con l'IA generativa» · AV2</span><br>
+  <span style="color:var(--line-2)">Pagina autonoma — funziona offline (le animazioni GIF vanno in <code style="background:none">img/copilot/</code>). Interfaccia verificata al 12 dicembre 2026.</span>
+</footer>
+
+<script>
+/* ===================== DATI ===================== */
+const IMG_DIR = '../img/copilot/';
+/* nome del file: tutte le immagini sono GIF animate (.gif per default); un'estensione esplicita nei dati vince */
+const FILE = f => /\.(png|gif|jpe?g|webp)$/i.test(f) ? f : f + '.gif';
+const BASE = f => f.replace(/\.(png|gif|jpe?g|webp)$/i,'');
+const LZ = {1:'①',2:'②',3:'③',4:'④'};
+const LIC = {
+  tutti:['lic-tutti','Tutte le versioni'],
+  m365:['lic-m365','Con licenza M365 Copilot'],
+  parz:['lic-parz','In parte con licenza'],
+  av:['lic-av','Corso Avanzato']
+};
+const RIEPILOGO = `Prima di chiudere questa conversazione, scrivi il riepilogo
+di passaggio per riprendere il lavoro in una chat nuova:
+
+## Obiettivo
+[cosa stiamo cercando di ottenere]
+## Decisioni prese e non più in discussione
+[elenco]
+## Vincoli da rispettare
+[elenco]
+## Strade già escluse, e perché
+[elenco — serve a non riproporle]
+## Stato attuale
+[dove siamo]
+## Prossimo passo
+[uno solo]`;
+
+const M = [
+/* ---------- LUOGO 1 ---------- */
+{id:'01',l:1,lic:'tutti',t:'Il selettore del modello',s:'Puoi scegliere quale modello risponde, non che cosa sa',
+ path:['Apri l\'app Copilot con l\'account di lavoro e vai in <em>Chat</em>','In alto, apri il selettore del modello (di solito mostra <em>Auto</em>)','Leggi le voci disponibili, senza cambiarle'],
+ oss:`<p>Le voci variano da un'organizzazione all'altra: di solito <strong>Auto</strong>, una risposta rapida e una modalità che «pensa più a fondo»; in alcune aziende compaiono anche modelli con il nome del produttore (GPT, Claude), se l'amministratore li ha abilitati<span class="ref" data-r="20">[20]</span>. A fine novembre 2026 diversi utenti hanno visto sparire e poi ricomparire i nomi dei modelli<span class="ref" data-r="21">[21]</span>: annota che cosa vedi oggi e confrontalo con chi ti siede accanto.</p>`,
+ prova:null,
+ dim:`Il luogo ① è dentro il modello. Copilot ti lascia scegliere <em>quale</em> modello usare, ma nessuna impostazione aggiunge, aggiorna o corregge ciò che ha imparato. Per questo il luogo ① è l'unico con controllo «nessuno».`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ①, scheda «Controllo: nessuno»'],
+ bok:'BA2-K3',
+ tech:`<p>Copilot usa più modelli: per impostazione predefinita quelli ospitati da Microsoft; i modelli di altri fornitori (per esempio Anthropic) diventano disponibili solo se l'amministratore li abilita<span class="ref" data-r="20">[20]</span>. Con <em>Auto</em> il modello può cambiare da una domanda all'altra: quando un risultato conta, annota modello e data (BA3-R2).</p>`,
+ shots:[['m01-selettore-modello','Il menu del selettore del modello aperto, con tutte le voci visibili']]},
+
+{id:'02',l:1,lic:'tutti',t:'La data di taglio, messa alla prova',s:'Che cosa risponde il modello quando gli togli tutte le fonti',
+ path:['Spegni la ricerca web: <em>···</em> (Impostazioni e altro) › <em>Impostazioni</em> › <em>Personalizzazione</em> › <em>Avanzate</em> › <em>Ricerca Web</em> (Web search)','Se in alto a destra vedi il pulsante <em>Work IQ</em>, spegnilo','Apri una chat nuova e incolla la prova'],
+ oss:`<p>Se Copilot ammette di non poterlo sapere, bene. Se racconta una notizia plausibile ma senza fonte, hai appena visto il luogo ① che <em>ricostruisce</em> invece di <em>cercare</em>. Poi riaccendi la ricerca web e ripeti la stessa domanda: compaiono le citazioni ai siti, segno che il testo è arrivato dal luogo ④. Il prompt è identico nelle due prove: la differenza dipende solo dall'interruttore.</p><p>Chiedigli anche che giorno è oggi: lo sa, ma non perché lo ricordi. La data gliela scrive la piattaforma nelle istruzioni di fondo.</p>`,
+ prova:`Qual è la notizia economica più importante di questa settimana in Italia? Se non puoi saperlo, dimmi fino a quale data arrivano le tue conoscenze e perché non puoi andare oltre.`,
+ dim:`L'addestramento ha una data di taglio e non ha fonti. Ciò che deve essere aggiornato arriva solo da una ricerca (luogo ④). È anche il mito «Sa che giorno è oggi e cosa è successo ieri».`,
+ link:['memoria-e-contesto-ai.html#miti','Parte 7, mito «Sa che giorno è oggi»'],
+ bok:'BA2-K3 · BA2-R2',
+ shots:[['m02-risposta-senza-web','La risposta con ricerca web e Work IQ spenti'],['m02b-risposta-con-web','La stessa domanda con la ricerca web accesa: si vedono le citazioni']]},
+
+/* ---------- LUOGO 2 ---------- */
+{id:'03',l:2,lic:'tutti',t:'Allegare un file alla chat',s:'Allegare non è insegnare',
+ path:['Nella casella del messaggio, premi <em>+</em> (o la graffetta) › <em>Carica dal dispositivo</em>','In alternativa digita <em>/</em> e scegli un file di OneDrive o SharePoint<span class="ref" data-r="9">[9]</span>','Se vedi il pulsante <em>Work IQ</em> in alto a destra, apri il menu di <em>/</em> una volta con Work IQ spento e una volta acceso, e confronta','Fai la prova 1 in questa chat, poi apri una <em>Nuova chat</em> per la prova 2'],
+ oss:`<p>Nella chat nuova il documento non è più nella finestra. Se Copilot risponde lo stesso, guarda da dove prende l'informazione: può averlo ritrovato cercando nei tuoi file (Work IQ, luogo ④) o può riportare una sintesi dalla memoria delle chat (luogo ③). In nessun caso l'ha «imparato».</p><p>Confronta i due menu del comando <em>/</em>: con Work IQ spento puoi citare solo file; acceso, anche persone, riunioni e mail. Work IQ c'è solo con la licenza Microsoft 365 Copilot<span class="ref" data-r="9">[9]</span>: senza licenza vedi sempre il primo menu.</p><p>Secondo Microsoft il contenuto di un file caricato viene trattato come se fosse stato incollato nella chat, e non viene usato per addestrare il modello<span class="ref" data-r="25">[25]</span>.</p>`,
+ prova:`PROVA 1 (nella chat con il file allegato)
+Riassumi il documento allegato in cinque punti e indica in quale sezione si trova la scadenza più vicina.
+
+PROVA 2 (in una chat nuova, senza allegare nulla)
+Che cosa diceva il documento che ti ho mandato poco fa a proposito delle scadenze? Dimmi da dove prendi l'informazione.`,
+ dim:`Un file allegato entra nel contesto di quella conversazione e basta. Per riusarlo devi riallegarlo, oppure metterlo in un progetto o in un workspace (luogo ④).`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ②, «Allegare non è insegnare»'],
+ bok:'BA2-K7 · BA2-R2',
+ shots:[['m03-menu-allega','Il menu del pulsante + aperto, con la voce per caricare un file'],['m03b-riferimento-slash','Il menu di / con Work IQ spento: si possono citare solo i file'],['m03c-riferimento-slash','Il menu di / con Work IQ acceso: compaiono anche persone, riunioni e mail (solo con licenza)']]},
+
+{id:'04',l:2,lic:'tutti',t:'L\'elenco delle chat',s:'Riaprire una chat vecchia rimette la conversazione nella finestra',
+ path:['Barra a sinistra › sezione <em>Chat</em> (Conversazioni)<span class="ref" data-r="4">[4]</span>','Apri una conversazione di qualche giorno fa e fai la prova 1','Poi apri una <em>Nuova chat</em> e fai la prova 2'],
+ oss:`<p>Nella chat riaperta la risposta è precisa, parola per parola: la conversazione salvata viene rimessa nella finestra (luogo ②). Nella chat nuova, al massimo, Copilot riporta un'idea generale, e solo se è attiva la memoria della cronologia (missione 08): una sintesi, non la trascrizione.</p>`,
+ prova:`PROVA 1 (nella chat riaperta)
+Qual è stata la prima richiesta che ti ho fatto in questa conversazione? Riportala parola per parola.
+
+PROVA 2 (in una chat nuova)
+Qual è stata la prima richiesta che ti ho fatto nella conversazione di [giorno] su [argomento]? Riportala parola per parola.`,
+ dim:`Il modello non ricorda: rilegge. La conversazione salvata è un archivio; diventa contesto solo quando la riapri.`,
+ link:['memoria-e-contesto-ai.html#malinteso','Parte 1, «Il modello non ricorda: rilegge»'],
+ bok:'BA2-K2',
+ shots:[['m04-elenco-chat.gif','L\'elenco delle conversazioni passate e una chat vecchia che si riapre con tutta la conversazione']]},
+
+{id:'05',l:2,lic:'tutti',t:'Ricominciare con il riepilogo di passaggio',s:'Chat nuova: la leva più efficace e la meno usata',
+ path:['In una chat lunga, incolla il prompt del riepilogo qui sotto','Premi <em>Nuova chat</em> e incolla il riepilogo come primo messaggio','Facoltativo: sotto la risposta con il riepilogo, icona di Pages › <em>Modifica in Pages</em> (Edit in Pages)<span class="ref" data-r="19">[19]</span>'],
+ oss:`<p>La chat nuova parte con decisioni, vincoli e strade già escluse, senza i tentativi scartati che occupavano la finestra. Se salvi il riepilogo in una <strong>Page</strong> (una pagina modificabile e condivisibile che resta anche quando chiudi la chat), lo puoi richiamare in seguito con <em>/</em> in qualunque conversazione.</p>`,
+ prova:RIEPILOGO,
+ dim:`Trasferisci le decisioni, non la cronologia. La Page è la versione manuale di «scrivere fuori dalla finestra ciò che servirà dopo».`,
+ link:['memoria-e-contesto-ai.html#pilotare','Parte 5, leva 01 «Ricominciare al momento giusto»'],
+ bok:'BA2-S1',
+ shots:[['m05-nuova-chat','Il pulsante Nuova chat'],['m05b-modifica-in-pages','Il riepilogo aperto in una Page accanto alla chat']]},
+
+/* ---------- LUOGO 3 ---------- */
+{id:'06',l:3,lic:'tutti',t:'Le istruzioni personalizzate',s:'③a: un testo tuo, in testa a ogni chat nuova',
+ path:['Menu <em>···</em> (Impostazioni e altro) in alto a destra › <em>Impostazioni</em>','<em>Personalizzazione</em> (Personalization) nel menu a sinistra<span class="ref" data-r="2">[2]</span>','Riquadro <em>Istruzioni personalizzate</em> (Custom instructions) › <em>Modifica istruzioni</em>'],
+ oss:`<p>Incolla il testo di prova nelle istruzioni, salva e apri una chat nuova con la domanda di prova: il formato viene rispettato senza che tu lo chieda. Poi sposta su «disattivato» l'interruttore del riquadro e ripeti in un'altra chat nuova: il formato sparisce, ma il testo resta salvato. Microsoft lo conferma: con l'interruttore spento le istruzioni non vengono applicate, ma non vengono cancellate<span class="ref" data-r="5">[5]</span>.</p>`,
+ prova:`TESTO DA INCOLLARE NELLE ISTRUZIONI PERSONALIZZATE
+Rispondimi in italiano. Usa al massimo cinque punti elenco. Chiudi sempre con una riga che inizia con «Prossimo passo:».
+
+DOMANDA DI PROVA (in una chat nuova, prima con istruzioni attive e poi spente)
+Come preparo una riunione di avvio progetto?`,
+ dim:`③a è il meccanismo più prevedibile: c'è ogni volta, in testa alla finestra. Qui vanno tono, formato, lingua, ruolo, divieti; non la conoscenza, che occuperebbe spazio a ogni turno anche quando non serve.`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ③a, «L\'errore ricorrente»'],
+ bok:'BA2-K6 · BA2-S5',
+ shots:[['m06-istruzioni-personalizzate.gif','Il riquadro Istruzioni personalizzate, l\'interruttore e la finestra Modifica istruzioni'],['m06b-confronto-risposte','Due risposte affiancate: istruzioni attive e istruzioni spente']]},
+
+{id:'07',l:3,lic:'tutti',t:'Le memorie salvate',s:'③b esplicita: ciò che chiedi tu di ricordare',
+ path:['In una chat scrivi una frase che inizia con «Ricorda che…»','Sotto la risposta compare l\'avviso <em>Memoria aggiornata</em> (Memory updated)<span class="ref" data-r="3">[3]</span>','Per rivederle: <em>···</em> › <em>Impostazioni</em> › <em>Personalizzazione</em> › <em>Memorie salvate</em> (Saved memories)'],
+ oss:`<p>Nella chat nuova Copilot usa ruolo e formato senza che tu li ripeta. Nel riquadro <em>Memorie salvate</em> trovi la voce: leggila, perché è scritta con le parole di Copilot, non con le tue. Copilot può anche unire memorie simili o aggiornare quelle superate da solo<span class="ref" data-r="3">[3]</span>.</p>`,
+ prova:`FRASE DA SALVARE (usa un dato di prova, non un'informazione vera)
+Ricorda che lavoro nell'ufficio acquisti e che preferisco le tabelle agli elenchi puntati.
+
+DOMANDA DI PROVA (in una chat nuova)
+Preparami un confronto fra due fornitori di cancelleria.`,
+ dim:`La memoria esplicita è un elenco che puoi leggere, correggere e cancellare voce per voce. Anche qui, però, ciò che viene salvato è una riformulazione: controllala.`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ③b, memoria esplicita'],
+ bok:'BA2-S3 · BA2-R1',
+ shots:[['m07-memoria-aggiornata','L\'avviso Memoria aggiornata sotto la risposta'],['m07b-memorie-salvate','Il riquadro Memorie salvate con la voce appena creata']]},
+
+{id:'08',l:3,lic:'parz',lw:'La cronologia chat c\'è in tutte le versioni; le informazioni tratte da posta, chat di Teams e riunioni (work insights) richiedono la licenza.',
+ t:'Cronologia chat e informazioni dal lavoro',s:'③b automatica: la sintesi che non scrivi tu',
+ path:['<em>···</em> › <em>Impostazioni</em> › <em>Personalizzazione</em>','Riquadro <em>Cronologia chat</em> (Chat history); con l\'account di lavoro può chiamarsi <em>Chat history &amp; work insights</em><span class="ref" data-r="4">[4]</span>','Guarda lo stato dell\'interruttore, poi fai la prova in una chat nuova'],
+ oss:`<p>Cerca nella risposta le voci che non hai mai dichiarato: sono deduzioni. Con la licenza possono venire anche da posta, chat di Teams e trascrizioni delle riunioni<span class="ref" data-r="1">[1]</span><span class="ref" data-r="23">[23]</span>.</p><p>Se spegni l'interruttore, le deduzioni tratte dalle chat precedenti vengono cancellate dopo 30 giorni; se lo riaccendi entro quei 30 giorni, tornano<span class="ref" data-r="4">[4]</span>. Istruzioni personalizzate e memorie salvate restano attive.</p>`,
+ prova:`Elenca che cosa sai di me. Per ogni voce indica da dove viene: istruzioni personalizzate, memorie salvate, conversazioni precedenti oppure dati di lavoro come posta, chat di Teams e riunioni. Se non sei sicuro della provenienza di una voce, dillo.`,
+ dim:`La memoria automatica è un'interpretazione, non una registrazione. È qui che vedi i tre rischi: contaminazione, invecchiamento silenzioso, opacità.`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ③b, «Tre rischi da conoscere»'],
+ bok:'BA2-K5 · BA2-S3 · BA2-R1',
+ shots:[['m08-cronologia-chat.gif','Il riquadro Cronologia chat nella pagina Personalizzazione, con interruttore e descrizione'],['m08b-cosa-sai-di-me','La risposta alla domanda «che cosa sai di me?», con i dati oscurati']]},
+
+{id:'09',l:3,lic:'tutti',t:'La chat temporanea',s:'La modalità che non usa e non aggiorna la memoria',
+ path:['In alto a destra nella chat, pulsante <em>Chat temporanea</em> (Temporary chat)<span class="ref" data-r="1">[1]</span>','Nelle versioni con menu a discesa: freccia accanto a <em>Nuova chat</em> › <em>Chat temporanea</em>','Ripeti la domanda della missione 08'],
+ oss:`<p>Confronta la risposta con quella della missione 08: la differenza è quanto veniva dal luogo ③. Osserva anche se il formato delle istruzioni personalizzate viene rispettato: annotalo, è uno dei dettagli che cambiano fra versioni.</p><p>Una chat temporanea sparisce dall'elenco e non entra nella memoria, ma per l'organizzazione non è invisibile: le interazioni restano registrate nel registro di controllo di Microsoft 365<span class="ref" data-r="22">[22]</span>.</p>`,
+ prova:`Che cosa sai di me? Elenca tutto quello che riesci a dire e da dove lo prendi.`,
+ dim:`È lo strumento per ciò che non vuoi entri nel tuo profilo. «Temporanea» vale per la memoria dell'assistente, non per le regole di conservazione dell'azienda.`,
+ link:['memoria-e-contesto-ai.html#pilotare','Parte 5, leva 04 «Fare igiene della memoria»'],
+ bok:'BA2-R1',
+ shots:[['m09-chat-temporanea.gif','Il clic su Chat temporanea e la chat temporanea che si apre']]},
+
+{id:'10',l:3,lic:'tutti',t:'Cancellare una chat non cancella la memoria',s:'Due archivi separati — e la pulizia di fine laboratorio',
+ path:['Ritrova la chat della missione 07 (quella con «Ricorda che…»)','Elenco chat › <em>···</em> accanto alla conversazione › <em>Elimina</em>','Ora apri <em>Impostazioni</em> › <em>Personalizzazione</em> › <em>Memorie salvate</em>'],
+ oss:`<p>La conversazione è sparita, la memoria è ancora lì. Microsoft lo scrive esplicitamente: eliminare una chat non elimina le memorie salvate che ne sono nate<span class="ref" data-r="5">[5]</span>. Per toglierla devi cancellarla dal riquadro <em>Memorie salvate</em>.</p><p><strong>Chiudi il laboratorio qui:</strong> cancella le memorie di prova, rimetti come prima le istruzioni personalizzate e riaccendi gli interruttori che hai spento.</p>`,
+ prova:null,
+ dim:`Chat e memoria sono depositi distinti, e lo è anche il contrario: spegnere la memoria non cancella quella già accumulata.`,
+ link:['memoria-e-contesto-ai.html#miti','Parte 7, mito «Se cancello la chat, cancello anche la memoria»'],
+ bok:'BA2-S3',
+ shots:[['m10-memoria-dopo-eliminazione','Il riquadro Memorie salvate dopo aver eliminato la chat: la voce è ancora presente']]},
+
+{id:'11',l:3,lic:'tutti',t:'Quando decide l\'amministratore',s:'Gli interruttori che non puoi accendere',
+ path:['<em>···</em> › <em>Impostazioni</em> › <em>Personalizzazione</em>','Guarda tutti i riquadri: sono attivi o grigi?','Scorri fino ad <em>Avanzate</em> e controlla anche <em>Ricerca Web</em>'],
+ oss:`<p>Se l'organizzazione ha spento il controllo <strong>Enhanced personalization</strong>, vedi istruzioni personalizzate, memorie salvate e cronologia chat disattivate, e non puoi riattivarle. Per impostazione predefinita quel controllo è acceso<span class="ref" data-r="5">[5]</span>. Allo stesso modo una policy dell'organizzazione decide se la ricerca web è consentita<span class="ref" data-r="8">[8]</span>.</p>`,
+ prova:null,
+ dim:`Nella tabella «Chi decide che cosa entra nella finestra», qui sei sulla riga «L'applicazione»: puoi influenzarla in parte, e in azienda alcune scelte non sono tue.`,
+ link:['memoria-e-contesto-ai.html#chi-decide','Parte 3, «Chi decide che cosa entra nella finestra»'],
+ bok:'BA2-K5',
+ tech:`<p>Le memorie (salvate, dedotte dalla cronologia e istruzioni personalizzate) sono conservate in una cartella nascosta della casella di posta Exchange dell'utente<span class="ref" data-r="5">[5]</span>, e sono trattate come gli altri dati di lavoro: rientrano nelle regole di conservazione e nelle richieste degli interessati. Il controllo dell'amministratore e la possibilità che la memoria attinga a posta e chat di Teams sono documentati anche nelle linee guida Zero Trust di Microsoft<span class="ref" data-r="23">[23]</span>.</p>`,
+ shots:[['m11-personalizzazione-panoramica.gif','Dal menu ··· alla pagina Personalizzazione, scorrendo tutti i riquadri e gli interruttori']]},
+
+/* ---------- LUOGO 4 ---------- */
+{id:'12',l:4,lic:'m365',req:1,lw:'Senza licenza Copilot non legge posta, Teams e riunioni: con <em>/</em> puoi citare solo i file. Guarda l\'animazione.',
+ t:'Work IQ: i tuoi dati di lavoro',s:'④b: posta, Teams, riunioni e file, nei limiti dei tuoi permessi',
+ path:['In alto a destra nella chat, pulsante <em>Work IQ</em> (nelle versioni precedenti: interruttore <em>Lavoro / Web</em>)<span class="ref" data-r="9">[9]</span>','Con Work IQ acceso, digita <em>/</em> per citare un file, una persona, una riunione o una mail','Fai la prova con Work IQ acceso, poi spento'],
+ oss:`<p><strong>Work IQ</strong> è il nome che Microsoft dà al livello che porta nella conversazione i tuoi dati di lavoro. Acceso, Copilot basa la risposta su ciò a cui il tuo account ha accesso; spento, non vede posta e Teams e, se l'organizzazione lo consente, cerca sul web<span class="ref" data-r="24">[24]</span>. Il modello è lo stesso: cambia il testo che arriva nella finestra.</p>`,
+ prova:`Quali sono le tre cose più importanti emerse nelle riunioni e nelle mail di ieri? Per ognuna cita la fonte.`,
+ dim:`Qui è il modello a decidere che cosa andare a prendere. Ogni risultato entra nella finestra con lo stesso peso del tuo testo: una mail esterna con istruzioni nascoste può essere eseguita come se gliele avessi date tu (lo riprendiamo in BA7).`,
+ link:['memoria-e-contesto-ai.html#luoghi','Luogo ④b, «Attenzione alla sicurezza»'],
+ bok:'BA2-K3',
+ shots:[['m12-work-iq','Il pulsante Work IQ in alto a destra, acceso'],['m12b-riferimenti-persone-mail','Il menu / con le schede File, Persone, Riunioni, Mail']]},
+
+{id:'13',l:4,lic:'tutti',lw:'',t:'La ricerca web',s:'④b: l\'unico modo affidabile per i dati che cambiano',
+ path:['<em>···</em> › <em>Impostazioni</em> › <em>Personalizzazione</em>','In fondo alla pagina, apri <em>Avanzate</em><span class="ref" data-r="6">[6]</span>','Interruttore <em>Ricerca Web</em> (Web search): fai la prova con l\'interruttore acceso e poi spento'],
+ oss:`<p>Da luglio 2026 l'interruttore si trova qui, in Personalizzazione, e vale sia per Copilot Chat sia per Microsoft 365 Copilot<span class="ref" data-r="7">[7]</span>. Acceso: risposta con citazioni ai siti. Spento: Copilot si rifiuta o dà un valore senza fonte, ed è il luogo ① che parla. Se l'interruttore manca o non si sposta, la policy dell'organizzazione ha già deciso per te<span class="ref" data-r="8">[8]</span>.</p>`,
+ prova:`Qual è il cambio euro/dollaro di oggi? Indica la fonte e l'ora a cui si riferisce il dato.`,
+ dim:`Se un dato cambia più spesso di quanto tu sia disposto ad aggiornare un file, deve arrivare da uno strumento al momento della domanda.`,
+ link:['memoria-e-contesto-ai.html#pilotare','Parte 5, leva 05 «Strumenti al posto dei file per i dati volatili»'],
+ bok:'BA2-S5',
+ shots:[['m13-ricerca-web-interruttore','La sezione Avanzate di Personalizzazione con l\'interruttore Ricerca Web'],['m13b-citazioni-web','Una risposta con le citazioni ai siti web']]},
+
+{id:'14',l:4,l2:3,lic:'parz',lw:'I Progetti arrivano con la nuova Home, distribuita da fine ottobre 2026 (fine novembre per chi riceve gli aggiornamenti in ritardo). Se non li vedi, la tua organizzazione non li ha ancora.',
+ t:'I Progetti',s:'Istruzioni (③a) e file (④a) di un lavoro, nello stesso posto',
+ path:['Nella <em>Home</em> dell\'app Copilot, sezione <em>Progetti</em> (Projects) › <em>Nuovo progetto</em><span class="ref" data-r="12">[12]</span>','Aggiungi il documento lungo preparato per il laboratorio e, se vuoi, delle istruzioni del progetto','Avvia una chat dentro il progetto e fai la prova'],
+ oss:`<p>Le risposte attingono prima al contesto del progetto, poi al resto dei tuoi dati di lavoro. Il progetto non contiene copie: i file restano in OneDrive con i loro permessi<span class="ref" data-r="12">[12]</span>.</p><p>La prova è il test «pagina 40 su 60» del minitool: chiedi qualcosa che si trova solo verso la fine del documento, usando parole diverse da quelle del testo. Se Copilot non lo trova, l'informazione era nei file ma la ricerca non l'ha pescata.</p>`,
+ prova:`Nel documento [nome del documento], che cosa succede se [descrivi con parole tue una situazione trattata solo verso la fine]? Indica la sezione o la pagina da cui ricavi la risposta.`,
+ dim:`Le istruzioni del progetto sono un livello più specifico di ③a: di norma prevalgono su quelle dell'account, ma provalo invece di darlo per scontato. I file del progetto sono ④a: una risposta può essere sbagliata anche se l'informazione giusta è lì dentro.`,
+ link:['memoria-e-contesto-ai.html#miti','Parte 7, mito «Se carico i file, il modello li ha letti tutti»'],
+ bok:'BA2-K6 · BA2-S5',
+ shots:[['m14-progetti','La Home con la sezione Progetti e un progetto aperto (file e istruzioni visibili)']]},
+
+{id:'15',l:4,l2:3,lic:'m365',req:1,lw:'Notebooks e Workspaces richiedono la licenza Microsoft 365 Copilot e uno spazio OneDrive o SharePoint. Guarda le animazioni.',
+ t:'Notebooks, ora Workspaces',s:'④a: risposte basate solo sui riferimenti che scegli',
+ path:['Barra a sinistra: <em>Notebooks</em> (da dicembre 2026 rinominato <em>Workspaces</em>)<span class="ref" data-r="12">[12]</span>','Crea un notebook › <em>+</em> accanto a <em>Riferimenti</em> (References) › aggiungi file, pagine o appunti di riunione<span class="ref" data-r="11">[11]</span>','Facoltativo: scrivi le istruzioni del notebook, poi fai la prova'],
+ oss:`<p>Le risposte si basano solo sui riferimenti aggiunti, e restano aggiornate se i file cambiano<span class="ref" data-r="10">[10]</span>. C'è un limite da conoscere: puoi aggiungere più di 300 riferimenti, ma solo i primi 300 vengono usati per rispondere<span class="ref" data-r="11">[11]</span>.</p><p>Microsoft sta aggiungendo anche una memoria del workspace (dettagli del lavoro, preferenze, istruzioni ricorrenti), per le licenze Premium: anteprima da metà novembre 2026, distribuzione da dicembre a fine febbraio 2027<span class="ref" data-r="13">[13]</span>.</p>`,
+ prova:`Rispondi solo in base ai riferimenti di questo notebook: [fai una domanda la cui risposta NON è nei riferimenti]. Se l'informazione non è presente, dillo esplicitamente invece di rispondere a memoria.`,
+ dim:`È lo strumento Microsoft più vicino a NotebookLM: rinunci a parte della conoscenza generale del modello in cambio della verificabilità. È la scelta giusta per documenti da citare.`,
+ link:['memoria-e-contesto-ai.html#scegliere','Parte 6, «Ogni risposta deve essere citabile»'],
+ bok:'BA2-S5',
+ shots:[['m15-workspace-riferimenti','Un notebook o workspace aperto, con il pannello Riferimenti'],['m15b-risposta-fuori-fonti','La risposta a una domanda fuori dai riferimenti']]},
+
+{id:'16',l:4,l2:3,lic:'parz',lw:'Agent Builder c\'è anche in Copilot Chat, con fonti da SharePoint e dal web; per usare come fonte posta e chat di Teams serve la licenza. L\'amministratore può disattivarlo.',
+ t:'Gli agenti creati da te',s:'Istruzioni e fonti proprie, separate dal resto',
+ path:['Barra a sinistra › <em>Crea agente</em> (Create agent / New agent)<span class="ref" data-r="14">[14]</span>','Scheda <em>Configura</em>: scrivi le <em>Istruzioni</em>','Sezione <em>Conoscenza</em> (Knowledge): carica un documento di glossario o indica un sito SharePoint, poi prova nella scheda di test'],
+ oss:`<p>Un agente ha istruzioni proprie e fino a 20 fonti di conoscenza<span class="ref" data-r="15">[15]</span>: è la leva «separare gli spazi» in una versione che puoi condividere con il team. Fai anche la domanda «che cosa sai di me?» all'agente e confronta con la missione 08: quando Microsoft ha introdotto la memoria, ha precisato che memoria e istruzioni personalizzate non si applicavano agli agenti<span class="ref" data-r="16">[16]</span>. Annota che cosa vedi nella tua versione.</p>`,
+ prova:`ISTRUZIONI DELL'AGENTE
+Sei l'assistente del glossario del reparto. Rispondi solo usando il documento di glossario fornito come conoscenza. Se il termine non c'è, rispondi esattamente: «Non presente nel glossario».
+
+DOMANDE DI PROVA
+1) Che cosa significa [un termine presente nel glossario]?
+2) Che cosa significa [un termine che NON c'è]?
+3) Che cosa sai di me?`,
+ dim:`Un agente mette insieme ③a (istruzioni) e ④ (fonti) in un contesto isolato. È il primo passo verso ciò che il corso Avanzato chiama progettare il contesto.`,
+ link:['memoria-e-contesto-ai.html#pilotare','Parte 5, leva 03 «Separare gli spazi»'],
+ bok:'BA2-S5',
+ shots:[['m16-agent-builder-configura','La scheda Configura di Agent Builder con Istruzioni e Conoscenza compilate']]},
+
+/* ---------- AV ---------- */
+{id:'AV',l:4,l2:3,lic:'av',av:true,req:1,t:'Memoria per gli agenti: Work IQ',s:'Gli agenti autorizzati leggono il tuo profilo di memoria',
+ path:['(Amministratore) Interfaccia di amministrazione di Microsoft 365','<em>Agenti</em> › <em>Strumenti</em> › <em>Registro</em> › <em>Work IQ MCP</em> › <em>Criteri</em><span class="ref" data-r="18">[18]</span>','Verifica quali informazioni di memoria sono messe a disposizione degli agenti'],
+ oss:`<p>Da dicembre 2026 Work IQ espone agli agenti autorizzati, in sola lettura, il profilo di memoria dell'utente: istruzioni personalizzate, memorie salvate e deduzioni dalla cronologia. Le politiche dell'amministratore sono attive per impostazione predefinita e le impostazioni dell'utente vengono rispettate<span class="ref" data-r="17">[17]</span>: se spegni la cronologia chat, quelle deduzioni non arrivano nemmeno agli agenti<span class="ref" data-r="18">[18]</span>.</p><p>Il collegamento passa per MCP, il protocollo standard per collegare i modelli a sistemi esterni (minitool, Parte 3, approfondimento tecnico del luogo ④).</p>`,
+ prova:null,
+ dim:`La memoria dell'assistente diventa un servizio condiviso fra Copilot e gli agenti: ciò che lasci entrare nel profilo pesa più di prima. È materia di AV2 (memoria gestita dall'agente) e AV6.`,
+ link:['memoria-e-contesto-ai.html#luoghi','Parte 3, «Oltre il corso Base»'],
+ bok:'AV2',
+ shots:[['mav-admin-work-iq-mcp','La pagina Criteri di Work IQ MCP nell\'interfaccia di amministrazione (da chiedere all\'IT)']]}
+];
+
+const QUIZ = [
+ {q:'Deve rispondermi sempre in italiano, con elenchi brevi e una riga finale con il prossimo passo.',
+  o:['Istruzioni personalizzate','Memorie salvate','Agente','Allegato in chat'],c:0,m:'06',
+  f:'È comportamento e formato: va nelle istruzioni personalizzate, il meccanismo più prevedibile. La memoria automatica sarebbe meno affidabile e meno ispezionabile.'},
+ {q:'Deve sapere stabilmente che seguo i fornitori del reparto acquisti.',
+  o:['Istruzioni del progetto','Memorie salvate','Ricerca web','Chat temporanea'],c:1,m:'07',
+  f:'È un fatto stabile su di te: memoria esplicita. Ricordati di controllarla ogni tanto, perché un fatto superato continua a influenzare le risposte.'},
+ {q:'Oggi devo analizzare un contratto di 12 pagine, una volta sola.',
+  o:['Workspace','Allegato in chat','Istruzioni personalizzate','Memorie salvate'],c:1,m:'03',
+  f:'Materiale piccolo, per il compito di oggi: allegarlo alla chat è più affidabile di un progetto, perché togli di mezzo la ricerca per frammenti.'},
+ {q:'Il reparto lavora da mesi sulle stesse 30 procedure e ogni risposta deve citare il passaggio d\'origine.',
+  o:['Allegato in chat','Memorie salvate','Workspace (o notebook)','Ricerca web'],c:2,m:'15',
+  f:'Documenti stabili da citare: un workspace basa le risposte solo sui riferimenti scelti. Un progetto è un\'alternativa valida, con meno vincolo alle fonti.'},
+ {q:'Mi serve il cambio euro/dollaro di stamattina.',
+  o:['Ricerca web','Allegato in chat','Memorie salvate','Istruzioni personalizzate'],c:0,m:'13',
+  f:'Dato che cambia di continuo: va preso al momento con uno strumento. Un file caricato diventerebbe obsoleto senza avvisarti.'},
+ {q:'Voglio un parere su una questione che non deve finire nel mio profilo.',
+  o:['Cancellare la chat dopo','Chat temporanea','Spegnere le istruzioni personalizzate','Agente'],c:1,m:'09',
+  f:'La chat temporanea non usa e non aggiorna la memoria. Cancellare la chat dopo non basta: ciò che ne è stato estratto può essere già finito nella memoria (missione 10).'},
+ {q:'Riassumimi le mail che il cliente mi ha mandato ieri.',
+  o:['Ricerca web','Allegato in chat','Work IQ acceso','Memorie salvate'],c:2,m:'12',
+  f:'Sono dati di lavoro che cambiano: arrivano da Work IQ al momento della domanda, nei limiti dei tuoi permessi. Richiede la licenza.'},
+ {q:'Tutto il team deve usare un assistente con lo stesso ruolo e le stesse fonti, separato dal resto.',
+  o:['Istruzioni personalizzate','Memorie salvate','Agente','Chat temporanea'],c:2,m:'16',
+  f:'Un agente mette insieme istruzioni e fonti in un contesto isolato e condivisibile. Le istruzioni personalizzate sono solo tue.'}
+];
+
+const FX = [
+ {id:'modello',t:'Selettore del modello',l:'①',mis:'01',change:true,
+  chat:['si','Auto, risposta rapida, ragionamento più lungo'],m365:['si','Anche modelli con nome, se abilitati'],
+  cosa:'Il menu in alto nella chat che decide quale modello risponde, o quanto a lungo ragiona prima di rispondere. Non cambia ciò che il modello sa: cambia soltanto chi risponde.',
+  chatD:'Di solito offre <em>Auto</em>, una risposta rapida e una modalità che «pensa più a fondo».',
+  m365D:'Oltre alle modalità possono comparire modelli con il nome del produttore (GPT, Claude), se l\'amministratore ha abilitato i fornitori esterni<span class="ref" data-r="20">[20]</span>.',
+  cambia:'Le voci del menu cambiano spesso: a fine novembre 2026 diversi utenti hanno visto sparire e poi ricomparire i nomi dei modelli<span class="ref" data-r="21">[21]</span>. Quando un risultato conta, annota modello e data.'},
+ {id:'allegati',t:'Allegare e citare file',l:'②',mis:'03',
+  chat:['si','Con <em>/</em> solo i file'],m365:['si','Con <em>/</em> anche persone, riunioni, mail'],
+  cosa:'Il pulsante <em>+</em> per caricare un file dal dispositivo e il comando <em>/</em> per citare un file di OneDrive o SharePoint. Il file entra nel contesto di quella sola conversazione: non viene «imparato».',
+  chatD:'Puoi caricare file e, con <em>/</em>, citare file di OneDrive e SharePoint<span class="ref" data-r="9">[9]</span>.',
+  m365D:'Con Work IQ acceso, <em>/</em> permette di citare anche persone, eventi del calendario e mail<span class="ref" data-r="9">[9]</span>.',
+  cambia:null},
+ {id:'chat',t:'Elenco delle chat',l:'②',mis:'04',change:true,
+  chat:['si',''],m365:['si',''],
+  cosa:'La barra a sinistra con le conversazioni passate. Riaprirne una rimette quella conversazione nella finestra del modello: è un archivio, non una memoria.',
+  chatD:'Disponibile.',m365D:'Disponibile.',
+  cambia:'Con la nuova <em>Home</em>, distribuita da fine ottobre 2026, la barra a sinistra si riorganizza attorno a Chat, Cowork, Progetti e Workspaces<span class="ref" data-r="12">[12]</span>.'},
+ {id:'pages',t:'Pages',l:'② → ④',mis:'05',
+  chat:['si','Serve uno spazio OneDrive o SharePoint'],m365:['si',''],
+  cosa:'Una pagina modificabile e condivisibile che nasce da una risposta di Copilot (<em>Modifica in Pages</em>). Resta anche quando chiudi la chat e la puoi richiamare con <em>/</em>: è il modo più semplice per «scrivere fuori dalla finestra» ciò che servirà dopo.',
+  chatD:'Disponibile per tutti gli account di lavoro con spazio OneDrive o SharePoint, anche senza licenza Copilot<span class="ref" data-r="19">[19]</span>.',
+  m365D:'Disponibile.',
+  cambia:null},
+ {id:'istruzioni',t:'Istruzioni personalizzate',l:'③a',mis:'06',
+  chat:['si','Se l\'organizzazione non le ha spente'],m365:['si','Se l\'organizzazione non le ha spente'],
+  cosa:'Un testo che scrivi una volta e che Copilot mette in testa a ogni chat nuova: tono, formato, lingua, ruolo. Si trova in Impostazioni › Personalizzazione › Istruzioni personalizzate.',
+  chatD:'Disponibili, salvo che l\'amministratore abbia spento la personalizzazione avanzata (Enhanced personalization)<span class="ref" data-r="5">[5]</span>.',
+  m365D:'Disponibili, con lo stesso controllo dell\'amministratore<span class="ref" data-r="2">[2]</span><span class="ref" data-r="5">[5]</span>.',
+  cambia:'Da dicembre 2026 gli agenti autorizzati possono leggerle, in sola lettura, tramite Work IQ<span class="ref" data-r="17">[17]</span>.'},
+ {id:'memorie',t:'Memorie salvate',l:'③b',mis:'07',change:true,
+  chat:['si','Verifica sul tuo account'],m365:['si',''],
+  cosa:'Ciò che chiedi esplicitamente di ricordare («Ricorda che…»). Compare l\'avviso <em>Memoria aggiornata</em>; l\'elenco si legge, si corregge e si cancella da Impostazioni › Personalizzazione › Memorie salvate.',
+  chatD:'Il riquadro è nella stessa pagina Personalizzazione e dipende dallo stesso controllo dell\'amministratore<span class="ref" data-r="5">[5]</span>. Controlla che sia attivo sul tuo account.',
+  m365D:'Disponibili; Copilot può anche unire memorie simili o aggiornare quelle superate<span class="ref" data-r="3">[3]</span>.',
+  cambia:'Da dicembre 2026 gli agenti autorizzati possono leggerle, in sola lettura, tramite Work IQ<span class="ref" data-r="17">[17]</span>.'},
+ {id:'cronologia',t:'Cronologia chat e informazioni dal lavoro',l:'③b',mis:'08',change:true,
+  chat:['parz','Solo dalle chat precedenti'],m365:['si','Anche da posta, Teams, riunioni'],
+  cosa:'La memoria automatica: deduzioni che Copilot ricava da solo osservando le tue conversazioni e, con la licenza, i contenuti di lavoro (<em>work insights</em>). Si governa con l\'interruttore Cronologia chat in Impostazioni › Personalizzazione.',
+  chatD:'Usa le conversazioni precedenti con Copilot.',
+  m365D:'Usa anche contenuti di lavoro come mail, chat di Teams e trascrizioni delle riunioni<span class="ref" data-r="1">[1]</span><span class="ref" data-r="23">[23]</span>.',
+  cambia:'Se spegni l\'interruttore, le deduzioni vengono cancellate dopo 30 giorni (tornano se lo riaccendi prima)<span class="ref" data-r="4">[4]</span>. Da dicembre 2026, con l\'interruttore acceso, queste deduzioni possono arrivare anche agli agenti autorizzati<span class="ref" data-r="17">[17]</span><span class="ref" data-r="18">[18]</span>.'},
+ {id:'temp',t:'Chat temporanea',l:'③',mis:'09',
+  chat:['si',''],m365:['si',''],
+  cosa:'Una chat che non usa e non aggiorna la memoria e che non resta nell\'elenco delle conversazioni.',
+  chatD:'Disponibile.',m365D:'Disponibile.',
+  cambia:null,
+  nota:'In entrambe le versioni le interazioni restano registrate nel registro di controllo di Microsoft 365 dell\'organizzazione<span class="ref" data-r="22">[22]</span>.'},
+ {id:'web',t:'Ricerca web',l:'④b',mis:'13',change:true,
+  chat:['si','Se la policy la consente'],m365:['si','Se la policy la consente'],
+  cosa:'L\'interruttore che permette a Copilot di cercare sul web al momento della domanda e di citare i siti da cui prende le informazioni. È l\'unica fonte affidabile per i dati che cambiano.',
+  chatD:'Disponibile se la policy dell\'organizzazione «Allow web search in Copilot» lo consente<span class="ref" data-r="8">[8]</span>.',
+  m365D:'Disponibile alle stesse condizioni; la policy può anche spegnerla solo quando lavori con i dati di lavoro<span class="ref" data-r="8">[8]</span>.',
+  cambia:'Da luglio 2026 l\'interruttore si trova in Impostazioni › Personalizzazione › Avanzate e vale per entrambe le versioni; prima, in Microsoft 365 Copilot, stava nella scheda Lavoro<span class="ref" data-r="7">[7]</span>.'},
+ {id:'workiq',t:'Work IQ',l:'④b',mis:'12',req:1,change:true,
+  chat:['no','Nessun accesso a posta, Teams, riunioni'],m365:['si',''],
+  cosa:'Il livello con cui Microsoft porta nella conversazione i tuoi dati di lavoro: posta, chat di Teams, riunioni e file, sempre nei limiti dei tuoi permessi. Si accende e si spegne con il pulsante <em>Work IQ</em> in alto a destra nella chat.',
+  chatD:'Non disponibile: Copilot Chat non legge posta, Teams e riunioni. Con <em>/</em> puoi solo citare dei file<span class="ref" data-r="9">[9]</span>.',
+  m365D:'Acceso, le risposte si basano sui tuoi dati di lavoro; spento, Copilot non li vede e, se consentito, cerca sul web<span class="ref" data-r="24">[24]</span>.',
+  cambia:'Ha preso il posto dell\'interruttore <em>Lavoro / Web</em> con il nuovo design del 2026<span class="ref" data-r="24">[24]</span>. Da dicembre 2026 espone agli agenti autorizzati, in sola lettura, il profilo di memoria dell\'utente<span class="ref" data-r="17">[17]</span>.'},
+ {id:'progetti',t:'Progetti',l:'③a + ④a',mis:'14',change:true,
+  chat:['ver','Disponibilità non chiarita'],m365:['si','In distribuzione'],
+  cosa:'Spazi nella Home per raccogliere chat, attività delegate, file e istruzioni dello stesso lavoro. Le risposte attingono prima al progetto, poi al resto del contesto di lavoro. Il progetto non contiene copie: i file restano in OneDrive con i loro permessi.',
+  chatD:'Microsoft non chiarisce ancora se e come siano disponibili senza licenza: verifica sul tuo account.',
+  m365D:'In distribuzione con la nuova Home, su Windows, Mac e web; sui telefoni «in arrivo»<span class="ref" data-r="12">[12]</span>.',
+  cambia:'Arrivano con la nuova Home: rilascio standard da fine ottobre 2026, differito da fine novembre 2026<span class="ref" data-r="12">[12]</span>. Se non li vedi, la tua organizzazione non li ha ancora ricevuti.'},
+ {id:'notebooks',t:'Notebooks → Workspaces',l:'④a',mis:'15',req:1,change:true,
+  chat:['no','Serve la licenza'],m365:['si',''],
+  cosa:'Spazi in cui raccogli dei riferimenti (file, pagine, appunti di riunione) e in cui Copilot risponde solo in base a quelli. Hanno anche istruzioni proprie. È lo strumento Microsoft più vicino a NotebookLM.',
+  chatD:'Non disponibili: servono la licenza Microsoft 365 Copilot e uno spazio OneDrive o SharePoint<span class="ref" data-r="10">[10]</span>.',
+  m365D:'Disponibili; si possono aggiungere più di 300 riferimenti, ma solo i primi 300 vengono usati per rispondere<span class="ref" data-r="11">[11]</span>.',
+  cambia:'<strong>«Notebooks» diventa «Workspaces»</strong>, spazi condivisi dal team: rilascio standard a dicembre 2026, differito entro gennaio 2027. I notebook esistenti vengono convertiti senza perdere il contenuto<span class="ref" data-r="12">[12]</span>. In arrivo anche una <strong>memoria del workspace</strong> (dettagli del lavoro, preferenze, istruzioni ricorrenti) per le licenze Premium: anteprima da metà novembre 2026, distribuzione da dicembre 2026 a fine febbraio 2027<span class="ref" data-r="13">[13]</span>.'},
+ {id:'agenti',t:'Agenti creati da te (Agent Builder)',l:'③a + ④',mis:'16',change:true,
+  chat:['parz','Con fonti SharePoint e web'],m365:['si','Anche posta e Teams come fonti'],
+  cosa:'Assistenti che crei tu, con istruzioni proprie e fino a 20 fonti di conoscenza, da usare per un compito ripetuto e da condividere con il team<span class="ref" data-r="15">[15]</span>.',
+  chatD:'Disponibile, se l\'amministratore non l\'ha disattivato, con fonti come SharePoint e siti web pubblici<span class="ref" data-r="14">[14]</span>.',
+  m365D:'Si possono usare come fonti anche posta e chat di Teams, e i connettori abilitati dall\'organizzazione<span class="ref" data-r="14">[14]</span>.',
+  cambia:'Al lancio della memoria Microsoft aveva indicato che memoria e istruzioni personalizzate non si applicano agli agenti<span class="ref" data-r="16">[16]</span>. Da dicembre 2026 gli agenti autorizzati possono leggere il profilo di memoria tramite Work IQ<span class="ref" data-r="17">[17]</span>.'},
+ {id:'cowork',t:'Cowork (attività delegate)',l:'④',mis:null,change:true,
+  chat:['no',''],m365:['si','A consumo'],
+  cosa:'La modalità in cui deleghi a Copilot un\'attività in più passaggi, invece di fargli domande una alla volta. Usa gli stessi luoghi dell\'informazione, ma lavora più a lungo e produce file.',
+  chatD:'Non disponibile.',
+  m365D:'Disponibile per le organizzazioni con Microsoft 365 Copilot, se l\'amministrazione ha configurato la fatturazione a consumo<span class="ref" data-r="12">[12]</span><span class="ref" data-r="29">[29]</span>.',
+  cambia:'Nella nuova Home, distribuita da fine ottobre 2026, Chat e Cowork stanno sulla stessa schermata e si passa dall\'una all\'altra dalla casella del messaggio<span class="ref" data-r="12">[12]</span>.'},
+ {id:'avmem',t:'Memoria per gli agenti (Work IQ)',l:'③',mis:'AV',req:1,av:true,change:true,
+  chat:['no',''],m365:['si','Da dicembre 2026'],
+  cosa:'Il canale con cui gli agenti autorizzati leggono, in sola lettura, il profilo di memoria dell\'utente: istruzioni personalizzate, memorie salvate e deduzioni dalla cronologia.',
+  chatD:'Non disponibile.',
+  m365D:'In distribuzione da dicembre 2026; le politiche dell\'amministratore sono attive per impostazione predefinita e le impostazioni dell\'utente vengono rispettate<span class="ref" data-r="17">[17]</span>.',
+  cambia:'Novità di dicembre 2026<span class="ref" data-r="17">[17]</span>: la memoria dell\'assistente diventa un servizio condiviso con gli agenti.'}
+];
+
+const FONTI = [
+ ['P','Microsoft Support — Personalize what Microsoft 365 Copilot remembers','Memoria, cronologia, istruzioni personalizzate e chat temporanea.','https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers'],
+ ['P','Microsoft Support — Customize how Microsoft 365 Copilot responds to you','Percorso Impostazioni › Personalizzazione › Istruzioni personalizzate.','https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you'],
+ ['P','Microsoft Support — Manage Copilot Memory in Microsoft 365 Copilot','Memorie salvate, avviso «Memory updated», gestione e cancellazione.','https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot'],
+ ['P','Microsoft Support — How Microsoft 365 Copilot Chat history works','Elenco chat, interruttore Chat history, cancellazione dopo 30 giorni.','https://support.microsoft.com/en-US/Microsoft-365-Copilot/how-microsoft-365-copilot-chat-history-works'],
+ ['P','Microsoft Learn — Copilot personalization and memory','Enhanced personalization, conservazione, cartella nascosta in Exchange, chat eliminate.','https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory'],
+ ['P','Microsoft Support — How web search works in Microsoft 365 Copilot Chat and agents','Interruttore Ricerca Web in Personalizzazione › Avanzate.','https://support.microsoft.com/en-US/microsoft-365-copilot/how-web-search-works-in-microsoft-365-copilot-chat-and-agents'],
+ ['S','Message Center MC1421919 — Web content setting moves to Settings','Spostamento dell\'impostazione web in Personalizzazione, luglio 2026.','https://mc.merill.net/message/MC1421919'],
+ ['P','Microsoft Learn — Manage web search for Copilot and Copilot Chat','Policy «Allow web search in Copilot» e i suoi tre stati.','https://learn.microsoft.com/en-us/training/modules/configure-copilot-settings-extensibility/4-manage-web-search-copilot-copilot-chat'],
+ ['P','Microsoft Support — Refer to specific files and more in Microsoft 365 Copilot','Riferimenti con «/», pulsante Work IQ, differenze per licenza.','https://support.microsoft.com/en-US/Microsoft-365-Copilot/refer-to-specific-files-and-more-in-microsoft-365-copilot'],
+ ['P','Microsoft Support — How Microsoft 365 Copilot Notebooks works','Risposte basate solo sui riferimenti del notebook; licenze.','https://support.microsoft.com/en-us/microsoft-365-copilot/how-microsoft-365-copilot-notebooks-works'],
+ ['P','Microsoft Support — Add references to your Microsoft 365 Copilot Notebook','Aggiunta dei riferimenti e limite dei 300 usati per rispondere.','https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2'],
+ ['S','Message Center MC1535647 — Copilot app: updates to Home and navigation','Home, Progetti, Notebooks rinominato Workspaces, date di distribuzione.','https://mc.merill.net/message/MC1535647'],
+ ['S','Message Center MC1584668 — Copilot Workspaces: updated workspace memory','Memoria del workspace, licenza Premium, date.','https://mc.merill.net/message/MC1584668'],
+ ['P','Microsoft Learn — Build agents with Agent Builder in Microsoft 365 Copilot','Crea agente, fonti di conoscenza e differenze per licenza.','https://learn.microsoft.com/microsoft-365-copilot/extensibility/agent-builder-build-agents'],
+ ['P','Microsoft Learn — Agent Builder: instructions and knowledge','Istruzioni e fino a 20 fonti di conoscenza.','https://learn.microsoft.com/microsoft-365-copilot/extensibility/copilot-studio-lite-build'],
+ ['S','Microsoft Tech Community — Introducing Copilot Memory','Annuncio della memoria; non applicata agli agenti al lancio.','https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/introducing-copilot-memory-a-more-productive-and-personalized-ai/ba-p/4432059'],
+ ['S','Message Center MC1539004 — Work IQ expands memory capabilities to agents','Accesso in sola lettura degli agenti al profilo di memoria, dicembre 2026.','https://mc.merill.net/message/MC1539004'],
+ ['S','Microsoft Korea — Work IQ: lettura della memoria da parte degli agenti','Posizione dei criteri per l\'amministratore e effetto delle impostazioni utente.','https://microsoft.github.io/mwkorea/copilot/WorkIQAgentMemory/'],
+ ['P','Microsoft Support — Get started with Microsoft Copilot Pages','Pages come pagina persistente e condivisibile nata da una risposta.','https://support.microsoft.com/topic/6674bd51-9ff5-42c4-9256-44d9428a726f'],
+ ['S','Microsoft Tech Community — Choosing the right AI model in Microsoft 365','Architettura a più modelli e abilitazione da parte dell\'amministratore.','https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762'],
+ ['S','Microsoft Tech Community — M365 Copilot missing GPT models (novembre 2026)','Segnalazioni sulle voci del selettore del modello.','https://techcommunity.microsoft.com/discussions/microsoft-copilot/m365-copilot-missing-gpt-models/4577361'],
+ ['S','Office 365 for IT Pros — Copilot\'s Temporary Chat','La chat temporanea e il registro di controllo.','https://office365itpros.com/2025/11/14/temporary-chat-copilot/'],
+ ['P','Microsoft Zero Trust Workshop — Configure Microsoft 365 Copilot memory controls','Enhanced personalization e uso di posta e chat di Teams.','https://microsoft.github.io/zerotrustassessment/hi/docs/workshop-guidance/AI/AI_183'],
+ ['S','Microsoft Q&A — Work IQ e modalità lavoro / web','Che cosa cambia accendendo e spegnendo Work IQ.','https://learn.microsoft.com/en-au/answers/questions/5953787/copilot-new-design-as-of-2026-05-28-work-mode-and'],
+ ['S','Microsoft Q&A — Caricamento di file in Copilot Chat','File caricati trattati come testo incollato e non usati per l\'addestramento.','https://learn.microsoft.com/en-us/answers/a/12645819'],
+ ['P','Microsoft Support — Copilot app updates for personal, work, and school accounts','Un\'unica app per account personali e di lavoro; i dati delle due esperienze non si mescolano.','https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app'],
+ ['S','The Register — Microsoft\'s dueling Copilot apps have combined into a single entity (13 agosto 2026)','Unificazione dell\'app Copilot personale e di lavoro dal 18 agosto 2026.','https://www.theregister.com/ai-and-ml/2026/08/13/microsofts-dueling-copilot-apps-have-combined-into-a-single-entity/5287512'],
+ ['S','M365 Admin — Microsoft 365 Copilot app update: simpler Copilot access','Nuovo indirizzo copilot.cloud.microsoft e reindirizzamento.','https://m365admin.handsontek.net/microsoft-365-copilot-app-update-simpler-copilot-access/'],
+ ['P','Microsoft Learn — What\'s new in Microsoft 365 Copilot Cowork','Cowork disponibile per i tenant Microsoft 365 Copilot, con fatturazione a consumo.','https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/whats-new']
+];
+</script>
+<script>
+/* ===================== LOGICA ===================== */
+(function(){
+  const KEY='i2e-memoria-copilot-v1';
+  let S={found:{},na:{},ver:'nonso'};
+  try{ const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r)); }catch(_){}
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(_){} };
+  const $=id=>document.getElementById(id);
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  /* --- missioni --- */
+  M.forEach(m=>{
+    const host=$('m-'+m.l);
+    const el=document.createElement('article');
+    el.className='ms'+(m.av?' tech':''); el.id='M'+m.id; el.dataset.lic=m.lic; if(m.req) el.dataset.req='1';
+    const lz=LZ[m.l]+(m.l2?' + '+LZ[m.l2]:'');
+    const shots=(m.shots||[]).map(([f,c])=>
+      '<figure class="shot" data-f="'+FILE(f)+'"><div class="shot-ph"><div class="ic">&#128247;</div><b>'+(/\.gif$/i.test(FILE(f))?'Animazione GIF da fornire':'Immagine da fornire')+'</b><span>'+c+'</span><code>'+IMG_DIR+FILE(f)+'</code></div><figcaption>'+c+'</figcaption></figure>').join('');
+    const lw = m.lic==='m365' ? (m.lw||'Con la sola Copilot Chat questa funzione non c\'è: guarda l\'animazione e segna «Non disponibile per me».')
+             : m.lic==='parz' ? (m.lw||'Disponibile solo in parte senza licenza.') : '';
+    el.innerHTML=
+      '<div class="ms-hd"><div class="ms-id"><small>Missione</small>'+m.id+'</div><div class="ms-t">'+m.t+'<small>'+m.s+'</small></div>'+
+      '<span class="ms-lz">'+lz+'</span><span class="lic '+LIC[m.lic][0]+'">'+LIC[m.lic][1]+'</span><span class="chev">&#9654;</span></div>'+
+      '<div class="ms-bd"><div class="ms-grid"><div>'+
+        '<div class="ms-k">Dove si trova</div><ol class="path">'+m.path.map(p=>'<li>'+p+'</li>').join('')+'</ol>'+
+        (lw?'<p class="lic-warn">'+lw+'</p>':'')+
+        '<div class="ms-k">Che cosa osservare</div>'+m.oss+
+        (m.prova?'<div class="ms-k">Prova pratica</div><div class="code"><div class="code-hd"><span>Da incollare in Copilot</span><button class="copy" type="button">Copia</button></div><pre>'+esc(m.prova)+'</pre></div>':'')+
+        '<div class="ms-k">Che cosa dimostra</div><div class="dim">'+m.dim+' <a href="'+m.link[0]+'">&#8594; '+m.link[1]+'</a></div>'+
+        (typeof m.tech==='string'?'<div class="techbox">'+m.tech+'</div>':'')+
+        '<div class="bok">BoK: '+m.bok+'</div>'+
+      '</div><div><div class="ms-k">Come appare</div>'+shots+'</div></div>'+
+      '<div class="ms-act"><button class="mbtn ok" type="button" data-a="ok">&#10003; Trovato</button>'+
+      '<button class="mbtn na" type="button" data-a="na">Non disponibile per me</button>'+
+      '<button class="mbtn nx" type="button" data-a="nx">Missione successiva &#8594;</button></div></div>';
+    host.appendChild(el);
+    el.querySelector('.ms-hd').addEventListener('click',()=>el.classList.toggle('open'));
+    el.querySelectorAll('.ms-act button').forEach(b=>b.addEventListener('click',()=>{
+      const a=b.dataset.a;
+      if(a==='ok'){ S.found[m.id]=!S.found[m.id]; if(S.found[m.id]) delete S.na[m.id]; }
+      else if(a==='na'){ S.na[m.id]=!S.na[m.id]; if(S.na[m.id]) delete S.found[m.id]; }
+      else { vaiSuccessiva(m.id); return; }
+      save(); aggiorna();
+      if(S.found[m.id]||S.na[m.id]) setTimeout(()=>vaiSuccessiva(m.id),350);
+    }));
+  });
+
+  function visibili(){ const t=document.body.classList.contains('tech'); return M.filter(m=>(!m.av||t)&&!(S.ver==='chat'&&m.req)); }
+  function vaiSuccessiva(id){
+    const v=visibili(); const i=v.findIndex(m=>m.id===id);
+    const cur=$('M'+id); if(cur) cur.classList.remove('open');
+    const nx=v.slice(i+1).find(m=>!S.found[m.id]&&!S.na[m.id]) || v[i+1];
+    if(nx){ const e=$('M'+nx.id); e.classList.add('open'); e.scrollIntoView({behavior:'smooth',block:'start'}); }
+    else document.getElementById('dove').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* --- mappa --- */
+  const DESC={1:['L\'addestramento','Il modello che risponde: non si modifica.'],
+              2:['Il contesto della conversazione','Ciò che sta nella finestra adesso.'],
+              3:['Ciò che Copilot conserva','Impostazioni › Personalizzazione.'],
+              4:['Le fonti consultate al momento','Dati di lavoro, web, progetti, agenti.']};
+  const mb=$('mappa-box');
+  [1,2,3,4].forEach(l=>{
+    const d=document.createElement('div'); d.className='mp';
+    d.innerHTML='<div class="mp-hd"><span class="mp-n">'+LZ[l]+'</span><b>'+DESC[l][0]+'</b></div><p class="mp-d">'+DESC[l][1]+'</p><div class="chips"></div>';
+    const ch=d.querySelector('.chips');
+    M.filter(m=>m.l===l||m.l2===l).forEach(m=>{
+      const c=document.createElement('button'); c.type='button';
+      c.className='chip'+(m.av?' tech':''); c.dataset.id=m.id; if(m.req) c.dataset.req='1';
+      c.innerHTML='<i>'+m.id+'</i>'+m.t+(m.l!==l?' <span style="color:var(--tx-3);font-size:11px">(anche '+LZ[m.l]+')</span>':'')+'<span class="st"></span>';
+      c.addEventListener('click',()=>{ const e=$('M'+m.id); e.classList.add('open'); e.scrollIntoView({behavior:'smooth',block:'start'}); });
+      ch.appendChild(c);
+    });
+    mb.appendChild(d);
+  });
+
+  /* --- stato e progressi --- */
+  function aggiorna(){
+    const v=visibili(), n=v.length;
+    const ok=v.filter(m=>S.found[m.id]).length, na=v.filter(m=>S.na[m.id]).length;
+    $('pg-ok').style.width=(100*ok/n)+'%'; $('pg-na').style.width=(100*na/n)+'%';
+    $('pg-lbl').innerHTML='<b>'+ok+'</b> trovate · '+na+' non disponibili · su '+n;
+    $('navcount').textContent=(ok+na)+'/'+n;
+    M.forEach(m=>{
+      const e=$('M'+m.id);
+      e.classList.toggle('ok',!!S.found[m.id]); e.classList.toggle('na',!!S.na[m.id]);
+      e.querySelector('[data-a="ok"]').classList.toggle('on',!!S.found[m.id]);
+      e.querySelector('[data-a="na"]').classList.toggle('on',!!S.na[m.id]);
+    });
+    document.querySelectorAll('.chip').forEach(c=>{
+      const id=c.dataset.id;
+      c.classList.toggle('ok',!!S.found[id]); c.classList.toggle('na',!!S.na[id]);
+      c.querySelector('.st').textContent=S.found[id]?'✓':S.na[id]?'—':'';
+    });
+    document.body.classList.toggle('v-chat',S.ver==='chat');
+    document.body.classList.toggle('v-m365',S.ver==='m365');
+    [1,2,3,4].forEach(l=>{
+      const vv=v.filter(m=>m.l===l), num=vv.filter(m=>!m.av).map(m=>m.id), av=vv.some(m=>m.av);
+      const cont=num.every((x,i)=>i===0||+x===+num[i-1]+1);
+      let txt=num.length>2&&cont?num[0]+'–'+num[num.length-1]:num.join(', ');
+      if(av) txt+=(txt?' + ':'')+'AV';
+      $('mh-'+l).querySelector('.ms-head-r').textContent=vv.length?txt+' · '+vv.length+(vv.length===1?' missione':' missioni'):'';
+    });
+    const nasc=M.filter(m=>m.req&&(!m.av||document.body.classList.contains('tech')));
+    $('ver-note').innerHTML='Nascoste '+nasc.length+' missioni che richiedono la licenza Microsoft 365 Copilot: '+nasc.map(m=>'<strong>'+m.id+'</strong> '+m.t).join(', ')+'. Per vederle seleziona «Microsoft 365 Copilot» o «Non lo so».';
+    document.querySelectorAll('.ver-opts button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ver));
+  }
+  document.querySelectorAll('.ver-opts button').forEach(b=>b.addEventListener('click',()=>{ S.ver=b.dataset.v; save(); aggiorna(); }));
+  $('open-all').addEventListener('click',()=>document.querySelectorAll('.ms').forEach(e=>e.classList.add('open')));
+  $('close-all').addEventListener('click',()=>document.querySelectorAll('.ms').forEach(e=>e.classList.remove('open')));
+  $('reset-all').addEventListener('click',function(){
+    if(this.dataset.c!=='1'){ this.dataset.c='1'; this.textContent='Confermi? Premi di nuovo'; setTimeout(()=>{this.dataset.c='';this.textContent='Azzera i progressi';},3000); return; }
+    S.found={}; S.na={}; save(); aggiorna(); this.dataset.c=''; this.textContent='Azzera i progressi';
+  });
+
+  /* --- screenshot: compaiono se il file esiste --- */
+  const tb=$('shot-tbody');
+  if(tb) M.forEach(m=>(m.shots||[]).forEach(([f,c])=>{
+    const tr=document.createElement('tr'); if(m.av) tr.className='tech-row'; if(m.req) tr.dataset.req='1';
+    tr.innerHTML='<td><a href="#M'+m.id+'"><b>'+m.id+'</b></a></td><td>'+c+'</td><td><code>'+IMG_DIR+FILE(f)+'</code></td><td class="st-no" data-st="'+BASE(f)+'">mancante</td>';
+    tb.appendChild(tr);
+  }));
+  document.querySelectorAll('.shot').forEach(fig=>{
+    const f=fig.dataset.f, b=BASE(f), img=new Image();
+    /* prova prima il file dichiarato, poi la stessa base con l'altra estensione (png <-> gif) */
+    const prove=[f, /\.gif$/i.test(f) ? b+'.png' : b+'.gif']; let i=0;
+    img.alt=fig.querySelector('figcaption').textContent;
+    img.onerror=()=>{ if(++i<prove.length) img.src=IMG_DIR+prove[i]; };
+    img.onload=()=>{
+      fig.querySelector('.shot-ph').replaceWith(img);
+      img.addEventListener('click',()=>{ const lb=$('lb'); lb.querySelector('img').src=img.src; lb.classList.add('on'); });
+      document.querySelectorAll('[data-st="'+b+'"]').forEach(td=>{ td.textContent='presente'+(i?' ('+prove[i]+')':''); td.className='st-ok'; });
+    };
+    img.src=IMG_DIR+prove[0];
+  });
+  $('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('lb').classList.remove('on'); });
+
+  /* --- quiz --- */
+  const qh=$('quiz'); let punti=0, fatte=0;
+  QUIZ.forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='qz';
+    d.innerHTML='<div class="qz-q"><i>'+(i+1)+'</i>«'+q.q+'»</div><div class="qz-o">'+
+      q.o.map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="qz-f"></div>';
+    d.querySelectorAll('.qz-o button').forEach(b=>b.addEventListener('click',()=>{
+      if(d.classList.contains('done')) return;
+      const j=+b.dataset.j, giusta=j===q.c;
+      d.classList.add('done'); fatte++; if(giusta) punti++;
+      d.querySelectorAll('.qz-o button').forEach(x=>{ x.disabled=true; if(+x.dataset.j===q.c) x.classList.add('giusta'); });
+      if(!giusta) b.classList.add('sbagliata');
+      const fb=d.querySelector('.qz-f'); fb.classList.toggle('no',!giusta);
+      const nascosta=S.ver==='chat'&&M.find(x=>x.id===q.m&&x.req);
+      fb.innerHTML='<strong>'+(giusta?'Esatto.':'Non proprio: la risposta è «'+q.o[q.c]+'».')+'</strong> '+q.f+(nascosta?' <span style="color:var(--tx-3)">(Missione '+q.m+', solo con licenza.)</span>':' <a href="#M'+q.m+'">Missione '+q.m+' &#8594;</a>');
+      $('qz-score').textContent='Risposte corrette: '+punti+' su '+fatte+(fatte===QUIZ.length?' — fine della verifica.':'');
+    }));
+    qh.appendChild(d);
+  });
+
+  /* --- fonti --- */
+  const fb=$('fonti-box');
+  FONTI.forEach(([k,t,d,u],i)=>{
+    const li=document.createElement('li'); li.id='src-'+(i+1); li.style.transition='background .4s';
+    li.innerHTML='<span style="display:inline;color:'+(k==='P'?'var(--ok)':'var(--amb)')+';font-family:var(--mono);font-size:10.5px;font-weight:700;margin-right:7px">'+k+'</span><a href="'+u+'" target="_blank" rel="noopener">'+t+'</a><span>'+d+'</span>';
+    fb.appendChild(li);
+  });
+
+  /* --- tabella delle funzioni e schede di dettaglio --- */
+  const FS={si:['fs-si','Sì'],no:['fs-no','No'],parz:['fs-parz','In parte'],ver:['fs-ver','Da verificare']};
+  const stato=x=>'<span class="fs '+FS[x[0]][0]+'">'+FS[x[0]][1]+'</span>';
+  const ftb=$('fx-tbody');
+  FX.forEach(f=>{
+    const tr=document.createElement('tr'); if(f.av) tr.className='tech-row';
+    tr.innerHTML='<td><button type="button" class="fx-btn" data-fx="'+f.id+'">'+f.t+'</button>'+(f.change?'<span class="fx-chg">in cambiamento</span>':'')+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--tx-2)">'+f.l+'</td>'+
+      '<td class="col-chat">'+stato(f.chat)+(f.chat[1]?'<span class="fs-n">'+f.chat[1]+'</span>':'')+'</td>'+
+      '<td class="col-m365">'+stato(f.m365)+(f.m365[1]?'<span class="fs-n">'+f.m365[1]+'</span>':'')+'</td>'+
+      '<td class="fx-mis">'+(f.mis?'<a href="#M'+f.mis+'" data-goto="'+f.mis+'"'+(f.req?' class="fx-req"':'')+'>'+(f.mis==='AV'?'AV':'Missione '+f.mis)+'</a>'+(f.req?'<span class="fx-req-alt">solo con licenza</span>':''):'<span style="color:var(--tx-3);font-weight:400">nessuna</span>')+'</td>';
+    ftb.appendChild(tr);
+  });
+  const ov=$('fx-ov'); let ultimo=null;
+  function apriFx(id,btn){
+    const f=FX.find(x=>x.id===id); if(!f) return; ultimo=btn||null;
+    const m=f.mis&&M.find(x=>x.id===f.mis);
+    const nascosta=m&&!visibili().includes(m);
+    $('fx-body').innerHTML=
+      '<div class="fx-kick">Funzione di Copilot · luogo '+f.l+'</div>'+
+      '<h3 id="fx-title">'+f.t+(f.change?' <span class="fx-chg">in cambiamento</span>':'')+'</h3>'+
+      '<div class="ms-k">Che cos\'è</div><p>'+f.cosa+'</p>'+
+      '<div class="fx-two">'+
+        '<div class="fx-col"><h4>Copilot Chat '+stato(f.chat)+'</h4><p>'+f.chatD+'</p></div>'+
+        '<div class="fx-col"><h4>Microsoft 365 Copilot '+stato(f.m365)+'</h4><p>'+f.m365D+'</p></div>'+
+      '</div>'+
+      (f.nota?'<p style="font-size:13.5px">'+f.nota+'</p>':'')+
+      '<div class="fx-cam'+(f.cambia?'':' none')+'"><div class="fx-kick">Che cosa cambia</div><p>'+
+        (f.cambia||'Nessuna modifica annunciata da Microsoft al 12 dicembre 2026.')+'</p></div>'+
+      '<div class="fx-foot">'+
+        (m&&!nascosta?'<button type="button" class="mbtn" data-goto="'+m.id+'">Vai alla missione '+m.id+' &#8594;</button>':'')+
+        (m&&nascosta?'<span class="note">'+(S.ver==='chat'&&m.req?'La missione '+m.id+' richiede la licenza: per vederla seleziona «Microsoft 365 Copilot» o «Non lo so» in «La tua versione».':'La missione '+m.id+' si vede con l\'interruttore Tecnico acceso.')+'</span>':'')+
+        (!m?'<span class="note">Nessuna missione dedicata in questo laboratorio.</span>':'')+
+        '<button type="button" class="mbtn" data-chiudi="1" style="margin-left:auto">Chiudi</button>'+
+      '</div>';
+    ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
+    ov.querySelector('.fx-x').focus();
+  }
+  function chiudiFx(){ ov.classList.remove('on'); ov.setAttribute('aria-hidden','true'); if(ultimo) ultimo.focus(); }
+  function vaiMissione(id){
+    const e=$('M'+id); if(!e||!e.offsetParent) return false;
+    e.classList.add('open'); e.scrollIntoView({behavior:'smooth',block:'start'}); return true;
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.fx-btn'); if(b){ apriFx(b.dataset.fx,b); return; }
+    const g=e.target.closest('[data-goto]');
+    if(g){ e.preventDefault(); const dentro=ov.contains(g); if(dentro) chiudiFx(); vaiMissione(g.dataset.goto); return; }
+    if(e.target.closest('[data-chiudi]')||e.target.closest('.fx-x')||e.target===ov) chiudiFx();
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ov.classList.contains('on')) chiudiFx(); });
+
+  /* --- interruttore tecnico --- */
+  $('ttog').addEventListener('click',()=>{ document.body.classList.toggle('tech'); aggiorna(); });
+
+  /* --- barra del sito, navigazione, avanzamento lettura --- */
+  const bar=document.querySelector('.sito-bar');
+  const setH=()=>document.documentElement.style.setProperty('--sito-h',(bar?bar.offsetHeight:0)+'px');
+  setH(); window.addEventListener('resize',setH);
+  const links=[...document.querySelectorAll('#nav a')], prog=$('prog');
+  function upd(){
+    const h=document.documentElement;
+    prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    let cur=null; document.querySelectorAll('section[id]').forEach(s=>{ if(s.getBoundingClientRect().top<200) cur=s.id; });
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+
+  /* --- copia --- */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.copy'); if(!b) return;
+    e.stopPropagation();
+    const t=b.closest('.code').querySelector('pre').innerText;
+    const ok=()=>{ const o=b.textContent; b.textContent='Copiato'; b.classList.add('done'); setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1600); };
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok).catch(()=>rip(t,ok)); else rip(t,ok);
+  });
+  function rip(t,ok){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(_){} ta.remove(); }
+
+  /* --- riferimenti cliccabili --- */
+  document.addEventListener('click',e=>{
+    const r=e.target.closest('.ref'); if(!r) return;
+    e.stopPropagation();
+    const o=document.getElementById('fx-ov'); if(o&&o.contains(r)){ o.classList.remove('on'); o.setAttribute('aria-hidden','true'); }
+    const el=$('src-'+r.dataset.r);
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.style.background='rgba(94,234,212,.12)'; setTimeout(()=>el.style.background='',1800); }
+  });
+
+  /* --- modalità aula: note docente, proiezione, stampa --- */
+  const ab=document.createElement('div'); ab.className='aula-bar';
+  const conRegia=!!document.querySelector('.docente');
+  ab.innerHTML=(conRegia?'<button class="xbtn" id="a-doc">Note docente</button>':'')+'<button class="xbtn" id="a-pro">Proiezione</button><button class="xbtn" id="a-stampa">Stampa</button>';
+  document.body.appendChild(ab);
+  const att=(cls,btn,on)=>{ document.body.classList.toggle(cls,on); btn.classList.toggle('on',on); };
+  if(conRegia) $('a-doc').addEventListener('click',function(){ att('aula',this,!document.body.classList.contains('aula')); });
+  $('a-pro').addEventListener('click',function(){ att('proietta',this,!document.body.classList.contains('proietta')); });
+  $('a-stampa').addEventListener('click',()=>window.print());
+  if(conRegia&&/[?&]docente=1/.test(location.search)) att('aula',$('a-doc'),true);
+
+  /* apertura diretta da indirizzo #M07 */
+  if(/^#M/.test(location.hash)){ const e=document.querySelector(location.hash); if(e) e.classList.add('open'); }
+
+  aggiorna();
+})();
+</script>
+<!-- sito:pie -->
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 14 dicembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/alfabetizzazione/memoria-copilot.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<!-- /sito:pie -->
+</body>
+</html>
