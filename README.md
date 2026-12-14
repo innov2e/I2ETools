@@ -13,7 +13,8 @@ Uso consentito con citazione della fonte. Vietata la rivendita.
 
 ```text
 index.html          catalogo del sito (generato)
-manifest.json       elenco delle pagine: temi, titoli, indirizzi, date
+manifest.json       elenco delle pagine: temi, titoli, indirizzi, date (non pubblicato)
+_config.yml         configurazione di GitHub Pages: cosa non pubblicare
 fondamenti/         che cosa è un sistema di AI, come si classifica, da dove viene
 alfabetizzazione/   il corso: prompt, contesto, normativa
 guide/              materiale operativo da usare sul lavoro
@@ -39,6 +40,19 @@ Queste cartelle esistono solo in locale o nel repository privato
   progetto. `verifica.py` non la controlla.
 - `_bmad/`, `_bmad-output/` (tranne `planning-artifacts/`), `.claude/`:
   strumenti di lavoro locali.
+
+### Fuori da GitHub Pages
+
+Il sito è costruito con Jekyll, che non pubblica le cartelle il cui nome
+inizia con `_` (`_bmad-output/`, `_config.yml`). Il resto da non pubblicare
+è elencato in `exclude` dentro `_config.yml`:
+
+- `README.md`
+- `tools/`
+- `manifest.json`: le pagine sono generate da lì e nessuna lo carica.
+
+Un file aggiunto al repository finisce online se non è in questo elenco.
+Per tenerne fuori uno nuovo, aggiungilo a `exclude`.
 
 ## Script
 
