@@ -1,8 +1,8 @@
 # I2ETools
 
 Strumenti formativi INNOV2E sull'intelligenza artificiale: guide, mappe e
-banchi di prova interattivi. Ogni pagina è un file HTML autonomo, che
-funziona anche offline.
+banchi di prova interattivi. Ogni pagina è un file HTML che funziona anche
+offline; le poche che mostrano immagini le prendono da `img/`.
 
 Sito pubblicato con GitHub Pages dal ramo `main`:
 <https://innov2e.github.io/I2ETools/>
@@ -16,12 +16,28 @@ index.html          catalogo del sito (generato)
 manifest.json       elenco delle pagine: temi, titoli, indirizzi, date (non pubblicato)
 _config.yml         configurazione di GitHub Pages: cosa non pubblicare
 fondamenti/         che cosa è un sistema di AI, come si classifica, da dove viene
-alfabetizzazione/   il corso: prompt, contesto, normativa
+alfabetizzazione/   il corso: prompt, contesto, normativa, e le pagine
+                    da fare su Microsoft 365 Copilot
 guide/              materiale operativo da usare sul lavoro
 bmad/               che cos'è BMAD, come si installa, come si usa
 strumenti/          banchi di prova interattivi, estratti dai corsi
+img/                immagini usate dalle pagine, una sottocartella per argomento
+  copilot/          catture animate dell'interfaccia di Copilot (GIF)
 tools/              script di costruzione e verifica (non pubblicati)
 ```
+
+In `alfabetizzazione/`, oltre ai moduli del corso:
+
+- `palestra-prompt-copilot.html`: la palestra del prompt con Copilot,
+  lezioni BA4 e BA5, collegata a `prompt-engineering-struttura.html`.
+- `memoria-copilot.html`: i quattro luoghi della memoria cercati
+  nell'interfaccia di Copilot, collegata a `memoria-e-contesto-ai.html`.
+  Carica le immagini da `img/copilot/` con il percorso scritto in
+  `IMG_DIR`; quelle non ancora presenti appaiono come segnaposto.
+
+Le immagini sono pubblicate su GitHub Pages come il resto del sito.
+Una pagina le richiama con un percorso relativo alla propria cartella,
+per esempio `../img/copilot/`.
 
 Le cartelle delle pagine corrispondono ai temi del manifest. Una pagina
 nuova va nella cartella del suo tema e va dichiarata in `manifest.json`
