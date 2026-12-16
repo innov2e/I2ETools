@@ -98,7 +98,7 @@
       "indirizzo": "alfabetizzazione/memoria-e-contesto-ai.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-14",
-      "ordine": 3,
+      "ordine": 2,
       "manipolabile": true
     },
     {
@@ -111,7 +111,7 @@
       "indirizzo": "alfabetizzazione/normativa-ai-scadenze-obblighi.html",
       "accesso": "aperto",
       "aggiornato": "2026-11-28",
-      "ordine": 5,
+      "ordine": 3,
       "manipolabile": true
     },
     {
@@ -124,7 +124,7 @@
       "indirizzo": "alfabetizzazione/normativa-ai-esploratore.html",
       "accesso": "aperto",
       "aggiornato": "2026-11-28",
-      "ordine": 6,
+      "ordine": 4,
       "manipolabile": true
     },
     {
@@ -133,11 +133,11 @@
       "etichetta": "Modulo fondamentale · palestra",
       "descrizione": "Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.",
       "tipo": "tool",
-      "tema": "alfabetizzazione",
-      "indirizzo": "alfabetizzazione/palestra-prompt-copilot.html",
+      "tema": "copilot",
+      "indirizzo": "copilot/palestra-prompt-copilot.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-14",
-      "ordine": 2
+      "ordine": 1
     },
     {
       "id": "memoria-copilot",
@@ -145,11 +145,11 @@
       "etichetta": "Modulo 2 · Copilot",
       "descrizione": "I quattro luoghi della memoria cercati uno per uno nell'interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.",
       "tipo": "tool",
-      "tema": "alfabetizzazione",
-      "indirizzo": "alfabetizzazione/memoria-copilot.html",
+      "tema": "copilot",
+      "indirizzo": "copilot/memoria-copilot.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-14",
-      "ordine": 4
+      "ordine": 2
     },
     {
       "id": "banco-pilastri",
@@ -502,7 +502,7 @@
       "indirizzo": "copilot/prompt-gallery.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-16",
-      "ordine": 1
+      "ordine": 3
     },
     {
       "id": "bmad-anatomia",

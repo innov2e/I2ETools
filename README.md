@@ -16,10 +16,10 @@ index.html          catalogo del sito (generato)
 manifest.json       elenco delle pagine: temi, titoli, indirizzi, date (non pubblicato)
 _config.yml         configurazione di GitHub Pages: cosa non pubblicare
 fondamenti/         che cosa è un sistema di AI, come si classifica, da dove viene
-alfabetizzazione/   il corso: prompt, contesto, normativa, e le pagine
-                    da fare su Microsoft 365 Copilot
+alfabetizzazione/   il corso: prompt, contesto, normativa
 guide/              materiale operativo da usare sul lavoro
-copilot/            Microsoft 365 Copilot in pratica: guide operative sui comandi
+copilot/            Microsoft 365 Copilot in pratica: le pagine da usare
+                    con Copilot aperto
 bmad/               che cos'è BMAD, come si installa, come si usa
 strumenti/          banchi di prova interattivi, estratti dai corsi
 img/                immagini usate dalle pagine, una sottocartella per argomento
@@ -27,14 +27,17 @@ img/                immagini usate dalle pagine, una sottocartella per argomento
 tools/              script di costruzione e verifica (non pubblicati)
 ```
 
-In `alfabetizzazione/`, oltre ai moduli del corso:
+In `copilot/` ci sono le pagine da usare con Copilot aperto:
 
 - `palestra-prompt-copilot.html`: la palestra del prompt con Copilot,
-  lezioni BA4 e BA5, collegata a `prompt-engineering-struttura.html`.
+  lezioni BA4 e BA5. È la parte pratica di
+  `alfabetizzazione/prompt-engineering-struttura.html`.
 - `memoria-copilot.html`: i quattro luoghi della memoria cercati
-  nell'interfaccia di Copilot, collegata a `memoria-e-contesto-ai.html`.
+  nell'interfaccia di Copilot. È la parte pratica di
+  `alfabetizzazione/memoria-e-contesto-ai.html`.
   Carica le immagini da `img/copilot/` con il percorso scritto in
   `IMG_DIR`; quelle non ancora presenti appaiono come segnaposto.
+- `prompt-gallery.html`: guida operativa alla Prompt Gallery.
 
 Le immagini sono pubblicate su GitHub Pages come il resto del sito.
 Una pagina le richiama con un percorso relativo alla propria cartella,
