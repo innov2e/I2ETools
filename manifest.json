@@ -22,6 +22,11 @@
       "descrizione": "Materiale da usare sul lavoro, non da studiare."
     },
     {
+      "id": "copilot",
+      "titolo": "Copilot",
+      "descrizione": "Microsoft 365 Copilot in pratica: dove stanno i comandi e come si usano."
+    },
+    {
       "id": "strumenti",
       "titolo": "Strumenti",
       "descrizione": "Banchi di prova interattivi: si usano nel browser, non salvano nulla, funzionano anche scaricati."
@@ -486,6 +491,18 @@
       "indirizzo": "guide/libro-dei-prompting.html",
       "accesso": "aperto",
       "aggiornato": "2026-09-03"
+    },
+    {
+      "id": "copilot-prompt-gallery",
+      "titolo": "Copilot Prompt Gallery",
+      "etichetta": "Guida operativa",
+      "descrizione": "Come trovare la libreria dei prompt, salvare quelli personali e condividerli con colleghi e team del tenant.",
+      "tipo": "deep-dive",
+      "tema": "copilot",
+      "indirizzo": "copilot/prompt-gallery.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-16",
+      "ordine": 1
     },
     {
       "id": "bmad-anatomia",

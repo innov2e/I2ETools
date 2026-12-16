@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guida operativa | Microsoft 365 Copilot Prompt Gallery</title><style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#17233b;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}body>header{background:linear-gradient(115deg,#172554,#3346a6);color:white;padding:55px max(24px,calc((100% - 1050px)/2))}body>header h1{font-size:clamp(30px,5vw,46px);margin:8px 0}body>header p{max-width:750px;line-height:1.6;color:#e5eaff}.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b9d7ff}main{max-width:1050px;margin:0 auto;padding:30px 22px 70px}nav.toc{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}nav.toc a,.button{background:#fff;color:#2145a2;border:1px solid #c9d6f0;border-radius:10px;padding:10px 15px;text-decoration:none;font-weight:600}section{background:#fff;border-radius:16px;padding:26px 30px;margin:20px 0;box-shadow:0 4px 22px #152d5910}h2{margin-top:0;color:#203b88}h3{color:#293f70}li{margin:11px 0;line-height:1.6}p{line-height:1.65}.callout{border-left:5px solid #5674d8;background:#f0f4ff;padding:15px 18px;border-radius:7px;margin:20px 0}.warning{border-color:#d99b2b;background:#fff8e9}table{border-collapse:collapse;width:100%;margin-top:16px}th,td{border-bottom:1px solid #dbe3f0;padding:13px;text-align:left;vertical-align:top;line-height:1.45}th{background:#edf2ff}a{color:#234ab1}main>footer{color:#586579;font-size:13px;line-height:1.6;margin-top:35px}.step{display:inline-block;background:#dfe9ff;color:#2345a0;border-radius:99px;padding:2px 9px;font-weight:bold;margin-right:7px}@media(max-width:600px){section{padding:21px 17px}table{font-size:13px}th,td{padding:8px}body>header{padding:36px 22px}}@media print{body{background:white}body>header{padding:25px;color:#172554;background:white;border-bottom:3px solid #3346a6}body>header p,.eyebrow{color:#172554}section{box-shadow:none;border:1px solid #ddd;break-inside:avoid}nav.toc{display:none}main{padding:10px}}
+</style></head><body>
+<!-- sito:menu --><style>
+.sito-bar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:2px;flex-wrap:wrap;
+  padding:0 14px;background:#0b0d12;border-bottom:1px solid #262d3d;font:600 13px/1 -apple-system,
+  BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.sito-bar a{text-decoration:none}
+.sito-marchio{color:#e6e9f0;padding:11px 12px 11px 0;letter-spacing:.4px;white-space:nowrap}
+.sito-marchio b{color:var(--ac,#7dd3fc)}
+.sito-tema{position:relative}
+.sito-tema>button{background:none;border:0;color:#a2acc2;font:inherit;padding:11px 12px;cursor:pointer;
+  border-bottom:2px solid transparent}
+.sito-tema>button:hover,.sito-tema.aperto>button{color:#e6e9f0}
+.sito-tema.qui>button{color:var(--ac,#7dd3fc);border-bottom-color:var(--ac,#7dd3fc)}
+.sito-menu{display:none;position:absolute;left:0;top:100%;min-width:290px;background:#12151d;
+  border:1px solid #333c52;border-radius:0 0 10px 10px;border-top:0;padding:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sito-tema.aperto .sito-menu{display:block}
+.sito-menu a,.sito-menu span.chiuso{display:block;padding:8px 10px;border-radius:7px;color:#c9d1de;font-weight:600}
+.sito-menu a:hover{background:#1b2030;color:#fff}
+.sito-menu a.qui{color:var(--ac,#7dd3fc)}
+.sito-menu small{display:block;color:#6d7891;font-weight:500;margin-top:2px;font-size:11.5px;line-height:1.4}
+.sito-menu span.chiuso{color:#6d7891;cursor:default}
+.sito-menu span.chiuso:before{content:'\1F512';margin-right:7px;opacity:.7}
+.sito-bar .sito-sp{flex:1}
+.sito-bar .sito-casa{color:#6d7891;padding:11px 0 11px 12px;white-space:nowrap}
+.sito-bar .sito-casa:hover{color:var(--ac,#7dd3fc)}
+@media(max-width:760px){.sito-marchio{padding-right:6px}.sito-tema>button{padding:11px 8px}
+  .sito-menu{position:static;min-width:0;border:0;box-shadow:none;background:#0f121a}}
+.sito-pie{border-top:1px solid #262d3d;margin-top:56px;padding:26px 20px 34px;color:#6d7891;
+  font:400 12.5px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}
+.sito-pie b{color:#a2acc2;font-weight:700}
+.sito-pie a{color:#6d7891;text-decoration:underline}
+.sito-pie .sito-lic{margin-top:6px;font-size:12px}
+@media print{.sito-bar{display:none}.sito-pie{border-color:#bbb;color:#333}}
+</style>
+<nav class="sito-bar" aria-label="Navigazione del sito">
+<a class="sito-marchio" href="../index.html">INNOV2E <b>Strumenti formativi</b></a>
+<div class="sito-tema"><button type="button">Fondamenti</button><div class="sito-menu">
+<a class="" href="../fondamenti/tipi-di-ai.html">I tipi di AI — guida per decision maker<small>La versione distesa della mappa: le stesse cinque distinzioni, spiegate per chi deve decidere.</small></a>
+<a class="" href="../fondamenti/timeline-tecnologica.html">Le tappe che hanno cambiato il mondo<small>Linea del tempo interattiva, dagli automi dell&#x27;antichità a ChatGPT, con vista lineare o logaritmica per mettere in evidenza l&#x27;accelerazione.</small></a>
+<a class="" href="../fondamenti/tipi-di-ai-index.html">Tipi di Intelligenza Artificiale<small>Cinque assi indipendenti per orientarsi tra ANI/AGI/ASI, machine learning, AI debole/forte e il Regolamento UE sull&#x27;IA.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
+<a class="" href="../alfabetizzazione/prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
+<a class="" href="../alfabetizzazione/palestra-prompt-copilot.html">Palestra del prompt con Copilot<small>Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.</small></a>
+<a class="" href="../alfabetizzazione/memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ha quattro luoghi da cui arriva ciò che sembra sapere, e nessuno funziona come la memoria umana.</small></a>
+<a class="" href="../alfabetizzazione/memoria-copilot.html">La memoria in Copilot<small>I quattro luoghi della memoria cercati uno per uno nell&#x27;interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Guide operative</button><div class="sito-menu">
+<a class="" href="../guide/libro-dei-prompting.html">Il Libro dei Prompting<small>360 prompt operativi su 8 livelli per un incarico di AI strategy enterprise: dalla prontezza dei dati al change management.</small></a>
+</div></div>
+<div class="sito-tema qui"><button type="button">Copilot</button><div class="sito-menu">
+<a class="qui" href="../copilot/prompt-gallery.html">Copilot Prompt Gallery<small>Come trovare la libreria dei prompt, salvare quelli personali e condividerli con colleghi e team del tenant.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Strumenti</button><div class="sito-menu">
+<a class="" href="../strumenti/banco-pilastri.html">Banco dei 4 pilastri<small>Smonta un prompt nei suoi quattro elementi portanti e vedi che cosa cambia togliendone uno.</small></a>
+<a class="" href="../strumenti/come-vede-il-testo.html">Come il modello vede il testo<small>Il testo diventa token sotto i tuoi occhi: dove si spezzano le parole e quanto costa scrivere in italiano.</small></a>
+<a class="" href="../strumenti/filtro-anonimizzazione.html">Il filtro dell&#x27;anonimizzazione<small>Che cosa togliere da un testo prima di darlo in pasto a un modello, e che cosa resta comunque riconoscibile.</small></a>
+<a class="" href="../strumenti/banco-ruoli.html">Banco dei ruoli<small>Lo stesso compito assegnato a personaggi diversi: quanto cambia davvero la risposta.</small></a>
+<a class="" href="../strumenti/compositore-formato.html">Compositore di formato<small>Costruisci la forma dell&#x27;output — tabella, elenco, schema — e guarda l&#x27;effetto sulla resa.</small></a>
+<a class="" href="../strumenti/officina-catena.html">Officina della catena<small>Spezza un compito complesso in passaggi concatenati e osserva dove la catena si rompe.</small></a>
+<a class="" href="../strumenti/officina-precisione.html">Officina della precisione<small>Prendi una richiesta ambigua e togli l&#x27;ambiguità un pezzo alla volta.</small></a>
+<a class="" href="../strumenti/banco-esempi.html">Banco degli esempi<small>Zero, uno, pochi esempi: quanti ne servono davvero e quando cominciano a nuocere.</small></a>
+<a class="" href="../strumenti/ancoraggio-documento.html">Ancoraggio al documento<small>Come si obbliga un modello a rispondere solo con quello che c&#x27;è nel documento.</small></a>
+<a class="" href="../strumenti/verificatore-ragionamento.html">Verificatore di ragionamento<small>Metti alla prova un ragionamento in più passaggi e scopri dove si inceppa.</small></a>
+<a class="" href="../strumenti/registro-iterazione.html">Registro dell&#x27;iterazione<small>Tieni traccia dei tentativi: che cosa hai cambiato, che cosa è migliorato, che cosa no.</small></a>
+<a class="" href="../strumenti/banco-difese.html">Banco delle difese<small>Prova a far deragliare un prompt e vedi quali difese reggono.</small></a>
+<a class="" href="../strumenti/officina-meta-prompt.html">Officina del meta-prompt<small>Usa il modello per scrivere il prompt: quando funziona e quando gira a vuoto.</small></a>
+<a class="" href="../strumenti/compilatore-schede.html">Compilatore di schede<small>Documenta un prompt perché sia riusabile da un collega fra sei mesi.</small></a>
+<a class="" href="../strumenti/mia-libreria.html">La mia libreria<small>Raccogli i prompt collaudati in una libreria da esportare. Non salva nulla: il file va scaricato.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">BMAD</button><div class="sito-menu">
+<a class="" href="../bmad/bmad-anatomia.html">BMAD: cos&#x27;è e anatomia dell&#x27;installazione<small>Cos&#x27;è BMAD, come si colloca nell&#x27;harness engineering, il vocabolario prima dei comandi e dove finiscono davvero i file.</small></a>
+<a class="" href="../bmad/bmad-install-lab.html">BMAD: laboratorio di installazione<small>Nove esercitazioni su macOS e Windows: prerequisiti, primo giro di prova, moduli, orchestratore, personalizzazione, aggiornamento.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Corsi in aula</button><div class="sito-menu">
+<span class="chiuso">Prompting avanzato per funzioni — Modulo 1<small>Tronco comune più quattro percorsi verticali, ciascuno con la propria data room e i propri esercizi.</small></span>
+<span class="chiuso">Tecniche di base di prompt engineering<small>Cinque lezioni: dal prompt vago alla libreria di prompt collaudati. Ogni lezione ha slide, laboratorio, strumenti e verifica.</small></span>
+</div></div>
+<span class="sito-sp"></span>
+<a class="sito-casa" href="../index.html">Tutti i contenuti &#8594;</a>
+</nav>
+<script>
+(function(){
+  var bar=document.querySelector('.sito-bar'); if(!bar) return;
+  bar.querySelectorAll('.sito-tema>button').forEach(function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var t=b.parentNode, era=t.classList.contains('aperto');
+      bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+      t.classList.toggle('aperto', !era);
+    };
+  });
+  document.addEventListener('click',function(){
+    bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+})();
+</script><!-- /sito:menu --><header><div class="eyebrow">Guida operativa · Microsoft 365</div><h1>Copilot Prompt Gallery</h1><p>Come trovare la libreria dei prompt, salvare quelli personali e condividerli con colleghi e team del proprio tenant Microsoft 365.</p></header><main><nav class="toc" aria-label="Indice"><a href="#accesso">Accesso</a><a href="#salvataggio">Salvataggio</a><a href="#colleghi">Condivisione individuale</a><a href="#team">Condivisione con team</a><a href="#confronto">Confronto</a><a href="#problemi">Risoluzione problemi</a></nav>
+<section id="accesso"><h2>1. Dove trovare la libreria</h2><h3>Da browser (consigliato)</h3><ol><li>Aprire <a href="https://copilot.cloud.microsoft/prompts" target="_blank" rel="noopener">Copilot Prompt Gallery</a>.</li><li>Accedere con il proprio account Microsoft 365 aziendale.</li><li>Consultare le sezioni disponibili: <strong>Suggested</strong> (suggeriti), <strong>Your prompts</strong> (personali) e <strong>Team prompts</strong> (condivisi con i team). Le etichette possono variare in base alla versione e alla lingua.</li></ol><h3>Dall'app Microsoft 365 Copilot</h3><ol><li>Aprire l'app desktop Microsoft 365 Copilot.</li><li>Entrare in <strong>Chat</strong>.</li><li>Cercare <strong>View prompts / Visualizza prompt</strong> vicino all'area di inserimento del messaggio, oppure il menu <strong>…</strong> dei suggerimenti.</li></ol><div class="callout">La <strong>Prompt Gallery</strong> non va confusa con la <strong>Libreria</strong> di Copilot, che può contenere anche altri elementi come immagini e contenuti creati.</div></section>
+<section id="salvataggio"><h2>2. Salvare un prompt personale</h2><ol><li>Aprire <strong>Copilot Chat</strong> e inviare un prompt.</li><li>Passare il puntatore sul prompt inviato e cercare <strong>Save prompt / Salva prompt</strong> nel menu delle azioni.</li><li>Inserire un <strong>titolo</strong> descrittivo; se previsto, modificare il testo.</li><li>Selezionare <strong>Save / Salva</strong>.</li><li>Aprire la Prompt Gallery e controllare <strong>Your prompts</strong>.</li></ol><p>È possibile anche salvare prompt suggeriti direttamente dalla relativa scheda nella Gallery.</p></section>
+<section id="colleghi"><h2>3. Condividere un prompt con uno o più colleghi</h2><ol><li>Aprire la <strong>Prompt Gallery</strong> e selezionare <strong>Your prompts</strong>.</li><li>Aprire il prompt da condividere.</li><li>Selezionare <strong>Share prompt / Condividi prompt</strong>.</li><li>Scegliere <strong>Copy link / Copia collegamento</strong>.</li><li>Inviare il collegamento tramite Teams, Outlook o un altro canale aziendale.</li></ol><div class="callout">La condivisione del link <strong>non pubblica automaticamente</strong> il prompt in una libreria visibile a tutto il tenant. Il destinatario deve avere accesso alla funzionalità e alle eventuali risorse richiamate nel prompt.</div></section>
+<section id="team"><h2>4. Pubblicare un prompt per un team</h2><ol><li>Aprire il prompt personale nella <strong>Prompt Gallery</strong>.</li><li>Selezionare <strong>Share prompt / Condividi prompt</strong>.</li><li>Scegliere <strong>Share to team / Condividi con il team</strong>, se disponibile.</li><li>Selezionare il team Microsoft Teams di destinazione.</li><li>Verificare la presenza del prompt nella sezione <strong>Team prompts</strong>.</li></ol><p>Questa modalità è utile per creare una raccolta condivisa di prompt operativi, ad esempio per verbali, analisi funzionale, SAP e project management.</p><div class="callout warning"><strong>Attenzione:</strong> appartenere allo stesso tenant non significa che tutti vedano automaticamente tutti i prompt. La visibilità dipende dalla condivisione effettuata e dalle funzionalità disponibili nell'ambiente aziendale.</div></section>
+<section id="confronto"><h2>5. Quale modalità scegliere?</h2><table><thead><tr><th>Modalità</th><th>Destinatari</th><th>Raccolta comune</th></tr></thead><tbody><tr><td><strong>Your prompts</strong></td><td>Proprietario del prompt</td><td>No, personale</td></tr><tr><td><strong>Copy link</strong></td><td>Persone che ricevono il collegamento e hanno accesso</td><td>No, è un collegamento condiviso</td></tr><tr><td><strong>Share to team</strong></td><td>Membri del team selezionato</td><td>Sì, in Team prompts</td></tr></tbody></table><h3>Se serve una libreria aziendale per tutto il tenant</h3><p>La Prompt Gallery supporta raccolte personali e di team. Per un catalogo unico aziendale, accessibile in modo organizzato a tutta l'azienda, valutare un punto di accesso centralizzato (ad esempio una pagina SharePoint) con categorie, proprietari dei prompt e link alle risorse condivise. Questa è una <strong>proposta organizzativa</strong>, non una funzione di pubblicazione automatica a tutto il tenant della Prompt Gallery.</p></section>
+<section id="problemi"><h2>6. Se non trovi i comandi</h2><ul><li><strong>Non vedo “Salva prompt”:</strong> prova a inviare prima il prompt e controlla il menu delle azioni associato al messaggio; in alternativa apri la Gallery dal browser.</li><li><strong>Non vedo “Team prompts” o “Share to team”:</strong> verifica con l'amministratore Microsoft 365 la disponibilità della funzione nel tuo ambiente e l'appartenenza al team interessato.</li><li><strong>Il collega non riesce ad aprire il prompt:</strong> verifica l'account aziendale utilizzato, il link e i permessi sulle risorse eventualmente citate.</li><li><strong>Non vedo “Prompt” nel menu dell'app:</strong> apri direttamente la <a href="https://copilot.cloud.microsoft/prompts" target="_blank" rel="noopener">pagina web della Prompt Gallery</a>.</li></ul></section>
+<section><h2>7. Riferimenti Microsoft</h2><ul><li><a href="https://copilot.cloud.microsoft/prompts" target="_blank" rel="noopener">Copilot Prompt Gallery</a></li><li><a href="https://support.microsoft.com/topic/2fa7a228-8645-4dc4-beec-d75d6d0bc752" target="_blank" rel="noopener">Microsoft Support: condivisione dei prompt con un team</a></li><li><a href="https://support.microsoft.com/topic/29bd9822-f68b-4008-8ce8-e2a4cae6adf7" target="_blank" rel="noopener">Microsoft Support: navigazione, salvataggio e condivisione nella Prompt Gallery</a></li></ul><p>La pagina è autonoma: grafica e contenuti funzionano anche senza connessione. I collegamenti esterni richiedono Internet.</p></section><footer>Guida operativa informativa · Dicembre 2026 · Le denominazioni dei comandi possono variare con gli aggiornamenti Microsoft 365 Copilot.</footer></main><!-- sito:pie -->
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 16 dicembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/copilot/prompt-gallery.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<!-- /sito:pie -->
+</body></html>

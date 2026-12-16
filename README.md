@@ -19,6 +19,7 @@ fondamenti/         che cosa è un sistema di AI, come si classifica, da dove vi
 alfabetizzazione/   il corso: prompt, contesto, normativa, e le pagine
                     da fare su Microsoft 365 Copilot
 guide/              materiale operativo da usare sul lavoro
+copilot/            Microsoft 365 Copilot in pratica: guide operative sui comandi
 bmad/               che cos'è BMAD, come si installa, come si usa
 strumenti/          banchi di prova interattivi, estratti dai corsi
 img/                immagini usate dalle pagine, una sottocartella per argomento

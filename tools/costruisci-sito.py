@@ -260,6 +260,15 @@ MAPPA_STILE = """<style>
 </style>"""
 
 
+NUMERI = ["Zero", "Un", "Due", "Tre", "Quattro", "Cinque", "Sei", "Sette", "Otto", "Nove", "Dieci"]
+
+
+def territori(m):
+    """Quanti temi hanno almeno un contenuto, in lettere."""
+    n = sum(1 for t in m["temi"] if any(a["tema"] == t["id"] for a in m["artefatti"]))
+    return NUMERI[n] if n < len(NUMERI) else str(n)
+
+
 def mappa(m):
     """Una fascia sopra il catalogo: i temi come territori, e le frecce dove il
     manifest sa gia' che un artefatto viene prima di un altro."""
@@ -267,7 +276,7 @@ def mappa(m):
     colori = ["var(--a1)", "var(--a2)", "var(--a3)", "var(--a4)", "var(--a5)"]
     fuori = [MAPPA_STILE, '<section class="mappa">',
              '<div class="mappa-t">La mappa</div>',
-             '<p class="mappa-s">Cinque territori. Dove un contenuto viene prima di un altro, '
+             f'<p class="mappa-s">{territori(m)} territori. Dove un contenuto viene prima di un altro, '
              'la freccia lo dice; le zone tratteggiate si aprono partecipando a un corso.</p>',
              '<div class="mappa-g">']
 
