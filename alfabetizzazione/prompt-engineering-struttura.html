@@ -117,6 +117,11 @@ code{font-family:var(--mono);font-size:.87em;background:var(--bg-3);padding:2px 
 .callout.blue{border-color:var(--info);background:rgba(96,165,250,.06)}
 .callout.red{border-color:var(--no);background:rgba(248,113,113,.06)}
 .callout.green{border-color:var(--ok);background:rgba(74,222,128,.06)}
+.callout.regola{border-left-width:6px;border-color:var(--no);background:rgba(248,113,113,.13);
+  box-shadow:inset 0 0 0 1px rgba(248,113,113,.35);padding:18px 22px}
+.callout.regola .etichetta{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:800;color:var(--no);margin-bottom:8px}
+.callout.regola p{font-size:17px;line-height:1.55;color:var(--tx)}
 
 /* ---------- TABLE ---------- */
 .tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px}
@@ -512,7 +517,12 @@ section[data-sezione="materiale"] .eyebrow::before{background:var(--mat)}
     <li>i risultati della <strong>ricerca sul web</strong>, se è attiva;</li>
     <li>le <strong>istruzioni di fondo</strong> del fornitore e dell'organizzazione e, se esistono, le tue istruzioni personalizzate.</li>
   </ul>
-  <p>Ciò che il modello riceve si chiama anche <strong>input</strong> (ingresso); la risposta che produce si chiama <strong>output</strong> (uscita). Ne segue una regola pratica: quando una risposta è sbagliata o generica, prima di riscrivere la domanda chiediti <em>che cosa ha ricevuto il modello, e che cosa gli mancava</em>.</p>
+  <p>Ciò che il modello riceve si chiama anche <strong>input</strong> (ingresso); la risposta che produce si chiama <strong>output</strong> (uscita). Ne segue una regola pratica.</p>
+
+  <div class="callout regola" role="note" aria-label="Regola da ricordare">
+    <span class="etichetta">Regola da ricordare</span>
+    <p>Quando una risposta è sbagliata o generica, prima di riscrivere la domanda chiediti <strong>che cosa ha ricevuto il modello, e che cosa gli mancava</strong>.</p>
+  </div>
   <a class="rimando" href="../copilot/palestra-prompt-copilot.html#s4-1">Prova in palestra: stazione 4.1 →</a>
 
   <h3>Due strutture, la stessa sostanza</h3>
