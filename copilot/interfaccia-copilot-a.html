@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interfaccia di Microsoft 365 Copilot</title>
+<meta name="claude:search" content="Pagina di corso che spiega l'interfaccia di Microsoft 365 Copilot in tre schede: il menu laterale, il menu + della chat e le sezioni delle impostazioni. Ogni scheda mostra una riproduzione semplificata dell'interfaccia: cliccando una voce si evidenzia la spiegazione corrispondente. Materiale didattico, guida, tutorial, dispensa di formazione.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#9cc0cc);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe6,#1d4a5c);--pink:#ff2e7e;--mock:light-dark(#f7fbfd,#0a2b39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- sito:menu --><style>
+.sito-bar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:2px;flex-wrap:wrap;
+  padding:0 14px;background:#0b0d12;border-bottom:1px solid #262d3d;font:600 13px/1 -apple-system,
+  BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.sito-bar a{text-decoration:none}
+.sito-marchio{color:#e6e9f0;padding:11px 12px 11px 0;letter-spacing:.4px;white-space:nowrap}
+.sito-marchio b{color:var(--ac,#7dd3fc)}
+.sito-tema{position:relative}
+.sito-tema>button{background:none;border:0;color:#a2acc2;font:inherit;padding:11px 12px;cursor:pointer;
+  border-bottom:2px solid transparent}
+.sito-tema>button:hover,.sito-tema.aperto>button{color:#e6e9f0}
+.sito-tema.qui>button{color:var(--ac,#7dd3fc);border-bottom-color:var(--ac,#7dd3fc)}
+.sito-menu{display:none;position:absolute;left:0;top:100%;min-width:290px;background:#12151d;
+  border:1px solid #333c52;border-radius:0 0 10px 10px;border-top:0;padding:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sito-tema.aperto .sito-menu{display:block}
+.sito-menu a,.sito-menu span.chiuso{display:block;padding:8px 10px;border-radius:7px;color:#c9d1de;font-weight:600}
+.sito-menu a:hover{background:#1b2030;color:#fff}
+.sito-menu a.qui{color:var(--ac,#7dd3fc)}
+.sito-menu small{display:block;color:#6d7891;font-weight:500;margin-top:2px;font-size:11.5px;line-height:1.4}
+.sito-menu span.chiuso{color:#6d7891;cursor:default}
+.sito-menu span.chiuso:before{content:'\1F512';margin-right:7px;opacity:.7}
+.sito-bar .sito-sp{flex:1}
+.sito-bar .sito-casa{color:#6d7891;padding:11px 0 11px 12px;white-space:nowrap}
+.sito-bar .sito-casa:hover{color:var(--ac,#7dd3fc)}
+@media(max-width:760px){.sito-marchio{padding-right:6px}.sito-tema>button{padding:11px 8px}
+  .sito-menu{position:static;min-width:0;border:0;box-shadow:none;background:#0f121a}}
+.sito-pie{border-top:1px solid #262d3d;margin-top:56px;padding:26px 20px 34px;color:#6d7891;
+  font:400 12.5px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center}
+.sito-pie b{color:#a2acc2;font-weight:700}
+.sito-pie a{color:#6d7891;text-decoration:underline}
+.sito-pie .sito-lic{margin-top:6px;font-size:12px}
+@media print{.sito-bar{display:none}.sito-pie{border-color:#bbb;color:#333}}
+</style>
+<nav class="sito-bar" aria-label="Navigazione del sito">
+<a class="sito-marchio" href="../index.html">INNOV2E <b>Strumenti formativi</b></a>
+<div class="sito-tema"><button type="button">Fondamenti</button><div class="sito-menu">
+<a class="" href="../fondamenti/tipi-di-ai.html">I tipi di AI — guida per decision maker<small>La versione distesa della mappa: le stesse cinque distinzioni, spiegate per chi deve decidere.</small></a>
+<a class="" href="../fondamenti/timeline-tecnologica.html">Le tappe che hanno cambiato il mondo<small>Linea del tempo interattiva, dagli automi dell&#x27;antichità a ChatGPT, con vista lineare o logaritmica per mettere in evidenza l&#x27;accelerazione.</small></a>
+<a class="" href="../fondamenti/tipi-di-ai-index.html">Tipi di Intelligenza Artificiale<small>Cinque assi indipendenti per orientarsi tra ANI/AGI/ASI, machine learning, AI debole/forte e il Regolamento UE sull&#x27;IA.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Alfabetizzazione sull&#x27;AI</button><div class="sito-menu">
+<a class="" href="../alfabetizzazione/prompt-engineering-struttura.html">L&#x27;anatomia di un prompt<small>Struttura e buone pratiche del prompt: che cosa cambia davvero il risultato e che cosa è folklore.</small></a>
+<a class="" href="../alfabetizzazione/memoria-e-contesto-ai.html">La memoria dell&#x27;AI<small>Un&#x27;AI non ha una memoria. Ha quattro luoghi da cui arriva ciò che sembra sapere, e nessuno funziona come la memoria umana.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-scadenze-obblighi.html">La normativa: cosa devo fare, entro quando<small>AI Act, Omnibus, legge 132/2025 e decreti attuativi: obblighi, scadenze e chi è obbligato a cosa.</small></a>
+<a class="" href="../alfabetizzazione/normativa-ai-esploratore.html">Esploratore della normativa sull&#x27;IA<small>Tutti gli atti vigenti, europei e italiani, da sfogliare per atto, per profilo e per data: che cosa dispongono, a chi, da quando.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Guide operative</button><div class="sito-menu">
+<a class="" href="../guide/libro-dei-prompting.html">Il Libro dei Prompting<small>360 prompt operativi su 8 livelli per un incarico di AI strategy enterprise: dalla prontezza dei dati al change management.</small></a>
+</div></div>
+<div class="sito-tema qui"><button type="button">Copilot</button><div class="sito-menu">
+<a class="qui" href="../copilot/interfaccia-copilot-a.html">Interfaccia A<small>Le tre zone di Copilot su una riproduzione cliccabile: menu laterale, menu + della chat e impostazioni.</small></a>
+<a class="" href="../copilot/interfaccia-copilot-b.html">Interfaccia B<small>Menu laterale, pulsante + e impostazioni di Copilot in schede, con esempi e attività da svolgere in aula.</small></a>
+<a class="" href="../copilot/palestra-prompt-copilot.html">Palestra del prompt con Copilot<small>Due lezioni da fare con le mani su Copilot: prima provi, poi leggi la spiegazione, poi riprovi con gli esercizi.</small></a>
+<a class="" href="../copilot/memoria-copilot.html">La memoria in Copilot<small>I quattro luoghi della memoria cercati uno per uno nell&#x27;interfaccia di Microsoft 365 Copilot, con una prova pratica per ciascuno.</small></a>
+<a class="" href="../copilot/prompt-gallery.html">Copilot Prompt Gallery<small>Come trovare la libreria dei prompt, salvare quelli personali e condividerli con colleghi e team del tenant.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Strumenti</button><div class="sito-menu">
+<a class="" href="../strumenti/banco-pilastri.html">Banco dei 4 pilastri<small>Smonta un prompt nei suoi quattro elementi portanti e vedi che cosa cambia togliendone uno.</small></a>
+<a class="" href="../strumenti/come-vede-il-testo.html">Come il modello vede il testo<small>Il testo diventa token sotto i tuoi occhi: dove si spezzano le parole e quanto costa scrivere in italiano.</small></a>
+<a class="" href="../strumenti/filtro-anonimizzazione.html">Il filtro dell&#x27;anonimizzazione<small>Che cosa togliere da un testo prima di darlo in pasto a un modello, e che cosa resta comunque riconoscibile.</small></a>
+<a class="" href="../strumenti/banco-ruoli.html">Banco dei ruoli<small>Lo stesso compito assegnato a personaggi diversi: quanto cambia davvero la risposta.</small></a>
+<a class="" href="../strumenti/compositore-formato.html">Compositore di formato<small>Costruisci la forma dell&#x27;output — tabella, elenco, schema — e guarda l&#x27;effetto sulla resa.</small></a>
+<a class="" href="../strumenti/officina-catena.html">Officina della catena<small>Spezza un compito complesso in passaggi concatenati e osserva dove la catena si rompe.</small></a>
+<a class="" href="../strumenti/officina-precisione.html">Officina della precisione<small>Prendi una richiesta ambigua e togli l&#x27;ambiguità un pezzo alla volta.</small></a>
+<a class="" href="../strumenti/banco-esempi.html">Banco degli esempi<small>Zero, uno, pochi esempi: quanti ne servono davvero e quando cominciano a nuocere.</small></a>
+<a class="" href="../strumenti/ancoraggio-documento.html">Ancoraggio al documento<small>Come si obbliga un modello a rispondere solo con quello che c&#x27;è nel documento.</small></a>
+<a class="" href="../strumenti/verificatore-ragionamento.html">Verificatore di ragionamento<small>Metti alla prova un ragionamento in più passaggi e scopri dove si inceppa.</small></a>
+<a class="" href="../strumenti/registro-iterazione.html">Registro dell&#x27;iterazione<small>Tieni traccia dei tentativi: che cosa hai cambiato, che cosa è migliorato, che cosa no.</small></a>
+<a class="" href="../strumenti/banco-difese.html">Banco delle difese<small>Prova a far deragliare un prompt e vedi quali difese reggono.</small></a>
+<a class="" href="../strumenti/officina-meta-prompt.html">Officina del meta-prompt<small>Usa il modello per scrivere il prompt: quando funziona e quando gira a vuoto.</small></a>
+<a class="" href="../strumenti/compilatore-schede.html">Compilatore di schede<small>Documenta un prompt perché sia riusabile da un collega fra sei mesi.</small></a>
+<a class="" href="../strumenti/mia-libreria.html">La mia libreria<small>Raccogli i prompt collaudati in una libreria da esportare. Non salva nulla: il file va scaricato.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">BMAD</button><div class="sito-menu">
+<a class="" href="../bmad/bmad-anatomia.html">BMAD: cos&#x27;è e anatomia dell&#x27;installazione<small>Cos&#x27;è BMAD, come si colloca nell&#x27;harness engineering, il vocabolario prima dei comandi e dove finiscono davvero i file.</small></a>
+<a class="" href="../bmad/bmad-install-lab.html">BMAD: laboratorio di installazione<small>Nove esercitazioni su macOS e Windows: prerequisiti, primo giro di prova, moduli, orchestratore, personalizzazione, aggiornamento.</small></a>
+</div></div>
+<div class="sito-tema"><button type="button">Corsi in aula</button><div class="sito-menu">
+<span class="chiuso">Prompting avanzato per funzioni — Modulo 1<small>Tronco comune più quattro percorsi verticali, ciascuno con la propria data room e i propri esercizi.</small></span>
+<span class="chiuso">Tecniche di base di prompt engineering<small>Cinque lezioni: dal prompt vago alla libreria di prompt collaudati. Ogni lezione ha slide, laboratorio, strumenti e verifica.</small></span>
+</div></div>
+<span class="sito-sp"></span>
+<a class="sito-casa" href="../index.html">Tutti i contenuti &#8594;</a>
+</nav>
+<script>
+(function(){
+  var bar=document.querySelector('.sito-bar'); if(!bar) return;
+  bar.querySelectorAll('.sito-tema>button').forEach(function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var t=b.parentNode, era=t.classList.contains('aperto');
+      bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+      t.classList.toggle('aperto', !era);
+    };
+  });
+  document.addEventListener('click',function(){
+    bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') bar.querySelectorAll('.sito-tema').forEach(function(x){x.classList.remove('aperto')});
+  });
+})();
+</script><!-- /sito:menu -->
+
+<style>
+body>header{padding-bottom:0}
+body>header h1{font-size:clamp(32px,5vw,52px);max-width:18ch}
+body>header p{max-width:66ch;color:var(--soft);margin:14px 0 0}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px;border-bottom:2px solid var(--line)}
+[role=tab]{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:12px 16px;min-height:48px;cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:17px;color:var(--soft)}
+[role=tab] b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px;margin-right:8px}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--pink)}
+[role=tab][aria-selected=true] b{background:var(--pink);color:#fff}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>L'interfaccia di Microsoft 365 Copilot</h1>
+  <p>Tre zone da conoscere per lavorare bene con Copilot: il menu a sinistra, il menu che si apre con il segno <strong>+</strong> nella chat e le impostazioni. Clicca una voce nella riproduzione dell'interfaccia per andare alla sua spiegazione.</p>
+  <div role="tablist" aria-label="Sezioni del corso">
+   <button role="tab" id="t-menu-laterale" aria-controls="menu-laterale" aria-selected="true"><b>1</b>Menu a sinistra</button>
+   <button role="tab" id="t-menu-piu" aria-controls="menu-piu" aria-selected="false" tabindex="-1"><b>2</b>Il menu + della chat</button>
+   <button role="tab" id="t-impostazioni" aria-controls="impostazioni" aria-selected="false" tabindex="-1"><b>3</b>Impostazioni</button>
+  </div>
+ </div>
+</header>
+
+<style>
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+.panel[hidden]{display:none}
+.lead{grid-column:1/-1;font-size:18px;max-width:70ch;margin:0}
+.mockcol{position:sticky;top:20px}
+@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.mockcol{position:static}}
+.mock{background:var(--mock);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -18px rgba(6,34,46,.45);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.mi:hover{background:var(--line)}
+.mi.on{background:var(--pink);color:#fff}
+.mi svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-size:13px;color:var(--soft);margin:10px 2px 0}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:box-shadow .25s,border-color .25s}
+.card.on{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+.card h3{font-size:24px;display:flex;gap:12px;align-items:baseline}
+.card h3 small{font:600 14px Inter,sans-serif;color:var(--pink)}
+.card .en{font:400 14px Inter,sans-serif;color:var(--soft)}
+.card p{margin:10px 0 0}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.tip{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.tip b{color:var(--pink)}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<main class="band" style="padding-top:28px">
+ <div class="wrap">
+  <section class="panel" id="menu-laterale" role="tabpanel" aria-labelledby="t-menu-laterale">
+   <p class="lead">Il riquadro di navigazione a sinistra è il punto da cui si raggiungono gli strumenti di Copilot. Si apre e si chiude con l'icona in alto e contiene, oltre alle voci qui sotto, anche la nuova chat e la cronologia delle conversazioni.</p>
+   <div class="mockcol"><div class="mock" id="mock1"></div><p class="cap">Riproduzione semplificata del menu laterale.</p></div>
+   <div class="cards" id="cards1"></div>
+  </section>
+
+  <section class="panel" id="menu-piu" role="tabpanel" aria-labelledby="t-menu-piu" hidden>
+   <p class="lead">Nella casella in cui si scrive il prompt, il segno <strong>+</strong> apre un menu per dare a Copilot il materiale e gli strumenti giusti prima di inviare la richiesta. Più contesto preciso fornisci, più la risposta sarà pertinente.</p>
+   <div class="mockcol"><div class="mock" id="mock2"></div><p class="cap">Riproduzione semplificata della casella di chat con il menu + aperto.</p></div>
+   <div class="cards" id="cards2"></div>
+  </section>
+
+  <section class="panel" id="impostazioni" role="tabpanel" aria-labelledby="t-impostazioni" hidden>
+   <p class="lead">Le impostazioni si aprono dal menu <strong>…</strong> (Impostazioni e altro) in alto a destra. Qui ogni utente decide come Copilot si comporta, cosa ricorda e quali dati può usare, entro i limiti fissati dall'amministratore dell'organizzazione.</p>
+   <div class="mockcol"><div class="mock" id="mock3"></div><p class="cap">Riproduzione semplificata della finestra delle impostazioni.</p></div>
+   <div class="cards" id="cards3"></div>
+  </section>
+ </div>
+</main>
+
+<style>
+footer.band{background:var(--ink);color:var(--bg)}
+footer.band h2{font-size:24px;margin-bottom:12px}
+footer.band p,footer.band li{max-width:75ch;font-size:15px}
+footer.band a{color:var(--bg)}
+footer.band ul{padding-left:20px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <h2>Prima di usarla in aula</h2>
+  <p>L'interfaccia di Copilot cambia spesso. Questa pagina descrive la versione di dicembre 2026. Alcune voci compaiono solo con la licenza Microsoft 365 Copilot, solo se l'amministratore le ha abilitate, oppure solo per chi partecipa a <strong>Frontier</strong>, il programma di Microsoft che dà accesso anticipato alle funzioni sperimentali. Anche i nomi in italiano possono variare leggermente tra un aggiornamento e l'altro: conviene verificare l'interfaccia del proprio account prima della lezione.</p>
+  <p>Fonti Microsoft consultate:</p>
+  <ul>
+   <li><a href="https://support.microsoft.com/en-us/Microsoft-365-Copilot/add-content-to-microsoft-365-copilot-chat-prompts">Add content to Microsoft 365 Copilot Chat prompts</a></li>
+   <li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/how-web-search-works-in-microsoft-365-copilot-chat-and-agents">How web search works in Microsoft Copilot Chat and agents</a></li>
+   <li><a href="https://learn.microsoft.com/copilot/microsoft-365/copilot-personalization-memory">Copilot personalization and memory</a></li>
+   <li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--october-2026/4568528">What's New in Microsoft Copilot, ottobre 2026</a></li>
+  </ul>
+ </div>
+</footer>
+
+<script>
+{
+const I={
+search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+lib:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+auto:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
+work:'<path d="M3 8h18v11H3zM8 8V5h8v3"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+new:'<path d="M12 5v14M5 12h14"/>',
+at:'<circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.5 6.9"/>',
+up:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+cloud:'<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6 1.3A3.5 3.5 0 0 1 17 18z"/>',
+spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+const S=[
+{tab:1,items:[
+{k:'cerca',ico:'search',t:'Cerca',en:'Copilot Search',d:'È il motore di ricerca aziendale potenziato dall\'AI. Cerca in un solo punto file, email, chat di Teams, riunioni, siti SharePoint e nelle fonti esterne collegate dall\'organizzazione. Non servono parole chiave esatte: si descrive ciò che si cerca in linguaggio naturale.',
+ l:['Trova anche le conversazioni passate con Copilot, comprese quelle avvenute negli agenti.','Accanto ai risultati si apre una chat laterale per fare domande su ciò che è stato trovato.','Mostra solo contenuti a cui l\'utente ha già accesso: i permessi non cambiano.'],
+ tip:'«la presentazione sul budget di marzo che mi ha mandato Luca» funziona meglio di «budget pptx».'},
+{k:'raccolta',ico:'lib',t:'Raccolta',en:'Library',d:'Raccoglie in un unico posto ciò che Copilot ha creato per te: immagini generate, Pages (le pagine collaborative nate da una risposta di Copilot) e documenti. Da qui si aprono anche i file Word, Excel e PowerPoint usati di recente.',
+ l:['Evita di dover ritrovare la chat in cui era stata generata un\'immagine o una bozza.','Utile come archivio personale dei risultati da riusare.'],
+ tip:'Dopo un esercizio in aula, chiedi ai partecipanti di ritrovare in Raccolta l\'immagine generata all\'inizio della lezione.'},
+{k:'automazioni',ico:'auto',t:'Automazioni',en:'Automations',d:'Elenca le attività che Copilot svolge per te in automatico, senza che tu debba scrivere ogni volta il prompt: su una pianificazione (ogni lunedì alle 9, per esempio) oppure quando accade un certo evento. Le automazioni nascono da <strong>Cowork</strong>, la modalità di Copilot pensata per lavori lunghi e in più passaggi.',
+ l:['Da qui si controllano, modificano, sospendono o eliminano le automazioni create.','Compare solo per chi ha accesso a Cowork.'],
+ tip:'«Ogni venerdì alle 16 riassumi le email non lette dei clienti e prepara le bozze di risposta.»'},
+{k:'agenti',ico:'agent',t:'Agenti',en:'Agents',d:'Gli agenti sono assistenti AI specializzati in un compito preciso. Microsoft ne fornisce alcuni pronti, come <strong>Researcher</strong> (ricerche approfondite con report) e <strong>Analyst</strong> (analisi di dati), e l\'organizzazione può pubblicarne di propri.',
+ l:['Dallo store degli agenti si scoprono e si aggiungono nuovi agenti.','Con Agent Builder si crea un agente descrivendolo a parole e indicando le fonti da cui deve attingere.','Gli agenti più usati si possono fissare nel menu.','Nelle versioni più recenti la voce può chiamarsi «Agenti e plugin».'],
+ tip:'Un agente «Ufficio HR» che risponde solo usando le policy aziendali pubblicate su SharePoint.'},
+{k:'area',ico:'work',t:'Area di lavoro',en:'Workspaces',d:'È uno spazio condiviso in cui un team lavora insieme a Copilot su un progetto che dura nel tempo. Raccoglie file, conversazioni e istruzioni del progetto; Copilot collega le informazioni e mostra cosa è cambiato e cosa resta aperto.',
+ l:['È l\'evoluzione dei Notebooks di Copilot.','A dicembre 2026 è disponibile solo nel programma Frontier.'],
+ tip:'Un\'area di lavoro per una gara d\'appalto, con capitolato, bozze e note delle riunioni del team.'}
+]},
+{tab:2,items:[
+{k:'contenuto',ico:'at',t:'Aggiungi contenuto',en:'Add work content',d:'Apre un menu con schede (file, persone, riunioni, email, chat) per indicare a Copilot contenuti di lavoro precisi da usare nella risposta. Lo stesso menu si apre digitando <strong>/</strong> nella casella del prompt.',
+ l:['I suggerimenti sono ordinati in base a ciò che è più rilevante per te.','Si possono inserire più riferimenti nello stesso prompt.','Senza licenza Microsoft 365 Copilot si possono indicare solo file.'],
+ tip:'«Riassumi le decisioni prese in /Riunione di avanzamento di martedì.»'},
+{k:'carica',ico:'up',t:'Carica immagini o file',en:'Upload images and files',d:'Carica dal computer documenti, PDF, fogli di calcolo, file CSV o immagini, per chiedere a Copilot di riassumerli, analizzarli, confrontarli o rispondere a domande sul loro contenuto.',
+ l:['Funziona anche con le immagini contenute dentro presentazioni e documenti.','Un CSV caricato può diventare un grafico con una semplice richiesta.','Alcuni formati non sono accettati: in quel caso va convertito il file.'],
+ tip:'Carica la foto di una lavagna scritta a mano e chiedi di trasformarla in un elenco di attività.'},
+{k:'cloud',ico:'cloud',t:'Allega file cloud',en:'Attach cloud files',d:'Collega al prompt un file, o un\'intera cartella, che si trova su OneDrive o SharePoint. Il file non viene copiato: Copilot lo legge dove si trova, rispettando i permessi esistenti.',
+ l:['È la scelta giusta per i documenti aziendali già in cloud.','Allegare una cartella permette domande su più documenti insieme.'],
+ tip:'Allega la cartella «Contratti 2026» e chiedi quali contratti scadono nel prossimo trimestre.'},
+{k:'funzionalita',ico:'spark',t:'Aggiungi funzionalità',en:'Add capabilities',d:'Attiva per quella richiesta una capacità aggiuntiva di Copilot, che altrimenti non verrebbe usata. Le principali sono la ricerca approfondita su un argomento, l\'analisi dei dati e la generazione di immagini.',
+ l:['Utile quando si vuole essere sicuri che Copilot usi proprio quello strumento.','Le funzionalità disponibili dipendono da licenza e impostazioni dell\'organizzazione.'],
+ tip:'Attiva l\'analisi dei dati prima di chiedere «calcola la media delle vendite per regione».'},
+{k:'agentichat',ico:'agent',t:'Chat con agenti e capacità',en:'Chat with agents',d:'Porta un agente direttamente nella conversazione in corso, senza uscire dalla chat. L\'agente risponde con le sue competenze e le sue fonti, usando il contesto già presente.',
+ l:['Equivale a menzionare l\'agente con @ nel prompt.','Da qui si raggiunge anche lo store per aggiungere nuovi agenti.'],
+ tip:'A metà conversazione chiama Researcher per un approfondimento con fonti citate.'},
+{k:'origini',ico:'data',t:'Cambia le origini dati',en:'Change data sources',d:'Decide su quali fonti Copilot basa la risposta: i dati di lavoro (email, file, Teams), il web oppure una fonte collegata specifica. I dati di lavoro arrivano tramite <strong>Work IQ</strong>, il livello che dà a Copilot il contesto del tuo lavoro in Microsoft 365.',
+ l:['Spegnere Work IQ dà una risposta generale, che non usa i tuoi contenuti di lavoro.','Togliere il web tiene la risposta ancorata ai soli dati aziendali.'],
+ tip:'Per una definizione generale («cos\'è il GDPR») escludi i dati di lavoro; per «cosa abbiamo deciso sul GDPR» includili.'}
+]},
+{tab:3,items:[
+{k:'generale',ico:'gear',t:'Generale',en:'General',d:'Raccoglie le preferenze di base dell\'app: l\'aspetto (tema chiaro, scuro o come il sistema), la lingua e il comportamento predefinito della chat.',
+ l:['Le voci esatte cambiano a seconda della versione e del dispositivo.'],
+ tip:'In aula, fai impostare a tutti lo stesso tema per seguire più facilmente le schermate.'},
+{k:'personalizzazioni',ico:'person',t:'Personalizzazioni',en:'Personalization',d:'Qui si decide cosa Copilot ricorda di te e come deve risponderti.',
+ l:['<strong>Istruzioni personalizzate</strong>: indicazioni fisse su stile e formato delle risposte (es. «rispondi in modo sintetico, con elenchi puntati»).','<strong>Memorie salvate</strong>: ciò che Copilot ha memorizzato; si può rivedere ed eliminare voce per voce.','<strong>Cronologia chat</strong>: permette a Copilot di usare le conversazioni passate per personalizzare le risposte.','Se l\'amministratore disattiva la personalizzazione avanzata, queste opzioni appaiono spente e non si possono attivare.'],
+ tip:'Scrivi nelle istruzioni il tuo ruolo e il formato preferito: eviti di ripeterli in ogni prompt.'},
+{k:'controllo',ico:'shield',t:'Controllo sui dati',en:'Data controls',d:'Riunisce le opzioni sulla gestione delle conversazioni e di ciò che hai condiviso.',
+ l:['Visualizzare ed eliminare la cronologia delle chat.','Gestire prompt e link condivisi con colleghi, revocandoli quando non servono più.','La <strong>chat temporanea</strong> non viene salvata nella cronologia visibile, ma le regole di conservazione dell\'organizzazione possono comunque applicarsi.'],
+ tip:'Prima di un argomento riservato, valuta una chat temporanea.'},
+{k:'notifiche',ico:'bell',t:'Notifiche',en:'Notifications',d:'Stabilisce quando e come Copilot ti avvisa, per esempio quando termina un lavoro lungo (una ricerca di Researcher, un\'attività di Cowork) o quando un prompt pianificato ha prodotto un risultato.',
+ l:['Per i prompt pianificati si può scegliere di ricevere il risultato anche via email.'],
+ tip:'Avvia una ricerca lunga, chiudi la finestra e attendi la notifica di completamento.'},
+{k:'web',ico:'globe',t:'Navigazione sul web',en:'Web search',d:'Accende o spegne la ricerca sul web. Quando è attiva, Copilot genera delle query a partire dal prompt e le invia a Bing per avere informazioni pubbliche aggiornate: non invia il prompt intero.',
+ l:['Sotto la risposta il pulsante <strong>Fonti</strong> mostra la query inviata e i siti usati.','Se l\'organizzazione ha disattivato la ricerca web, l\'utente non può riattivarla.'],
+ tip:'Spegnila quando vuoi che la risposta si basi solo sui documenti aziendali.'},
+{k:'informazioni',ico:'info',t:'Informazioni',en:'About',d:'Mostra i dati dell\'app: versione installata, note legali, informativa sulla privacy e link per inviare un feedback a Microsoft.',
+ l:['Utile quando si segnala un problema al supporto IT, che chiederà la versione.'],
+ tip:'Controlla qui la versione se una voce descritta nel corso non compare.'},
+{k:'agentiset',ico:'agent',t:'Agenti',en:'Agents',d:'Elenca gli agenti installati e i permessi che hai concesso a ciascuno: a quali dati può accedere e quali azioni può compiere per tuo conto.',
+ l:['Si possono revocare i permessi o rimuovere gli agenti non più usati.','I limiti generali li fissa l\'amministratore.'],
+ tip:'Rivedi periodicamente i permessi degli agenti, come faresti con le app sul telefono.'},
+{k:'origini-set',ico:'plug',t:'Origini',en:'Sources',d:'Mostra le fonti collegate a Copilot oltre a Microsoft 365, cioè i connettori verso altri sistemi aziendali (gestionali, ticketing, archivi documentali), e permette di scegliere quali usare.',
+ l:['I connettori sono configurati dall\'amministratore: l\'utente sceglie solo tra quelli disponibili.'],
+ tip:'Se Copilot non trova un dato del gestionale, verifica qui che la fonte sia collegata e attiva.'}
+]}];
+
+const card=(x,i)=>`<article class="card" id="c-${x.k}"><h3><small>${String.fromCharCode(97+i)}.</small>${x.t} <span class="en">${x.en}</span></h3><p>${x.d}</p><ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul><div class="tip"><b>Esempio</b> ${x.tip}</div></article>`;
+const mi=(x,cls='')=>`<button class="mi${cls}" data-k="${x.k}">${ic(x.ico)}${x.t}</button>`;
+
+S.forEach(s=>{document.getElementById('cards'+s.tab).innerHTML=s.items.map(card).join('')});
+
+const it=S.map(s=>s.items);
+document.getElementById('mock1').innerHTML=`<div class="bar"><i></i><i></i><i></i><span>Microsoft 365 Copilot</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+ <nav style="padding:10px;border-right:1px solid var(--line)">
+  <div class="mi" style="cursor:default;font-weight:600">${ic('new')}Nuova chat</div>
+  ${it[0].map(x=>mi(x)).join('')}
+  <div style="font-size:13px;color:var(--soft);margin:14px 12px 4px">Chat recenti</div>
+  <div class="mi" style="cursor:default;color:var(--soft)">${ic('chat')}Bozza offerta cliente</div>
+  <div class="mi" style="cursor:default;color:var(--soft)">${ic('chat')}Riepilogo riunione</div>
+ </nav>
+ <div style="padding:20px;display:grid;align-content:center;gap:12px">
+  <div style="font:500 20px 'Space Grotesk',sans-serif">Ciao, come posso aiutarti?</div>
+  <div style="border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--soft);font-size:14px;background:var(--card)">Scrivi a Copilot…</div>
+ </div>
+</div>`;
+
+document.getElementById('mock2').innerHTML=`<div class="bar"><i></i><i></i><i></i><span>Chat</span></div>
+<div style="padding:18px;display:grid;gap:12px">
+ <div style="justify-self:end;max-width:80%;background:var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14px">Prepara una sintesi del contratto con il fornitore</div>
+ <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 28px -14px rgba(6,34,46,.5)">
+  ${it[1].map(x=>mi(x)).join('')}
+ </div>
+ <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)">
+  <span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-size:22px;line-height:1">+</span>
+  <span style="color:var(--soft);font-size:14px">Scrivi a Copilot…</span>
+ </div>
+</div>`;
+
+document.getElementById('mock3').innerHTML=`<div class="bar"><i></i><i></i><i></i><span>Impostazioni</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)">
+ <nav style="padding:10px;border-right:1px solid var(--line)">${it[2].map(x=>mi(x)).join('')}</nav>
+ <div id="pane" style="padding:18px"></div>
+</div>`;
+
+const pane={
+generale:[['Tema','Sistema'],['Lingua','Italiano']],
+personalizzazioni:[['Istruzioni personalizzate',1],['Memorie salvate',1],['Usa la cronologia chat',1]],
+controllo:[['Cronologia chat','Gestisci'],['Link condivisi','Gestisci']],
+notifiche:[['Attività completate',1],['Risultati via email',0]],
+web:[['Ricerca sul web',1]],
+informazioni:[['Versione','—'],['Invia feedback','Apri']],
+agentiset:[['Researcher',1],['Analyst',1]],
+'origini-set':[['SharePoint',1],['Connettore gestionale',0]]
+};
+const sw=v=>`<span style="width:38px;height:22px;border-radius:11px;background:${v?'var(--pink)':'var(--line)'};position:relative;flex:none"><span style="position:absolute;top:3px;${v?'right':'left'}:3px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span>`;
+const drawPane=k=>{
+ const x=it[2].find(y=>y.k===k);if(!x)return;
+ document.getElementById('pane').innerHTML=`<div style="font:500 18px 'Space Grotesk',sans-serif;margin-bottom:10px">${x.t}</div>`+pane[k].map(([a,b])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${a}</span>${typeof b==='number'?sw(b):`<span style="color:var(--soft)">${b}</span>`}</div>`).join('')+`<p class="note" style="margin:10px 0 0">Valori di esempio.</p>`;
+};
+
+const pick=(panel,k,scroll)=>{
+ panel.querySelectorAll('.mi[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ panel.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id==='c-'+k));
+ if(panel.id==='impostazioni')drawPane(k);
+ const c=document.getElementById('c-'+k);
+ if(scroll&&c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+};
+document.querySelectorAll('[role=tabpanel]').forEach(p=>{
+ p.addEventListener('click',e=>{const b=e.target.closest('.mi[data-k]');if(b)pick(p,b.dataset.k,true)});
+ const f=p.querySelector('.mi[data-k]');if(f)pick(p,f.dataset.k,false);
+});
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=(id,focus)=>{
+ tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});
+};
+const route=()=>{const h=location.hash.slice(1);show(tabs.some(t=>t.getAttribute('aria-controls')===h)?h:'menu-laterale')};
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id)});
+ t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];const id=n.getAttribute('aria-controls');show(id,true);history.replaceState(null,'','#'+id)});
+});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<!-- sito:pie -->
+<footer class="sito-pie"><b>INNOV2E</b> &middot; aggiornato al 18 dicembre 2026 &middot; <a href="https://innov2e.github.io/I2ETools/copilot/interfaccia-copilot-a.html">versione online sempre aggiornata</a><div class="sito-lic">Uso consentito con citazione della fonte. Vietata la rivendita.</div></footer>
+<!-- /sito:pie -->
+</body>
+</html>

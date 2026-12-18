@@ -29,6 +29,9 @@ tools/              script di costruzione e verifica (non pubblicati)
 
 In `copilot/` ci sono le pagine da usare con Copilot aperto:
 
+- `interfaccia-copilot-a.html` e `interfaccia-copilot-b.html`: due versioni
+  della lezione sull'interfaccia (menu laterale, menu + della chat,
+  impostazioni). Nel menu del sito sono «Interfaccia A» e «Interfaccia B».
 - `palestra-prompt-copilot.html`: la palestra del prompt con Copilot,
   lezioni BA4 e BA5. È la parte pratica di
   `alfabetizzazione/prompt-engineering-struttura.html`.

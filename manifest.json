@@ -128,6 +128,30 @@
       "manipolabile": true
     },
     {
+      "id": "interfaccia-copilot-a",
+      "titolo": "Interfaccia A",
+      "etichetta": "Corso · interfaccia",
+      "descrizione": "Le tre zone di Copilot su una riproduzione cliccabile: menu laterale, menu + della chat e impostazioni.",
+      "tipo": "corso",
+      "tema": "copilot",
+      "indirizzo": "copilot/interfaccia-copilot-a.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-18",
+      "ordine": 1
+    },
+    {
+      "id": "interfaccia-copilot-b",
+      "titolo": "Interfaccia B",
+      "etichetta": "Corso · interfaccia",
+      "descrizione": "Menu laterale, pulsante + e impostazioni di Copilot in schede, con esempi e attività da svolgere in aula.",
+      "tipo": "corso",
+      "tema": "copilot",
+      "indirizzo": "copilot/interfaccia-copilot-b.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-18",
+      "ordine": 2
+    },
+    {
       "id": "palestra-copilot",
       "titolo": "Palestra del prompt con Copilot",
       "etichetta": "Modulo fondamentale · palestra",
@@ -137,7 +161,7 @@
       "indirizzo": "copilot/palestra-prompt-copilot.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-14",
-      "ordine": 1
+      "ordine": 3
     },
     {
       "id": "memoria-copilot",
@@ -149,7 +173,7 @@
       "indirizzo": "copilot/memoria-copilot.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-14",
-      "ordine": 2
+      "ordine": 4
     },
     {
       "id": "banco-pilastri",
@@ -502,7 +526,7 @@
       "indirizzo": "copilot/prompt-gallery.html",
       "accesso": "aperto",
       "aggiornato": "2026-12-16",
-      "ordine": 3
+      "ordine": 5
     },
     {
       "id": "bmad-anatomia",
