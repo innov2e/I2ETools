@@ -529,6 +529,18 @@
       "ordine": 5
     },
     {
+      "id": "copilot-prompt-gallery-a",
+      "titolo": "Prompt Gallery: lezione ed esercizi",
+      "etichetta": "Corso · esercitazione",
+      "descrizione": "Che cosa vale la pena salvare nella Prompt Gallery, e come: 8 esercizi con i documenti di Velmora e 7 domande di verifica.",
+      "tipo": "corso",
+      "tema": "copilot",
+      "indirizzo": "copilot/prompt-gallery-a.html",
+      "accesso": "aperto",
+      "aggiornato": "2026-12-18",
+      "ordine": 6
+    },
+    {
       "id": "bmad-anatomia",
       "titolo": "BMAD: cos'è e anatomia dell'installazione",
       "etichetta": "Parte 1 di 2",

@@ -41,6 +41,8 @@ In `copilot/` ci sono le pagine da usare con Copilot aperto:
   Carica le immagini da `img/copilot/` con il percorso scritto in
   `IMG_DIR`; quelle non ancora presenti appaiono come segnaposto.
 - `prompt-gallery.html`: guida operativa alla Prompt Gallery.
+- `prompt-gallery-a.html`: lezione sulla Prompt Gallery, con 8 esercizi
+  sui documenti di Velmora e una verifica finale.
 
 Le immagini sono pubblicate su GitHub Pages come il resto del sito.
 Una pagina le richiama con un percorso relativo alla propria cartella,
